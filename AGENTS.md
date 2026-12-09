@@ -4,6 +4,11 @@
 * **Product & Scope:** Always read `PRODUCT.md` before planning or writing code. Never invent extra routes, bloat homepage copy, or drop required conversion mechanics.
 * **Visual & Motion Systems:** Do not hardcode ad-hoc aesthetic overrides or conflict with installed design/motion skills. Let the project's active design and motion systems own visual tokens, typography, color, and movement.
 * **Locked Design Contract:** Once `DESIGN.md` exists in the repo, treat it as law for every subsequent chat. Reuse established tokens, spacing rhythm, and component patterns—never drift between sessions.
+* **Skill Routing & Token Discipline:**
+  * `impeccable` owns visual direction, `DESIGN.md` creation, new UI surfaces, and end-of-build `critique` / `polish` / `audit`. Always consult `impeccable` before locking colors, typography, or tokens; once `DESIGN.md` exists, trust it directly instead of re-running visual discovery.
+  * `emil-design-eng` for high-touch interactive controls (`BeforeAfterSlider`, `VehicleSizeToggle`, `FaqAccordion`, `/quote` estimator).
+  * `animate` + `animation-performance` for custom motion choreography and frame-budget verification.
+  * `seo` once all 4 routes are complete.
 
 ## 2. Multi-Chat & Scoping Discipline
 * **Build Only What Is Requested:** Touch only the sections, routes, or refactors asked for in the current turn. Do not silently rewrite working components outside scope.
@@ -37,6 +42,9 @@
 ## 6. Performance, Mobile & Accessibility
 * **Mobile-First:** ~65% of detailing traffic is mobile. Ensure sticky navigation, pricing toggles, filter tabs, 50/50 sliders, and the `/quote` form have generous touch targets (`>= 44px`) and zero horizontal overflow at `375px` width.
 * **Media Discipline:** Prevent Cumulative Layout Shift (CLS) with explicit aspect ratios/dimensions on every media element. Set `fetchpriority="high"` on the hero visual and `loading="lazy"` on below-the-fold images.
+* **Compressed Media:** Serve all vehicle photography as compressed WebP/AVIF (target `< 200KB` hero, `< 100KB` gallery/cards). Place raw images in `src/assets/raw/` and run `npm run optimize:images` to generate optimized WebP outputs in `public/images/`; never commit raw multi-MB PNG/JPGs to production bundles.
+* **Compositor-Only Motion:** Animate only `transform`, `opacity`, and `clip-path`. Never animate layout properties (`width`, `height`, `top`, `margin`) or stack heavy full-screen `backdrop-filter` blurs on mobile. Always honor `prefers-reduced-motion`.
+* **Lean Bundles & Fonts:** Lazy-load spoke routes (`/services`, `/work`, `/quote`) with `React.lazy` + `Suspense`, and load only required font weights with `font-display: swap`.
 * **Semantic HTML & A11y:** One `<h1>` per route, proper landmarks (`<header>`, `<nav>`, `<main>`, `<section>`, `<footer>`), accessible button/accordion states (`aria-expanded`), and functional `tel:` / `mailto:` links.
 
 ## 7. Definition of Done (Run Before Reporting Complete)
