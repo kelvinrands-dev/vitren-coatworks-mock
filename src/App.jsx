@@ -1,12 +1,14 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
+import ScrollManager from './components/layout/ScrollManager'
+import Navbar from './components/layout/Navbar'
+import Footer from './components/layout/Footer'
+import ConceptPill from './components/layout/ConceptPill'
+import HomePage from './pages/Home/HomePage'
 
 function RoutePlaceholder({ title }) {
   return (
-    <main className="min-h-screen p-8">
-      <h1 className="text-2xl font-semibold">{title}</h1>
-      <p className="mt-2 text-sm opacity-75">
-        Vitren Coatworks route scaffold ready. Design system and UI pending Impeccable setup.
-      </p>
+    <main>
+      <h1>{title}</h1>
     </main>
   )
 }
@@ -14,13 +16,17 @@ function RoutePlaceholder({ title }) {
 export default function App() {
   return (
     <BrowserRouter>
+      <ScrollManager />
+      <Navbar />
       <Routes>
-        <Route path="/" element={<RoutePlaceholder title="Vitren Coatworks" />} />
+        <Route path="/" element={<HomePage />} />
         <Route path="/services" element={<RoutePlaceholder title="Services & Packages" />} />
         <Route path="/work" element={<RoutePlaceholder title="Selected Studio Builds" />} />
         <Route path="/quote" element={<RoutePlaceholder title="Get a Free Quote" />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
+      <Footer />
+      <ConceptPill />
     </BrowserRouter>
   )
 }
