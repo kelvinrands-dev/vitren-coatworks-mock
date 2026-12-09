@@ -8,7 +8,7 @@ import FinalCtaBanner from './FinalCtaBanner'
 
 export default function HomePage() {
   return (
-    <>
+    <main id="main-content">
       <HeroSection />
       <BeforeAfterProof />
       <ServicesOverview />
@@ -16,6 +16,6 @@ export default function HomePage() {
       <SelectedWork />
       <ReviewsAndFaq />
       <FinalCtaBanner />
-    </>
+    </main>
   )
 }
