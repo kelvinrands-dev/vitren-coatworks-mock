@@ -26,15 +26,6 @@
   --ease-bay-brake: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-@keyframes bay-softbox-in {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
 @keyframes bay-wordmark-in {
   from {
     opacity: 0;
@@ -46,39 +37,94 @@
   }
 }
 
-@keyframes car-bay-roll-mobile {
-  from {
-    opacity: 0;
-    transform: translate3d(-14%, 0, 0);
-  }
-  to {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-  }
-}
-
-@keyframes car-bay-roll-desktop {
-  from {
-    opacity: 0;
-    transform: translate3d(-22%, 0, 0);
-  }
-  to {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-  }
-}
-
-@keyframes gloss-sweep {
+@keyframes car-drive-in-mobile {
   0% {
     opacity: 0;
-    transform: translate3d(-115%, 0, 0) skewX(-18deg);
+    transform: translate3d(-48%, 0, 0);
   }
-  35% {
-    opacity: 0.22;
+  12% {
+    opacity: 1;
   }
   100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes car-drive-in-desktop {
+  0% {
     opacity: 0;
-    transform: translate3d(135%, 0, 0) skewX(-18deg);
+    transform: translate3d(-65%, 0, 0);
+  }
+  12% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes wheel-spin-mobile {
+  from {
+    transform: rotate(-340deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes wheel-spin-desktop {
+  from {
+    transform: rotate(-460deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes headlight-ignite {
+  0% {
+    opacity: 0;
+    transform: scale(0.84);
+  }
+  28% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+  46% {
+    opacity: 0.62;
+    transform: scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes light-beam-ignite {
+  from {
+    opacity: 0;
+    transform: scaleX(0.65);
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes taillight-ignite {
+  0% {
+    opacity: 0;
+    transform: scale(0.84);
+  }
+  35% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+  100% {
+    opacity: 0.94;
+    transform: scale(1);
   }
 }
 
@@ -93,82 +139,77 @@
   }
 }
 
-.hero-softbox-in {
-  animation: bay-softbox-in 500ms var(--ease-out) both;
-}
-
 .hero-wordmark-in {
-  animation: bay-wordmark-in 640ms var(--ease-out) 80ms both;
+  animation: bay-wordmark-in 640ms var(--ease-out) 60ms both;
 }
 
-.hero-car-roll {
-  animation: car-bay-roll-mobile 850ms var(--ease-bay-brake) 0ms both;
+.hero-car-drive {
+  animation: car-drive-in-mobile 1250ms var(--ease-bay-brake) 80ms both;
+}
+
+.hero-wheel-spin {
+  animation: wheel-spin-mobile 1250ms var(--ease-bay-brake) 80ms both;
 }
 
 @media (min-width: 768px) {
-  .hero-car-roll {
-    animation: car-bay-roll-desktop 900ms var(--ease-bay-brake) 0ms both;
+  .hero-car-drive {
+    animation: car-drive-in-desktop 1350ms var(--ease-bay-brake) 80ms both;
+  }
+
+  .hero-wheel-spin {
+    animation: wheel-spin-desktop 1350ms var(--ease-bay-brake) 80ms both;
   }
 }
 
-.hero-gloss-sweep {
-  animation: gloss-sweep 680ms var(--ease-out) 520ms both;
+.hero-headlight {
+  animation: headlight-ignite 520ms var(--ease-out) 1180ms both;
+}
+
+.hero-light-beam {
+  transform-origin: left center;
+  animation: light-beam-ignite 560ms var(--ease-out) 1220ms both;
+}
+
+.hero-taillight {
+  animation: taillight-ignite 480ms var(--ease-out) 1160ms both;
 }
 
 .hero-rise-1 {
-  animation: hero-rise 480ms var(--ease-out) 340ms both;
+  animation: hero-rise 460ms var(--ease-out) 100ms both;
 }
 
 .hero-rise-2 {
-  animation: hero-rise 480ms var(--ease-out) 420ms both;
+  animation: hero-rise 460ms var(--ease-out) 180ms both;
 }
 
 .hero-rise-3 {
-  animation: hero-rise 480ms var(--ease-out) 500ms both;
+  animation: hero-rise 460ms var(--ease-out) 260ms both;
 }
 
 .hero-wordmark-stroke {
   color: transparent;
-  -webkit-text-stroke: 1px rgba(142, 150, 164, 0.22);
+  -webkit-text-stroke: 1px rgba(142, 150, 164, 0.24);
 }
 
 @media (min-width: 768px) {
   .hero-wordmark-stroke {
-    -webkit-text-stroke-width: 1.25px;
+    -webkit-text-stroke-width: 1.5px;
   }
 }
 
-.hero-car-mask {
+.hero-reflection-fade {
   -webkit-mask-image: linear-gradient(
-      to right,
-      transparent 0%,
-      #000 10%,
-      #000 90%,
-      transparent 100%
-    ),
-    linear-gradient(
-      to bottom,
-      transparent 0%,
-      #000 8%,
-      #000 92%,
-      transparent 100%
-    );
-  -webkit-mask-composite: source-in;
+    to bottom,
+    rgba(0, 0, 0, 0.72) 0%,
+    rgba(0, 0, 0, 0.28) 38%,
+    transparent 76%
+  );
   mask-image: linear-gradient(
-      to right,
-      transparent 0%,
-      #000 10%,
-      #000 90%,
-      transparent 100%
-    ),
-    linear-gradient(
-      to bottom,
-      transparent 0%,
-      #000 8%,
-      #000 92%,
-      transparent 100%
-    );
-  mask-composite: intersect;
+    to bottom,
+    rgba(0, 0, 0, 0.72) 0%,
+    rgba(0, 0, 0, 0.28) 38%,
+    transparent 76%
+  );
 }
 
 .btn-transition {
@@ -193,8 +234,14 @@
     font-family: var(--font-sans);
     background-color: var(--color-obsidian);
     color: var(--color-ink-light);
+    caret-color: var(--color-caliper);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: rgba(220, 59, 42, 0.28);
+    color: var(--color-ink-light);
   }
 
   :focus-visible {
@@ -213,19 +260,17 @@
     scroll-behavior: auto !important;
   }
 
-  .hero-softbox-in,
   .hero-wordmark-in,
-  .hero-car-roll,
+  .hero-car-drive,
+  .hero-wheel-spin,
+  .hero-headlight,
+  .hero-light-beam,
+  .hero-taillight,
   .hero-rise-1,
   .hero-rise-2,
   .hero-rise-3 {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
-  }
-
-  .hero-gloss-sweep {
-    animation: none !important;
-    opacity: 0 !important;
   }
 }
