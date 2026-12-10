@@ -247,6 +247,14 @@
   transition-timing-function: var(--ease-out);
 }
 
+.badge-emblem-shadow {
+  filter: drop-shadow(0 8px 14px rgba(8, 9, 12, 0.52));
+}
+
+.badge-lift {
+  transition: transform 180ms var(--ease-out);
+}
+
 @media (hover: hover) and (pointer: fine) {
   .btn-crimson-hover:hover {
     background-color: var(--color-crimson-hover);
@@ -259,6 +267,10 @@
   .btn-ghost-hover:hover {
     border-color: rgba(142, 150, 164, 0.5);
     color: var(--color-ink-light);
+  }
+
+  .badge-lift:hover {
+    transform: translate3d(0, -2px, 0);
   }
 }
 

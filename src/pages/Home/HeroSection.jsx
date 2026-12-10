@@ -1,27 +1,5 @@
 import { Link } from 'react-router-dom'
-
-const SPEC_ITEMS = [
-  {
-    label: 'Google Rating',
-    value: '4.9★',
-    detail: '240+ Verified Reviews',
-  },
-  {
-    label: 'Ceramic Shield',
-    value: '9H SiO2',
-    detail: 'Certified Installer',
-  },
-  {
-    label: 'Protection',
-    value: 'CARFAX',
-    detail: 'Reported Warranty',
-  },
-  {
-    label: 'Environment',
-    value: 'CLIMATE',
-    detail: 'Controlled Studio Bay',
-  },
-]
+import HeroBadges from './HeroBadges'
 
 export default function HeroSection() {
   return (
@@ -247,29 +225,8 @@ export default function HeroSection() {
           </div>
         </div>
 
-        {/* Bottom 4-item calibrated telemetry spec bar (2x2 cards mobile, 4-col bar desktop) */}
-        <ul className="hero-rise-3 relative z-20 order-3 mt-5 grid grid-cols-2 gap-2.5 sm:mt-6 sm:gap-3 lg:mt-0 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-white/10 lg:border-t lg:border-white/10 lg:pt-4">
-          {SPEC_ITEMS.map((item) => (
-            <li
-              key={item.label}
-              className="flex flex-col justify-between rounded-lg border border-white/10 bg-[#202126]/80 px-3 py-2.5 text-left lg:rounded-none lg:border-0 lg:bg-transparent lg:px-5 lg:py-0 lg:first:pl-0 lg:last:pr-0"
-            >
-              <span className="flex items-center gap-1.5 font-mono text-[9.5px] tracking-[0.12em] text-[#9ea4b0] uppercase">
-                <span
-                  aria-hidden="true"
-                  className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#f21616]"
-                />
-                {item.label}
-              </span>
-              <span className="mt-1 font-display text-base font-bold tracking-[-0.02em] text-ink-light tabular-nums sm:text-lg lg:text-xl">
-                {item.value}
-              </span>
-              <span className="mt-0.5 text-[11px] leading-snug text-[#9ea4b0] lg:text-xs">
-                {item.detail}
-              </span>
-            </li>
-          ))}
-        </ul>
+        {/* Bottom 4-item machined metallic credentials (2 cols mobile, 1 row desktop) */}
+        <HeroBadges />
       </div>
     </section>
   )
