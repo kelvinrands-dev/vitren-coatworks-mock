@@ -5,7 +5,7 @@ export default function HeroSection() {
   return (
     <section
       aria-labelledby="hero-heading"
-      className="relative flex min-h-[calc(100dvh-65px)] flex-col overflow-x-clip border-b border-white/10 bg-graphite text-ink-light lg:h-[calc(100dvh-73px)] lg:min-h-[500px] lg:max-h-[920px]"
+      className="relative flex min-h-[calc(100dvh-65px)] flex-col overflow-x-clip border-b border-white/10 bg-graphite text-ink-light lg:h-[calc(100dvh-65px)] lg:min-h-[500px] lg:max-h-[920px]"
     >
       {/* Pure-CSS matte-graphite studio lighting falloff */}
       <div
@@ -22,7 +22,7 @@ export default function HeroSection() {
         <div className="order-2 mx-auto mt-5 max-w-[760px] text-center sm:mt-6 md:order-1 md:mt-0">
           <h1
             id="hero-heading"
-            className="hero-rise-1 mx-auto max-w-[20ch] text-balance font-display text-[clamp(1.7rem,4.2vw,3.15rem)] leading-[1.05] font-bold tracking-[-0.03em] text-ink-light lg:text-[clamp(1.85rem,min(3.4vw,5.2dvh),3.15rem)]"
+            className="hero-rise-1 mx-auto max-w-[20ch] text-balance font-display text-[clamp(1.7rem,4.2vw,3.15rem)] leading-[1.05] font-bold tracking-[-0.03em] text-ink-light lg:max-w-[21ch] lg:text-[clamp(2.35rem,min(3.6vw,6.6dvh),3.35rem)]"
           >
             Ceramic Coating &amp; Paint Correction in Scottsdale.
           </h1>

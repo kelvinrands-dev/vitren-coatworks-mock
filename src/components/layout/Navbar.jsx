@@ -34,7 +34,7 @@ export default function Navbar() {
     <>
       <header className="sticky top-0 z-40">
         <div className="relative z-50 border-b border-white/10 bg-graphite/88 shadow-[0_1px_0_rgba(14,16,20,0.18)] backdrop-blur-md backdrop-saturate-150">
-          <div className="mx-auto flex h-16 max-w-[1280px] items-center justify-between px-4 sm:px-6 lg:grid lg:h-[72px] lg:grid-cols-[1fr_auto_1fr] lg:items-center lg:px-8">
+          <div className="mx-auto flex h-16 max-w-[1280px] items-center justify-between px-4 sm:px-6 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:items-center lg:px-8">
             <Link
               to="/"
               onClick={() => setOpenForRoute(null)}
