@@ -33,6 +33,7 @@
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
   --ease-bay-brake: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -247,6 +248,87 @@
   transition-timing-function: var(--ease-out);
 }
 
+.btn-press:active {
+  transform: scale(0.96);
+}
+
+.nav-scrim {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 170ms var(--ease-out);
+}
+
+.nav-scrim[data-open="true"] {
+  opacity: 1;
+  pointer-events: auto;
+  transition: opacity 240ms var(--ease-drawer);
+}
+
+.nav-drawer {
+  opacity: 0;
+  clip-path: inset(0 0 100% 0);
+  transform: translate3d(0, -8px, 0);
+  pointer-events: none;
+  transition:
+    clip-path 170ms var(--ease-out),
+    transform 170ms var(--ease-out),
+    opacity 140ms var(--ease-out);
+}
+
+.nav-drawer[data-open="true"] {
+  opacity: 1;
+  clip-path: inset(0 0 0 0);
+  transform: translate3d(0, 0, 0);
+  pointer-events: auto;
+  transition:
+    clip-path 240ms var(--ease-drawer),
+    transform 240ms var(--ease-drawer),
+    opacity 180ms var(--ease-out);
+}
+
+.nav-drawer-item {
+  opacity: 0;
+  transform: translate3d(0, -6px, 0);
+  transition:
+    transform 130ms var(--ease-out),
+    opacity 120ms var(--ease-out);
+  transition-delay: 0ms;
+}
+
+.nav-drawer[data-open="true"] .nav-drawer-item {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition:
+    transform 220ms var(--ease-drawer),
+    opacity 180ms var(--ease-out);
+}
+
+.nav-drawer[data-open="true"] .nav-drawer-item-1 {
+  transition-delay: 35ms;
+}
+
+.nav-drawer[data-open="true"] .nav-drawer-item-2 {
+  transition-delay: 65ms;
+}
+
+.nav-drawer[data-open="true"] .nav-drawer-item-3 {
+  transition-delay: 90ms;
+}
+
+.nav-drawer[data-open="true"] .nav-drawer-item-4 {
+  transition-delay: 115ms;
+}
+
+.nav-drawer[data-open="true"] .nav-drawer-item-5 {
+  transition-delay: 140ms;
+}
+
+.nav-burger-bar {
+  transition:
+    transform 180ms var(--ease-out),
+    opacity 140ms var(--ease-out);
+}
+
 .badge-emblem-shadow {
   filter: drop-shadow(0 8px 14px rgba(8, 9, 12, 0.52));
 }
@@ -322,5 +404,10 @@
   .hero-ceramic-sheen {
     animation: none !important;
     opacity: 0 !important;
+  }
+
+  .nav-drawer,
+  .nav-drawer-item {
+    transform: none !important;
   }
 }
