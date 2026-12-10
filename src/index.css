@@ -1,23 +1,23 @@
 @import "tailwindcss";
 
 @theme {
-  --color-obsidian: #09090a;
-  --color-obsidian-surface: #121214;
-  --color-obsidian-border: #232326;
+  --color-obsidian: #0b0c0f;
+  --color-obsidian-surface: #14171d;
+  --color-obsidian-border: #232730;
 
-  --color-studio: #efeee8;
-  --color-studio-surface: #f9f8f5;
-  --color-studio-border: #d3ccc7;
+  --color-studio: #f3f4f6;
+  --color-studio-surface: #ffffff;
+  --color-studio-border: #e2e5ea;
 
-  --color-crimson: #ef0606;
-  --color-crimson-action: #cc0606;
-  --color-crimson-hover: #e80808;
-  --color-stone: #d3ccc7;
+  --color-crimson: #d10505;
+  --color-crimson-hover: #a80404;
+  --color-crimson-signal: #ef0606;
+  --color-titanium: #8e96a4;
 
-  --color-ink-light: #efeee8;
-  --color-ink-light-muted: #9e9893;
-  --color-ink-dark: #0b0b0c;
-  --color-ink-dark-muted: #54504d;
+  --color-ink-light: #f5f6f8;
+  --color-ink-light-muted: #9ca3af;
+  --color-ink-dark: #0e1014;
+  --color-ink-dark-muted: #525866;
 
   --font-display: "Archivo", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
@@ -221,7 +221,7 @@
 
 .hero-wordmark-stroke {
   color: transparent;
-  -webkit-text-stroke: 1px rgba(211, 204, 199, 0.22);
+  -webkit-text-stroke: 1px rgba(142, 150, 164, 0.24);
 }
 
 @media (min-width: 768px) {
@@ -254,15 +254,10 @@
 @media (hover: hover) and (pointer: fine) {
   .btn-crimson-hover:hover {
     background-color: var(--color-crimson-hover);
-    border-color: var(--color-crimson);
-  }
-
-  .btn-offwhite-hover:hover {
-    background-color: var(--color-stone);
   }
 
   .btn-ghost-hover:hover {
-    border-color: rgba(211, 204, 199, 0.45);
+    border-color: rgba(142, 150, 164, 0.5);
     color: var(--color-ink-light);
   }
 }
@@ -272,18 +267,18 @@
     font-family: var(--font-sans);
     background-color: var(--color-obsidian);
     color: var(--color-ink-light);
-    caret-color: var(--color-crimson);
+    caret-color: var(--color-crimson-signal);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
   ::selection {
     background-color: rgba(239, 6, 6, 0.28);
-    color: #ffffff;
+    color: var(--color-ink-light);
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-crimson);
+    outline: 2px solid var(--color-crimson-signal);
     outline-offset: 2px;
   }
 }
