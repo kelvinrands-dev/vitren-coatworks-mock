@@ -31,7 +31,7 @@ export default function Navbar() {
   }
 
   return (
-    <header className="sticky top-0 z-40 border-b border-obsidian-border bg-obsidian/95 md:bg-obsidian/90 md:backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-white/10 bg-[#27282c]/95 md:bg-[#27282c]/90 md:backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-[1280px] items-center justify-between px-4 sm:px-6 lg:h-[72px] lg:px-8">
         <Link
           to="/"
@@ -77,7 +77,7 @@ export default function Navbar() {
           </a>
           <Link
             to="/quote"
-            className="btn-transition btn-crimson-hover inline-flex min-h-[44px] items-center justify-center rounded-lg bg-crimson px-4 text-sm font-semibold text-ink-light"
+            className="btn-transition btn-racing-hover inline-flex min-h-[44px] items-center justify-center rounded-lg bg-[#e61115] px-4 text-sm font-semibold text-ink-light"
           >
             Get a Free Quote
           </Link>
@@ -86,7 +86,7 @@ export default function Navbar() {
         <div className="flex items-center gap-2 lg:hidden">
           <Link
             to="/quote"
-            className="btn-transition btn-crimson-hover inline-flex min-h-[44px] items-center justify-center rounded-lg bg-crimson px-3.5 text-xs font-semibold text-ink-light"
+            className="btn-transition btn-racing-hover inline-flex min-h-[44px] items-center justify-center rounded-lg bg-[#e61115] px-3.5 text-xs font-semibold text-ink-light"
           >
             Free Quote
           </Link>
@@ -98,7 +98,7 @@ export default function Navbar() {
             aria-expanded={menuOpen}
             aria-controls="mobile-nav-drawer"
             aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-obsidian-border bg-obsidian-surface text-ink-light"
+            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-white/10 bg-[#202126] text-ink-light"
           >
             {menuOpen ? (
               <svg
@@ -137,7 +137,7 @@ export default function Navbar() {
       {menuOpen && (
         <div
           id="mobile-nav-drawer"
-          className="border-t border-obsidian-border bg-obsidian px-4 pt-3 pb-5 lg:hidden"
+          className="border-t border-white/10 bg-[#202126] px-4 pt-3 pb-5 lg:hidden"
         >
           <nav aria-label="Mobile navigation" className="flex flex-col">
             {NAV_LINKS.map((item) => {
@@ -147,7 +147,7 @@ export default function Navbar() {
                   key={item.to}
                   to={item.to}
                   onClick={() => setOpenForRoute(null)}
-                  className={`flex min-h-[48px] items-center justify-between border-b border-obsidian-border/70 text-base font-medium ${
+                  className={`flex min-h-[48px] items-center justify-between border-b border-white/10 text-base font-medium ${
                     active ? 'text-ink-light' : 'text-ink-light-muted'
                   }`}
                 >
@@ -161,7 +161,7 @@ export default function Navbar() {
           <div className="mt-4 flex flex-col gap-3">
             <a
               href="tel:+14805550194"
-              className="flex min-h-[48px] items-center justify-between rounded-lg border border-obsidian-border bg-obsidian-surface px-4 font-mono text-sm text-ink-light tabular-nums"
+              className="flex min-h-[48px] items-center justify-between rounded-lg border border-white/10 bg-[#27282c] px-4 font-mono text-sm text-ink-light tabular-nums"
             >
               <span className="text-xs tracking-[0.08em] text-titanium uppercase">
                 Scottsdale Studio
@@ -171,7 +171,7 @@ export default function Navbar() {
             <Link
               to="/quote"
               onClick={() => setOpenForRoute(null)}
-              className="btn-transition btn-crimson-hover inline-flex min-h-[48px] w-full items-center justify-center rounded-lg bg-crimson px-5 text-sm font-semibold text-ink-light"
+              className="btn-transition btn-racing-hover inline-flex min-h-[48px] w-full items-center justify-center rounded-lg bg-[#e61115] px-5 text-sm font-semibold text-ink-light"
             >
               Get a Free Quote
             </Link>

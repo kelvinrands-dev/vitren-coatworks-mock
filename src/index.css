@@ -1,5 +1,14 @@
 @import "tailwindcss";
 
+:root {
+  --hero-graphite: #27282c;
+  --hero-graphite-deep: #202126;
+  --hero-graphite-line: rgba(255, 255, 255, 0.1);
+  --hero-racing-red: #e61115;
+  --hero-racing-red-hover: #c40d12;
+  --hero-racing-red-signal: #f21616;
+}
+
 @theme {
   --color-obsidian: #0b0c0f;
   --color-obsidian-surface: #14171d;
@@ -219,30 +228,17 @@
   animation: hero-rise 460ms var(--ease-out) 260ms both;
 }
 
-.hero-wordmark-stroke {
+.hero-wordmark-embossed {
+  background-image: linear-gradient(
+    180deg,
+    #45474f 0%,
+    #32333a 56%,
+    #27282c 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
   color: transparent;
-  -webkit-text-stroke: 1px rgba(142, 150, 164, 0.24);
-}
-
-@media (min-width: 768px) {
-  .hero-wordmark-stroke {
-    -webkit-text-stroke-width: 1.5px;
-  }
-}
-
-.hero-reflection-fade {
-  -webkit-mask-image: linear-gradient(
-    to bottom,
-    rgba(0, 0, 0, 0.72) 0%,
-    rgba(0, 0, 0, 0.28) 38%,
-    transparent 76%
-  );
-  mask-image: linear-gradient(
-    to bottom,
-    rgba(0, 0, 0, 0.72) 0%,
-    rgba(0, 0, 0, 0.28) 38%,
-    transparent 76%
-  );
+  filter: drop-shadow(0 18px 28px rgba(10, 11, 14, 0.65));
 }
 
 .btn-transition {
@@ -254,6 +250,10 @@
 @media (hover: hover) and (pointer: fine) {
   .btn-crimson-hover:hover {
     background-color: var(--color-crimson-hover);
+  }
+
+  .btn-racing-hover:hover {
+    background-color: var(--hero-racing-red-hover);
   }
 
   .btn-ghost-hover:hover {
