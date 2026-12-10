@@ -360,7 +360,7 @@ export default function HeroBadges() {
   return (
     <ul
       aria-label="Studio credentials"
-      className="hero-rise-3 relative z-20 order-3 mt-5 grid grid-cols-2 gap-x-4 gap-y-4 sm:mt-6 lg:mt-0 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-white/10 lg:border-t lg:border-white/10 lg:pt-4"
+      className="hero-rise-3 relative z-20 order-3 mt-5 grid grid-cols-2 gap-x-4 gap-y-4 sm:mt-6 md:mx-auto md:w-full md:max-w-[540px] md:gap-x-8 md:gap-y-6 md:border-t md:border-white/10 md:pt-6 lg:mx-0 lg:mt-0 lg:max-w-none lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-white/10 lg:pt-3 xl:pt-4"
     >
       {HERO_BADGES.map(({ id, title, detail, Badge }) => (
         <li

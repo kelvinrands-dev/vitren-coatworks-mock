@@ -5,7 +5,7 @@ export default function HeroSection() {
   return (
     <section
       aria-labelledby="hero-heading"
-      className="relative flex min-h-[calc(100dvh-65px)] flex-col overflow-x-clip border-b border-white/10 bg-graphite text-ink-light lg:h-[calc(100dvh-73px)] lg:min-h-[600px] lg:max-h-[920px]"
+      className="relative flex min-h-[calc(100dvh-65px)] flex-col overflow-x-clip border-b border-white/10 bg-graphite text-ink-light lg:h-[calc(100dvh-73px)] lg:min-h-[500px] lg:max-h-[920px]"
     >
       {/* Pure-CSS matte-graphite studio lighting falloff */}
       <div
@@ -17,49 +17,49 @@ export default function HeroSection() {
         }}
       />
 
-      <div className="relative z-10 mx-auto flex w-full max-w-[1280px] flex-1 flex-col justify-between px-4 pt-10 pb-5 sm:px-6 sm:pt-12 sm:pb-6 lg:px-8 lg:pt-6 lg:pb-6">
-        {/* Copy & CTAs: below car on mobile (order-2), above car on desktop (lg:order-1) */}
-        <div className="order-2 mx-auto mt-5 max-w-[760px] text-center sm:mt-6 lg:order-1 lg:mt-0">
+      <div className="relative z-10 mx-auto flex w-full max-w-[1280px] flex-1 flex-col justify-between px-4 pt-10 pb-5 sm:px-6 sm:pt-12 sm:pb-6 md:pt-10 md:pb-8 lg:px-8 lg:pt-4 lg:pb-4 xl:pt-6 xl:pb-6">
+        {/* Copy & CTAs: below car on mobile (<md), above car on tablet/desktop (md+) */}
+        <div className="order-2 mx-auto mt-5 max-w-[760px] text-center sm:mt-6 md:order-1 md:mt-0">
           <h1
             id="hero-heading"
-            className="hero-rise-1 mx-auto max-w-[20ch] text-balance font-display text-[clamp(1.7rem,4.2vw,3.15rem)] leading-[1.05] font-bold tracking-[-0.03em] text-ink-light"
+            className="hero-rise-1 mx-auto max-w-[20ch] text-balance font-display text-[clamp(1.7rem,4.2vw,3.15rem)] leading-[1.05] font-bold tracking-[-0.03em] text-ink-light lg:text-[clamp(1.85rem,min(3.4vw,5.2dvh),3.15rem)]"
           >
             Ceramic Coating &amp; Paint Correction in Scottsdale.
           </h1>
 
-          <p className="hero-rise-2 mx-auto mt-2.5 max-w-[54ch] text-sm leading-relaxed text-ink-light-muted sm:text-[15px] lg:mt-3 lg:max-w-[64ch]">
+          <p className="hero-rise-2 mx-auto mt-2.5 max-w-[54ch] text-sm leading-relaxed text-ink-light-muted sm:text-[15px] lg:mt-2 lg:max-w-[64ch] lg:text-sm xl:mt-3 xl:text-[15px]">
             Restoring factory-beating gloss and locking it in for years under
             Arizona sun.
           </p>
 
-          <div className="hero-rise-2 mt-4 flex flex-col items-stretch justify-center gap-2.5 sm:mt-5 sm:flex-row sm:items-center sm:gap-3 lg:mt-4">
+          <div className="hero-rise-2 mt-4 flex flex-col items-stretch justify-center gap-2.5 sm:mt-5 sm:flex-row sm:items-center sm:gap-3 lg:mt-3 xl:mt-4">
             <Link
               to="/quote"
-              className="btn-transition btn-racing-hover inline-flex min-h-[46px] items-center justify-center rounded-lg bg-racing px-6 text-sm font-semibold text-ink-light sm:text-[15px]"
+              className="btn-transition btn-racing-hover inline-flex min-h-[46px] items-center justify-center rounded-lg bg-racing px-6 text-sm font-semibold text-ink-light sm:text-[15px] lg:min-h-[44px] xl:min-h-[46px]"
             >
               Get a Free Quote
             </Link>
             <a
               href="#before-after"
-              className="btn-transition btn-ghost-hover inline-flex min-h-[46px] items-center justify-center rounded-lg border border-white/15 bg-graphite-deep/85 px-6 text-sm font-medium text-ink-light sm:text-[15px]"
+              className="btn-transition btn-ghost-hover inline-flex min-h-[46px] items-center justify-center rounded-lg border border-white/15 bg-graphite-deep/85 px-6 text-sm font-medium text-ink-light sm:text-[15px] lg:min-h-[44px] xl:min-h-[46px]"
             >
               See Real Results
             </a>
           </div>
         </div>
 
-        {/* Studio vehicle showcase stage: above headline on mobile (order-1), centered on desktop (lg:order-2) */}
-        <div className="relative order-1 flex flex-1 flex-col justify-center py-2 sm:py-3 lg:order-2 lg:py-0">
+        {/* Studio vehicle showcase stage: above headline on mobile (<md), centered below CTAs on tablet/desktop (md+) */}
+        <div className="relative order-1 flex flex-1 flex-col justify-center py-2 sm:py-3 md:order-2 md:mt-6 md:py-0 lg:mt-5 xl:mt-7">
           {/* Monumental embossed brand wordmark behind the car */}
           <p
             aria-hidden="true"
-            className="hero-wordmark-in hero-wordmark-embossed pointer-events-none absolute top-1/2 left-1/2 z-0 -translate-x-1/2 -translate-y-[78%] font-display text-[clamp(4.2rem,22vw,14.5rem)] leading-none font-extrabold tracking-[0.06em] whitespace-nowrap uppercase select-none lg:-translate-y-[74%]"
+            className="hero-wordmark-in hero-wordmark-embossed pointer-events-none absolute top-1/2 left-1/2 z-0 -translate-x-1/2 -translate-y-[78%] font-display text-[clamp(4.2rem,22vw,14.5rem)] leading-none font-extrabold tracking-[0.06em] whitespace-nowrap uppercase select-none md:text-[clamp(6.8rem,18vw,9.8rem)] md:-translate-y-[80%] lg:text-[clamp(5.6rem,min(17vw,22.5dvh),13.5rem)] lg:-translate-y-[82%]"
           >
             VITREN
           </p>
 
           {/* Moving vehicle assembly: car + spinning wheels + gloss sweep + parked lights + dual-layer contact shadow */}
-          <div className="hero-car-drive relative z-10 mx-auto w-full max-w-[820px] lg:max-w-[min(860px,calc((100dvh-330px)*2.65))]">
+          <div className="hero-car-drive relative z-10 mx-auto w-full max-w-[820px] md:max-w-[680px] lg:max-w-[min(860px,calc((100dvh-345px)*2.35))]">
             {/* Main transparent car PNG + synced wheel overlays + ceramic gloss sweep + lights */}
             <div className="relative z-20 aspect-[1161/356] w-full">
               <img
