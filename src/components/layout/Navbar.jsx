@@ -41,7 +41,7 @@ export default function Navbar() {
           <span className="font-display text-lg font-bold tracking-[-0.03em] text-ink-light sm:text-xl">
             VITREN
           </span>
-          <span className="hidden font-mono text-[10px] tracking-[0.18em] text-titanium uppercase sm:inline">
+          <span className="hidden font-mono text-[10px] tracking-[0.18em] text-stone/75 uppercase sm:inline">
             COATWORKS
           </span>
         </Link>
@@ -77,7 +77,7 @@ export default function Navbar() {
           </a>
           <Link
             to="/quote"
-            className="btn-transition btn-caliper-hover inline-flex min-h-[44px] items-center justify-center rounded-lg bg-caliper px-4 text-sm font-semibold text-ink-light"
+            className="btn-transition btn-offwhite-hover inline-flex min-h-[44px] items-center justify-center rounded-[4px] bg-ink-light px-4 text-sm font-semibold text-obsidian"
           >
             Get a Free Quote
           </Link>
@@ -86,7 +86,7 @@ export default function Navbar() {
         <div className="flex items-center gap-2 lg:hidden">
           <Link
             to="/quote"
-            className="btn-transition btn-caliper-hover inline-flex min-h-[44px] items-center justify-center rounded-lg bg-caliper px-3.5 text-xs font-semibold text-ink-light"
+            className="btn-transition btn-offwhite-hover inline-flex min-h-[44px] items-center justify-center rounded-[4px] bg-ink-light px-3.5 text-xs font-semibold text-obsidian"
           >
             Free Quote
           </Link>
@@ -98,7 +98,7 @@ export default function Navbar() {
             aria-expanded={menuOpen}
             aria-controls="mobile-nav-drawer"
             aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-obsidian-border bg-obsidian-surface text-ink-light"
+            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[4px] border border-obsidian-border bg-obsidian-surface text-ink-light"
           >
             {menuOpen ? (
               <svg
@@ -152,7 +152,7 @@ export default function Navbar() {
                   }`}
                 >
                   <span>{item.label}</span>
-                  <span className="font-mono text-xs text-titanium">→</span>
+                  <span className="font-mono text-xs text-stone/75">→</span>
                 </Link>
               )
             })}
@@ -161,9 +161,9 @@ export default function Navbar() {
           <div className="mt-4 flex flex-col gap-3">
             <a
               href="tel:+14805550194"
-              className="flex min-h-[48px] items-center justify-between rounded-lg border border-obsidian-border bg-obsidian-surface px-4 font-mono text-sm text-ink-light tabular-nums"
+              className="flex min-h-[48px] items-center justify-between rounded-[4px] border border-obsidian-border bg-obsidian-surface px-4 font-mono text-sm text-ink-light tabular-nums"
             >
-              <span className="text-xs tracking-[0.08em] text-titanium uppercase">
+              <span className="text-xs tracking-[0.08em] text-stone/75 uppercase">
                 Scottsdale Studio
               </span>
               <span>(480) 555-0194</span>
@@ -171,7 +171,7 @@ export default function Navbar() {
             <Link
               to="/quote"
               onClick={() => setOpenForRoute(null)}
-              className="btn-transition btn-caliper-hover inline-flex min-h-[48px] w-full items-center justify-center rounded-lg bg-caliper px-5 text-sm font-semibold text-ink-light"
+              className="btn-transition btn-offwhite-hover inline-flex min-h-[48px] w-full items-center justify-center rounded-[4px] bg-ink-light px-5 text-sm font-semibold text-obsidian"
             >
               Get a Free Quote
             </Link>

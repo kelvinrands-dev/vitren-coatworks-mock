@@ -20,7 +20,7 @@ function TelemetryGauge({ label, value, sublabel }) {
           cy="74"
           r="72"
           fill="none"
-          stroke="rgba(142, 150, 164, 0.16)"
+          stroke="rgba(211, 204, 199, 0.16)"
           strokeWidth="1"
         />
         <circle
@@ -28,13 +28,13 @@ function TelemetryGauge({ label, value, sublabel }) {
           cy="74"
           r="72"
           fill="none"
-          stroke="#DC3B2A"
+          stroke="#EF0606"
           strokeWidth="1.5"
           strokeDasharray="112 452"
           strokeLinecap="round"
         />
       </svg>
-      <span className="font-mono text-[9.5px] tracking-[0.12em] text-titanium uppercase">
+      <span className="font-mono text-[9.5px] tracking-[0.12em] text-stone/80 uppercase">
         {label}
       </span>
       <span className="mt-1 font-display text-2xl font-bold tracking-[-0.02em] text-ink-light tabular-nums">
@@ -64,13 +64,13 @@ export default function HeroSection() {
         className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[50%_38%] opacity-95 select-none lg:object-[50%_74%]"
       />
 
-      {/* Atmospheric vignette for headline legibility & seamless #0B0C0F edges */}
+      {/* Atmospheric vignette for headline legibility & seamless #09090A edges */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            'linear-gradient(to bottom, rgba(11,12,15,0.72) 0%, rgba(11,12,15,0.18) 28%, rgba(11,12,15,0.08) 54%, rgba(11,12,15,0.78) 88%, rgba(11,12,15,0.96) 100%), radial-gradient(ellipse 88% 76% at 50% 52%, transparent 45%, rgba(11,12,15,0.82) 100%)',
+            'linear-gradient(to bottom, rgba(9,9,10,0.74) 0%, rgba(9,9,10,0.20) 28%, rgba(9,9,10,0.08) 54%, rgba(9,9,10,0.80) 88%, rgba(9,9,10,0.97) 100%), radial-gradient(ellipse 88% 76% at 50% 52%, transparent 45%, rgba(9,9,10,0.84) 100%)',
         }}
       />
 
@@ -92,13 +92,13 @@ export default function HeroSection() {
           <div className="hero-rise-2 mt-5 flex flex-col items-stretch justify-center gap-3 sm:mt-6 sm:flex-row sm:items-center">
             <Link
               to="/quote"
-              className="btn-transition btn-caliper-hover inline-flex min-h-[48px] items-center justify-center rounded-lg bg-caliper px-6 text-sm font-semibold text-ink-light sm:text-[15px]"
+              className="btn-transition btn-crimson-hover inline-flex min-h-[48px] items-center justify-center rounded-[4px] border border-crimson/50 bg-crimson-action px-6 text-sm font-semibold text-white sm:text-[15px]"
             >
               Get a Free Quote
             </Link>
             <a
               href="#before-after"
-              className="btn-transition btn-ghost-hover inline-flex min-h-[48px] items-center justify-center rounded-lg border border-obsidian-border bg-obsidian-surface/75 px-6 text-sm font-medium text-ink-light sm:text-[15px]"
+              className="btn-transition btn-ghost-hover inline-flex min-h-[48px] items-center justify-center rounded-[4px] border border-obsidian-border bg-obsidian-surface/80 px-6 text-sm font-medium text-ink-light sm:text-[15px]"
             >
               See Real Results
             </a>
@@ -169,7 +169,7 @@ export default function HeroSection() {
                 />
               </div>
 
-              {/* Front Matrix LED headlight: slanted lens housing core (no floating round ball) */}
+              {/* Front Matrix LED headlight: slanted lens housing core */}
               <div
                 aria-hidden="true"
                 style={{
@@ -223,7 +223,7 @@ export default function HeroSection() {
                 />
               </div>
 
-              {/* Rear Caliper Vermilion 992 horizontal LED taillight blade */}
+              {/* Rear Signal Crimson 992 horizontal LED taillight blade */}
               <div
                 aria-hidden="true"
                 style={{
@@ -236,12 +236,12 @@ export default function HeroSection() {
                   className="h-full w-full rounded-full"
                   style={{
                     background:
-                      'linear-gradient(90deg, transparent 0%, rgba(255,95,72,0.95) 22%, rgba(255,140,115,0.98) 52%, rgba(220,59,42,0.8) 82%, transparent 100%)',
+                      'linear-gradient(90deg, transparent 0%, rgba(239,6,6,0.96) 22%, rgba(255,110,110,0.98) 52%, rgba(204,6,6,0.84) 82%, transparent 100%)',
                   }}
                 />
               </div>
 
-              {/* Subtle wide diffused red taillight ambient bloom */}
+              {/* Subtle wide diffused crimson taillight ambient bloom */}
               <div
                 aria-hidden="true"
                 style={{
@@ -254,7 +254,7 @@ export default function HeroSection() {
                   className="h-full w-full rounded-full"
                   style={{
                     background:
-                      'radial-gradient(ellipse at center, rgba(220,59,42,0.5) 0%, rgba(220,59,42,0.12) 56%, transparent 100%)',
+                      'radial-gradient(ellipse at center, rgba(239,6,6,0.52) 0%, rgba(239,6,6,0.12) 56%, transparent 100%)',
                   }}
                 />
               </div>
@@ -266,7 +266,7 @@ export default function HeroSection() {
               className="relative z-10 mx-auto -mt-[1.6%] h-4 w-[86%] rounded-full sm:h-6"
               style={{
                 background:
-                  'radial-gradient(ellipse at center, rgba(5,6,8,0.92) 0%, rgba(5,6,8,0.58) 52%, transparent 78%)',
+                  'radial-gradient(ellipse at center, rgba(5,5,6,0.94) 0%, rgba(5,5,6,0.58) 52%, transparent 78%)',
               }}
             />
 
@@ -284,7 +284,7 @@ export default function HeroSection() {
                   decoding="async"
                   className="block h-full w-full -scale-y-100 object-contain opacity-[0.34] blur-[1.5px]"
                 />
-                {/* Soft taillight reflection kiss on wet epoxy */}
+                {/* Soft crimson taillight reflection kiss on wet epoxy */}
                 <div
                   style={{ left: '8.4%', top: '34%' }}
                   className="hero-taillight absolute h-[24%] w-[11%] -translate-x-1/2 rounded-full mix-blend-screen"
@@ -293,7 +293,7 @@ export default function HeroSection() {
                     className="h-full w-full rounded-full"
                     style={{
                       background:
-                        'radial-gradient(ellipse, rgba(220,59,42,0.34) 0%, transparent 72%)',
+                        'radial-gradient(ellipse, rgba(239,6,6,0.36) 0%, transparent 72%)',
                     }}
                   />
                 </div>
@@ -338,7 +338,7 @@ export default function HeroSection() {
             >
               <span
                 aria-hidden="true"
-                className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-caliper sm:mt-0"
+                className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-crimson sm:mt-0"
               />
               <span>{item.label}</span>
             </li>
