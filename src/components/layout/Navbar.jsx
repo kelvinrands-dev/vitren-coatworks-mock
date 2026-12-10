@@ -33,7 +33,7 @@ export default function Navbar() {
   return (
     <>
       <header className="sticky top-0 z-40">
-        <div className="relative z-50 border-b border-white/10 bg-[#27282c]/88 shadow-[0_1px_0_rgba(14,16,20,0.18)] backdrop-blur-md backdrop-saturate-150">
+        <div className="relative z-50 border-b border-white/10 bg-graphite/88 shadow-[0_1px_0_rgba(14,16,20,0.18)] backdrop-blur-md backdrop-saturate-150">
           <div className="mx-auto flex h-16 max-w-[1280px] items-center justify-between px-4 sm:px-6 lg:grid lg:h-[72px] lg:grid-cols-[1fr_auto_1fr] lg:items-center lg:px-8">
             <Link
               to="/"
@@ -62,7 +62,7 @@ export default function Navbar() {
                     className={`btn-transition inline-flex min-h-[44px] items-center text-sm font-medium ${
                       active
                         ? 'text-ink-light'
-                        : 'text-[#b4b9c4] hover:text-ink-light'
+                        : 'text-ink-light-muted hover:text-ink-light'
                     }`}
                   >
                     {item.label}
@@ -74,13 +74,13 @@ export default function Navbar() {
             <div className="hidden items-center gap-5 lg:flex lg:justify-self-end">
               <a
                 href="tel:+14805550194"
-                className="btn-transition inline-flex min-h-[44px] items-center font-mono text-xs tracking-[0.06em] text-[#b4b9c4] tabular-nums hover:text-ink-light"
+                className="btn-transition inline-flex min-h-[44px] items-center font-mono text-xs tracking-[0.06em] text-ink-light-muted tabular-nums hover:text-ink-light"
               >
                 (480) 555-0194
               </a>
               <Link
                 to="/quote"
-                className="btn-transition btn-racing-hover btn-press inline-flex min-h-[44px] items-center justify-center rounded-lg bg-[#e61115] px-4 text-sm font-semibold text-ink-light"
+                className="btn-transition btn-racing-hover btn-press inline-flex min-h-[44px] items-center justify-center rounded-lg bg-racing px-4 text-sm font-semibold text-ink-light"
               >
                 Get a Free Quote
               </Link>
@@ -90,7 +90,7 @@ export default function Navbar() {
               <Link
                 to="/quote"
                 onClick={() => setOpenForRoute(null)}
-                className="btn-transition btn-racing-hover btn-press inline-flex min-h-[44px] items-center justify-center rounded-lg bg-[#e61115] px-3.5 text-xs font-semibold text-ink-light"
+                className="btn-transition btn-racing-hover btn-press inline-flex min-h-[44px] items-center justify-center rounded-lg bg-racing px-3.5 text-xs font-semibold text-ink-light"
               >
                 Free Quote
               </Link>
@@ -102,7 +102,7 @@ export default function Navbar() {
                 aria-expanded={menuOpen}
                 aria-controls="mobile-nav-drawer"
                 aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-                className="btn-transition btn-press inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-white/10 bg-[#202126] text-ink-light"
+                className="btn-transition btn-press inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-white/10 bg-graphite-deep text-ink-light"
               >
                 <span className="relative block h-4 w-[18px]" aria-hidden="true">
                   <span
@@ -132,7 +132,7 @@ export default function Navbar() {
           data-open={menuOpen ? 'true' : 'false'}
           aria-hidden={!menuOpen}
           inert={!menuOpen}
-          className="nav-drawer absolute inset-x-0 top-full z-40 border-b border-white/15 bg-[#1f2025]/88 px-4 pt-2 pb-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_24px_48px_rgba(8,9,12,0.55)] backdrop-blur-md backdrop-saturate-150 lg:hidden"
+          className="nav-drawer absolute inset-x-0 top-full z-40 border-b border-white/15 bg-graphite-deep/88 px-4 pt-2 pb-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_24px_48px_rgba(8,9,12,0.55)] backdrop-blur-md backdrop-saturate-150 lg:hidden"
         >
           <nav aria-label="Mobile navigation" className="flex flex-col">
             {NAV_LINKS.map((item, index) => {
@@ -143,7 +143,7 @@ export default function Navbar() {
                   to={item.to}
                   onClick={() => setOpenForRoute(null)}
                   className={`nav-drawer-item nav-drawer-item-${index + 1} flex min-h-[48px] items-center justify-between border-b border-white/10 text-base font-medium ${
-                    active ? 'text-ink-light' : 'text-[#b4b9c4]'
+                    active ? 'text-ink-light' : 'text-ink-light-muted'
                   }`}
                 >
                   <span>{item.label}</span>

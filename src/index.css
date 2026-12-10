@@ -1,30 +1,22 @@
 @import "tailwindcss";
 
-:root {
-  --hero-graphite: #27282c;
-  --hero-graphite-deep: #202126;
-  --hero-graphite-line: rgba(255, 255, 255, 0.1);
-  --hero-racing-red: #e61115;
-  --hero-racing-red-hover: #c40d12;
-  --hero-racing-red-signal: #f21616;
-}
-
 @theme {
-  --color-obsidian: #0b0c0f;
-  --color-obsidian-surface: #14171d;
-  --color-obsidian-border: #232730;
+  --color-graphite: #27282c;
+  --color-graphite-deep: #202126;
+  --color-graphite-surface: #303238;
+  --color-graphite-border: #3a3c44;
 
   --color-studio: #f3f4f6;
   --color-studio-surface: #ffffff;
   --color-studio-border: #e2e5ea;
 
-  --color-crimson: #d10505;
-  --color-crimson-hover: #a80404;
-  --color-crimson-signal: #ef0606;
+  --color-racing: #e61115;
+  --color-racing-hover: #c40d12;
+  --color-racing-signal: #f21616;
   --color-titanium: #8e96a4;
 
   --color-ink-light: #f5f6f8;
-  --color-ink-light-muted: #9ca3af;
+  --color-ink-light-muted: #b4b9c4;
   --color-ink-dark: #0e1014;
   --color-ink-dark-muted: #525866;
 
@@ -357,12 +349,8 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .btn-crimson-hover:hover {
-    background-color: var(--color-crimson-hover);
-  }
-
   .btn-racing-hover:hover {
-    background-color: var(--hero-racing-red-hover);
+    background-color: var(--color-racing-hover);
   }
 
   .btn-ghost-hover:hover {
@@ -378,20 +366,20 @@
 @layer base {
   body {
     font-family: var(--font-sans);
-    background-color: var(--color-obsidian);
+    background-color: var(--color-graphite);
     color: var(--color-ink-light);
-    caret-color: var(--color-crimson-signal);
+    caret-color: var(--color-racing-signal);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
   ::selection {
-    background-color: rgba(239, 6, 6, 0.28);
+    background-color: rgba(242, 22, 22, 0.28);
     color: var(--color-ink-light);
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-crimson-signal);
+    outline: 2px solid var(--color-racing-signal);
     outline-offset: 2px;
   }
 }

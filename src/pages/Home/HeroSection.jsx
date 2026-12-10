@@ -5,7 +5,7 @@ export default function HeroSection() {
   return (
     <section
       aria-labelledby="hero-heading"
-      className="relative flex min-h-[calc(100dvh-65px)] flex-col overflow-x-clip border-b border-white/10 bg-[#27282c] text-ink-light lg:h-[calc(100dvh-73px)] lg:min-h-[600px] lg:max-h-[920px]"
+      className="relative flex min-h-[calc(100dvh-65px)] flex-col overflow-x-clip border-b border-white/10 bg-graphite text-ink-light lg:h-[calc(100dvh-73px)] lg:min-h-[600px] lg:max-h-[920px]"
     >
       {/* Pure-CSS matte-graphite studio lighting falloff */}
       <div
@@ -27,7 +27,7 @@ export default function HeroSection() {
             Ceramic Coating &amp; Paint Correction in Scottsdale.
           </h1>
 
-          <p className="hero-rise-2 mx-auto mt-2.5 max-w-[54ch] text-sm leading-relaxed text-[#b8bdc7] sm:text-[15px] lg:mt-3 lg:max-w-[64ch]">
+          <p className="hero-rise-2 mx-auto mt-2.5 max-w-[54ch] text-sm leading-relaxed text-ink-light-muted sm:text-[15px] lg:mt-3 lg:max-w-[64ch]">
             Restoring factory-beating gloss and locking it in for years under
             Arizona sun.
           </p>
@@ -35,13 +35,13 @@ export default function HeroSection() {
           <div className="hero-rise-2 mt-4 flex flex-col items-stretch justify-center gap-2.5 sm:mt-5 sm:flex-row sm:items-center sm:gap-3 lg:mt-4">
             <Link
               to="/quote"
-              className="btn-transition btn-racing-hover inline-flex min-h-[46px] items-center justify-center rounded-lg bg-[#e61115] px-6 text-sm font-semibold text-ink-light sm:text-[15px]"
+              className="btn-transition btn-racing-hover inline-flex min-h-[46px] items-center justify-center rounded-lg bg-racing px-6 text-sm font-semibold text-ink-light sm:text-[15px]"
             >
               Get a Free Quote
             </Link>
             <a
               href="#before-after"
-              className="btn-transition btn-ghost-hover inline-flex min-h-[46px] items-center justify-center rounded-lg border border-white/15 bg-[#202126]/85 px-6 text-sm font-medium text-ink-light sm:text-[15px]"
+              className="btn-transition btn-ghost-hover inline-flex min-h-[46px] items-center justify-center rounded-lg border border-white/15 bg-graphite-deep/85 px-6 text-sm font-medium text-ink-light sm:text-[15px]"
             >
               See Real Results
             </a>

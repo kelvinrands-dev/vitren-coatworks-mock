@@ -1,16 +1,15 @@
-<!-- SEED: established with the user before implementation; re-run /impeccable document once there's code to capture the actual tokens and components. -->
 ---
 name: Vitren Coatworks
-description: High-contrast alternating Obsidian & Studio Gallery design system for Scottsdale ceramic coating and paint correction.
+description: High-contrast alternating Matte Graphite & Studio Gallery design system for Scottsdale ceramic coating and paint correction.
 ---
 
 ## Overview
 **Creative North Star: "The Inspection Bay"**
 
-Vitren Coatworks pairs the high-drama poise of a dark ceramic curing bay with the unforgiving clarity of a high-CRI paint-inspection bay. Rather than blending pages into one uniform dark or light template, sections alternate decisively between Obsidian Dark and Studio Gallery Light with hard architectural cuts, signaling each stage of the buyer's journey—from 3-second trust in the hero to measurable 50/50 swirl removal proof.
+Vitren Coatworks pairs the composed precision of a matte-graphite ceramic curing studio with the unforgiving clarity of a high-CRI paint-inspection bay. Rather than blending pages into one uniform dark or light template, sections alternate decisively between Matte Graphite Dark and Studio Gallery Light with hard architectural cuts, signaling each stage of the buyer's journey—from 3-second trust in the hero to measurable 50/50 swirl removal proof.
 
 **Key Characteristics:**
-- **Alternating Bay Polarity:** Hard, intentional transitions between Obsidian Dark (`#0B0C0F`) and Studio Gallery Light (`#F3F4F6`) sections.
+- **Alternating Bay Polarity:** Hard, intentional transitions between Matte Graphite Dark (`#27282C`) and Studio Gallery Light (`#F3F4F6`) sections.
 - **Calibrated Precision:** Specs, pricing, warranty durations, and process indices read like studio instruments rather than marketing fluff.
 - **Imagery Stance:** Real automotive studio photography only—generated/sourced and compressed to WebP via `npm run optimize:images`. Never substitute cartoon characters or vector car illustrations.
 - **Motion Grammar:** Strictly GPU-composited (`transform`, `opacity`, `clip-path`) with damped physical deceleration and full `prefers-reduced-motion` support.
@@ -19,14 +18,15 @@ Vitren Coatworks pairs the high-drama poise of a dark ceramic curing bay with th
 
 Restrained alternating polarity strategy: neutrals define each bay's atmosphere, while brand accents occupy strictly `< 5%` of the viewport.
 
-- **Primary Accent:** Crimson Red (`#D10505` / `#EF0606` luminous accents), Deep Crimson Hover (`#A80404`) — reserved for primary conversion CTAs, the active 50/50 slider handle, and key calibration markers.
-- **Secondary Metallic Accent:** Cool Titanium Silver (`#8E96A4`) — monumental outlined hero wordmark, hairline structural rules, and secondary spec ticks.
-- **Dark Bay Neutrals (Obsidian):**
-  - Studio Obsidian Ground (`#0B0C0F`)
-  - Elevated Graphite Surface (`#14171D`)
-  - Dark Hairline Border (`#232730`)
+- **Primary Accent:** Racing Red (`#E61115` base CTA fill, `#C40D12` hover/pressed state, `#F21616` luminous signal accents) — flat solid red on UI buttons, active states, and calibration ticks; dimensional enamel gradients reserved strictly for physical emblems/badges.
+- **Secondary Metallic Accent:** Cool Titanium Silver (`#8E96A4`) — machined emblem bevel rims, hairline structural rules, and secondary spec ticks.
+- **Dark Bay Neutrals (Matte Graphite):**
+  - Matte Graphite Ground (`#27282C`) — Hero and alternating dark sections
+  - Recessed Deep Graphite (`#202126`) — secondary buttons, inputs, mobile overlay drawer base
+  - Elevated Graphite Card Surface (`#303238`) — service cards and showcase frames on dark bays
+  - Dark Hairline Border (`#3A3C44` / `rgba(255, 255, 255, 0.10)`)
   - Crisp Off-White Ink (`#F5F6F8`)
-  - Muted Titanium Ink (`#9CA3AF`)
+  - Muted Titanium Ink (`#B4B9C4`)
 - **Light Bay Neutrals (Studio Gallery):**
   - Studio Alabaster Ground (`#F3F4F6`)
   - Pure Card Surface (`#FFFFFF`)
@@ -34,15 +34,15 @@ Restrained alternating polarity strategy: neutrals define each bay's atmosphere,
   - Deep Obsidian Ink (`#0E1014`)
   - Slate Secondary Ink (`#525866`)
 
-**The No Pure-Black Rule.** Never use `#000000` for backgrounds or surfaces; Studio Obsidian (`#0B0C0F`) prevents OLED text halation and preserves dark vehicle silhouettes and floor reflections.
+**The No Pure-Black Rule.** Never use `#000000` for backgrounds or surfaces; Matte Graphite (`#27282C`) and Recessed Deep Graphite (`#202126`) separate both bright clear-coated paintwork and dark tires/carbon aero cleanly while preventing OLED halation.
 
-**The 5% Crimson Rule.** Crimson Red (`#D10505` / `#EF0606`) signals primary action and precision focus only—never flood full backgrounds or large containers with accent red.
+**The 5% Racing Red Rule.** Racing Red (`#E61115` / `#F21616`) signals primary action and precision focus only—never flood full backgrounds or large containers with accent red.
 
 **The Polarity Inversion Rule.** Active toggles, filter tabs, and pressed states flip decisively between Dark Bay and Light Bay polarity rather than using timid gray tints.
 
 ## Typography
 
-- **Display / Headlines:** `Archivo` (weights `600`, `700`; tight tracking `-0.03em`; leading `1.02`–`1.1`) — razor-sharp motorsport signage authority and monumental outlined hero wordmarks.
+- **Display / Headlines:** `Archivo` (weights `600`, `700`; tight tracking `-0.03em`; leading `1.02`–`1.1`) — razor-sharp motorsport signage authority and sculpted hero backplate wordmarks.
 - **Body / UI:** `Manrope` (weights `400`, `500`, `600`; leading `1.55`–`1.65`) — clean Swiss legibility across desktop and mobile viewports.
 - **Specs / Prices / Indices:** `JetBrains Mono` (weights `400`, `500`; `font-variant-numeric: tabular-nums`; uppercase labels at `0.08em` tracking) — calibrated instrument readouts (`01 / 04`, `9H SiO2`, `$899`).
 
@@ -51,26 +51,28 @@ Restrained alternating polarity strategy: neutrals define each bay's atmosphere,
 ## Layout
 
 **Homepage (`/`) Bay Polarity Cadence:**
-1. **Hero** — Obsidian Dark (`#0B0C0F`)
+1. **Hero** — Matte Graphite Dark (`#27282C`)
 2. **50/50 Paint Correction Proof** — Studio Gallery Light (`#F3F4F6`)
-3. **Core Services Overview** — Obsidian Dark (`#0B0C0F`)
+3. **Core Services Overview** — Matte Graphite Dark (`#27282C`)
 4. **The Precision Process (`#process`)** — Studio Gallery Light (`#F3F4F6`)
-5. **Selected Studio Builds** — Obsidian Dark (`#0B0C0F`)
+5. **Selected Studio Builds** — Matte Graphite Dark (`#27282C`)
 6. **Social Proof & FAQ (`#faq`)** — Studio Gallery Light (`#F3F4F6`)
-7. **Final CTA Banner & Footer** — Obsidian Dark (`#0B0C0F`)
+7. **Final CTA Banner & Footer** — Matte Graphite Dark (`#27282C`)
 
 - **Container & Rhythm:** Centered `1280px` max-width container with generous vertical bay padding (`72px–112px` desktop, `56px–72px` mobile) and hard architectural section cuts (no gradient fades between bays).
 - **Mobile-First Ergonomics:** Zero horizontal overflow at `375px`; all interactive controls (`Navbar` actions, `VehicleSizeToggle`, `BeforeAfterSlider` handle, filter tabs, `FaqAccordion`, `/quote` inputs) maintain `>= 44px` touch targets.
 
 ## Elevation & Depth
 
-- **Light-as-State:** Dark Bays use subtle overhead studio softbox radial illumination (`rgba(255,255,255,0.05)` center-top falloff) and wet-floor reflections rather than heavy drop shadows.
+- **Light-as-State:** Dark Bays use pure-CSS overhead studio radial illumination (`rgba(255,255,255,0.055)` center-top falloff), sculpted embossed wall wordmarks, and dual-layer matte floor contact shadows underneath vehicle tires rather than muddy photo fog or artificial wet-floor reflections.
+- **Smoked Architectural Glass (Navbar):** Sticky top navigation (`bg-graphite/88`) and mobile overlay drawer (`bg-graphite-deep/88`) use independent `backdrop-blur-md backdrop-saturate-150` surfaces with crisp `1px` `border-white/10` borders so navigation stays legible across both dark and light bays; full-screen outside-click scrims use translucent tint only with zero `backdrop-filter`.
+- **Machined Metallic Emblems:** Hero credential plaques pair brushed titanium beveled rims (`#8E96A4`–`#F3F5F9`) with anodized dark gunmetal cores and a single Racing Red enamel rating anchor (`4.9★`).
 - **Seamless Studio Blend:** Light Bay vehicle showcases (such as Section 2's 50/50 proof) blend directly into `#F3F4F6` with soft ground shadows and zero boxy card frames.
-- **Hairline Structure:** Cards and comparison matrices rely on crisp `1px` structural borders (`#232730` on dark, `#E2E5EA` on light) and tonal surface steps.
+- **Hairline Structure:** Cards and comparison matrices rely on crisp `1px` structural borders (`#3A3C44` / `white/10` on dark, `#E2E5EA` on light) and tonal surface steps.
 
 ## Shapes
 
-- **Architectural Radii:** Restrained corners across the system—`8px` for buttons, inputs, and segmented controls; `12px–16px` for showcase cards and media frames; `9999px` reserved strictly for micro status pills and the 50/50 slider handle.
+- **Architectural Radii:** Restrained corners across the system—`8px` for buttons, inputs, and segmented controls; `12px–16px` for showcase cards and media frames; `9999px` reserved strictly for micro status indicators and the 50/50 slider handle.
 - **Crisp Dividers:** `1px` horizontal and vertical rules separate telemetry cells and spec rows cleanly.
 
 ## Do's and Don'ts
