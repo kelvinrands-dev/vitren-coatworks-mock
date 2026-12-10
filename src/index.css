@@ -255,7 +255,7 @@
 .nav-scrim {
   opacity: 0;
   pointer-events: none;
-  transition: opacity 170ms var(--ease-out);
+  transition: opacity 220ms var(--ease-out);
 }
 
 .nav-scrim[data-open="true"] {
@@ -267,12 +267,12 @@
 .nav-drawer {
   opacity: 0;
   clip-path: inset(0 0 100% 0);
-  transform: translate3d(0, -8px, 0);
+  transform: translate3d(0, -10px, 0);
   pointer-events: none;
   transition:
-    clip-path 170ms var(--ease-out),
-    transform 170ms var(--ease-out),
-    opacity 140ms var(--ease-out);
+    clip-path 230ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 230ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 130ms var(--ease-out) 100ms;
 }
 
 .nav-drawer[data-open="true"] {
@@ -281,18 +281,37 @@
   transform: translate3d(0, 0, 0);
   pointer-events: auto;
   transition:
-    clip-path 240ms var(--ease-drawer),
-    transform 240ms var(--ease-drawer),
-    opacity 180ms var(--ease-out);
+    clip-path 250ms var(--ease-drawer),
+    transform 250ms var(--ease-drawer),
+    opacity 170ms var(--ease-out) 0ms;
 }
 
 .nav-drawer-item {
   opacity: 0;
   transform: translate3d(0, -6px, 0);
   transition:
-    transform 130ms var(--ease-out),
-    opacity 120ms var(--ease-out);
+    transform 150ms var(--ease-out),
+    opacity 130ms var(--ease-out);
+}
+
+.nav-drawer-item-5 {
   transition-delay: 0ms;
+}
+
+.nav-drawer-item-4 {
+  transition-delay: 18ms;
+}
+
+.nav-drawer-item-3 {
+  transition-delay: 36ms;
+}
+
+.nav-drawer-item-2 {
+  transition-delay: 54ms;
+}
+
+.nav-drawer-item-1 {
+  transition-delay: 72ms;
 }
 
 .nav-drawer[data-open="true"] .nav-drawer-item {

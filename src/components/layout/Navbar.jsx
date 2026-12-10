@@ -32,13 +32,13 @@ export default function Navbar() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-white/10 bg-[#27282c]/95 md:bg-[#27282c]/90">
-        <div className="relative z-50 md:backdrop-blur-md">
-          <div className="mx-auto flex h-16 max-w-[1280px] items-center justify-between px-4 sm:px-6 lg:h-[72px] lg:px-8">
+      <header className="sticky top-0 z-40">
+        <div className="relative z-50 border-b border-white/10 bg-[#27282c]/72 backdrop-blur-md backdrop-saturate-150">
+          <div className="mx-auto flex h-16 max-w-[1280px] items-center justify-between px-4 sm:px-6 lg:grid lg:h-[72px] lg:grid-cols-[1fr_auto_1fr] lg:items-center lg:px-8">
             <Link
               to="/"
               onClick={() => setOpenForRoute(null)}
-              className="inline-flex min-h-[44px] flex-col justify-center pr-2 leading-none"
+              className="inline-flex min-h-[44px] flex-col justify-center pr-2 leading-none lg:justify-self-start"
               aria-label="Vitren Coatworks home"
             >
               <span className="font-display text-[17px] leading-none font-bold tracking-[0.04em] text-ink-light sm:text-[19px]">
@@ -51,7 +51,7 @@ export default function Navbar() {
 
             <nav
               aria-label="Primary navigation"
-              className="hidden items-center gap-7 lg:flex"
+              className="hidden items-center gap-7 lg:flex lg:justify-self-center"
             >
               {NAV_LINKS.map((item) => {
                 const active = isActive(item.to)
@@ -71,7 +71,7 @@ export default function Navbar() {
               })}
             </nav>
 
-            <div className="hidden items-center gap-5 lg:flex">
+            <div className="hidden items-center gap-5 lg:flex lg:justify-self-end">
               <a
                 href="tel:+14805550194"
                 className="btn-transition inline-flex min-h-[44px] items-center font-mono text-xs tracking-[0.06em] text-ink-light-muted tabular-nums hover:text-ink-light"
@@ -132,7 +132,7 @@ export default function Navbar() {
           data-open={menuOpen ? 'true' : 'false'}
           aria-hidden={!menuOpen}
           inert={!menuOpen}
-          className="nav-drawer absolute inset-x-0 top-full z-40 border-b border-white/10 bg-[#202126] px-4 pt-2 pb-5 shadow-[0_24px_48px_rgba(8,9,12,0.55)] lg:hidden"
+          className="nav-drawer absolute inset-x-0 top-full z-40 border-b border-white/15 bg-[#1f2025]/72 px-4 pt-2 pb-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_24px_48px_rgba(8,9,12,0.55)] backdrop-blur-md backdrop-saturate-150 lg:hidden"
         >
           <nav aria-label="Mobile navigation" className="flex flex-col">
             {NAV_LINKS.map((item, index) => {
@@ -156,7 +156,7 @@ export default function Navbar() {
           <div className="nav-drawer-item nav-drawer-item-5 mt-4">
             <a
               href="tel:+14805550194"
-              className="btn-transition btn-press flex min-h-[48px] items-center justify-between rounded-lg border border-white/10 bg-[#27282c] px-4 font-mono text-sm text-ink-light tabular-nums"
+              className="btn-transition btn-press flex min-h-[48px] items-center justify-between rounded-lg border border-white/10 bg-white/[0.05] px-4 font-mono text-sm text-ink-light tabular-nums"
             >
               <span className="text-xs tracking-[0.08em] text-[#9ea4b0] uppercase">
                 Scottsdale Studio
@@ -172,7 +172,7 @@ export default function Navbar() {
         aria-hidden="true"
         data-open={menuOpen ? 'true' : 'false'}
         onClick={() => setOpenForRoute(null)}
-        className="nav-scrim fixed inset-x-0 top-[65px] bottom-0 z-30 bg-[#121317]/65 lg:hidden"
+        className="nav-scrim fixed inset-x-0 top-[65px] bottom-0 z-30 bg-[#121317]/55 lg:hidden"
       />
     </>
   )
