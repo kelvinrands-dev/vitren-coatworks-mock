@@ -128,6 +128,23 @@
   }
 }
 
+@keyframes ceramic-gloss-sweep {
+  0% {
+    opacity: 0;
+    transform: translate3d(-130%, 0, 0) skewX(-22deg);
+  }
+  18% {
+    opacity: 0.9;
+  }
+  78% {
+    opacity: 0.78;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(260%, 0, 0) skewX(-22deg);
+  }
+}
+
 @keyframes hero-rise {
   from {
     opacity: 0;
@@ -172,6 +189,21 @@
 
 .hero-taillight {
   animation: taillight-ignite 480ms var(--ease-out) 1160ms both;
+}
+
+.hero-ceramic-mask {
+  -webkit-mask-image: url("/images/hero-gt3rs.png");
+  -webkit-mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-image: url("/images/hero-gt3rs.png");
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center;
+}
+
+.hero-ceramic-sheen {
+  animation: ceramic-gloss-sweep 950ms var(--ease-out) 1450ms both;
 }
 
 .hero-rise-1 {
@@ -272,5 +304,10 @@
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
+  }
+
+  .hero-ceramic-sheen {
+    animation: none !important;
+    opacity: 0 !important;
   }
 }

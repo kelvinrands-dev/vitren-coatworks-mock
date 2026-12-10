@@ -9,7 +9,7 @@ const TRUST_ITEMS = [
 
 function TelemetryGauge({ label, value, sublabel }) {
   return (
-    <div className="hero-rise-3 relative hidden h-[140px] w-[140px] shrink-0 flex-col items-center justify-center rounded-full border border-obsidian-border/90 bg-obsidian/70 px-3 text-center xl:h-[148px] xl:w-[148px] lg:flex">
+    <div className="hero-rise-3 relative mx-auto hidden h-[140px] w-[140px] shrink-0 flex-col items-center justify-center rounded-full border border-obsidian-border/90 bg-obsidian/70 px-3 text-center xl:h-[148px] xl:w-[148px] lg:flex">
       <svg
         viewBox="0 0 148 148"
         className="pointer-events-none absolute inset-0 h-full w-full -rotate-90"
@@ -51,7 +51,7 @@ export default function HeroSection() {
   return (
     <section
       aria-labelledby="hero-heading"
-      className="relative overflow-x-clip border-b border-obsidian-border bg-obsidian text-ink-light"
+      className="relative flex min-h-[calc(100dvh-64px)] flex-col overflow-x-clip border-b border-obsidian-border bg-obsidian text-ink-light lg:min-h-[calc(100dvh-72px)]"
     >
       {/* Full-bleed dark studio bay cyclorama + wet epoxy floor */}
       <img
@@ -61,7 +61,7 @@ export default function HeroSection() {
         width="1600"
         height="900"
         decoding="async"
-        className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[50%_74%] opacity-95 select-none"
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[50%_38%] opacity-95 select-none lg:object-[50%_74%]"
       />
 
       {/* Atmospheric vignette for headline legibility & seamless #0B0C0F edges */}
@@ -70,13 +70,13 @@ export default function HeroSection() {
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            'linear-gradient(to bottom, rgba(11,12,15,0.84) 0%, rgba(11,12,15,0.28) 36%, rgba(11,12,15,0.06) 62%, rgba(11,12,15,0.72) 92%, rgba(11,12,15,0.96) 100%), radial-gradient(ellipse 85% 75% at 50% 56%, transparent 45%, rgba(11,12,15,0.82) 100%)',
+            'linear-gradient(to bottom, rgba(11,12,15,0.72) 0%, rgba(11,12,15,0.18) 28%, rgba(11,12,15,0.08) 54%, rgba(11,12,15,0.78) 88%, rgba(11,12,15,0.96) 100%), radial-gradient(ellipse 88% 76% at 50% 52%, transparent 45%, rgba(11,12,15,0.82) 100%)',
         }}
       />
 
-      <div className="relative z-10 mx-auto max-w-[1280px] px-4 pt-7 pb-7 sm:px-6 sm:pt-11 sm:pb-9 lg:px-8 lg:pt-12 lg:pb-10">
-        {/* Top headline + CTAs (above the car) */}
-        <div className="mx-auto max-w-[760px] text-center">
+      <div className="relative z-10 mx-auto flex w-full max-w-[1280px] flex-1 flex-col justify-between px-4 pt-12 pb-6 sm:px-6 sm:pt-14 sm:pb-8 lg:px-8 lg:pt-10 lg:pb-8">
+        {/* Copy & CTAs: below car on mobile (order-2), above car on desktop (lg:order-1) */}
+        <div className="order-2 mx-auto mt-6 max-w-[760px] text-center sm:mt-8 lg:order-1 lg:mt-0">
           <h1
             id="hero-heading"
             className="hero-rise-1 mx-auto max-w-[19ch] text-balance font-display text-[clamp(1.75rem,4.6vw,3.45rem)] leading-[1.05] font-bold tracking-[-0.03em] text-ink-light"
@@ -105,8 +105,8 @@ export default function HeroSection() {
           </div>
         </div>
 
-        {/* Studio bay showcase stage: wordmark + driving transparent PNG car + mirrored floor reflection */}
-        <div className="relative mt-8 sm:mt-10 lg:mt-8">
+        {/* Studio bay showcase stage: above headline on mobile (order-1), below headline on desktop (lg:order-2) */}
+        <div className="relative order-1 mt-4 sm:mt-5 lg:order-2 lg:mt-6">
           {/* Monumental outlined brand wordmark behind the car on the studio wall */}
           <p
             aria-hidden="true"
@@ -115,9 +115,9 @@ export default function HeroSection() {
             VITREN
           </p>
 
-          {/* Moving vehicle assembly: car + spinning wheels + parked lights + mirrored wet-floor reflection */}
+          {/* Moving vehicle assembly: car + spinning wheels + gloss sweep + parked lights + mirrored wet-floor reflection */}
           <div className="hero-car-drive relative z-10 mx-auto w-full max-w-[820px] xl:max-w-[880px]">
-            {/* Main transparent car PNG + synced wheel overlays + lights */}
+            {/* Main transparent car PNG + synced wheel overlays + ceramic gloss sweep + lights */}
             <div className="relative z-20 aspect-[1161/356] w-full">
               <img
                 src="/images/hero-gt3rs.png"
@@ -155,57 +155,106 @@ export default function HeroSection() {
                 className="hero-wheel-spin pointer-events-none absolute aspect-square select-none"
               />
 
-              {/* Front LED headlight flare on park */}
+              {/* Silhouette-masked 9H ceramic specular gloss sweep */}
+              <div
+                aria-hidden="true"
+                className="hero-ceramic-mask pointer-events-none absolute inset-0 overflow-hidden mix-blend-screen"
+              >
+                <div
+                  className="hero-ceramic-sheen h-full w-[34%]"
+                  style={{
+                    background:
+                      'linear-gradient(105deg, transparent 0%, rgba(255,255,255,0.08) 28%, rgba(240,248,255,0.58) 50%, rgba(255,255,255,0.10) 72%, transparent 100%)',
+                  }}
+                />
+              </div>
+
+              {/* Front Matrix LED headlight: slanted lens housing core (no floating round ball) */}
               <div
                 aria-hidden="true"
                 style={{
-                  left: '90.27%',
-                  top: '44.38%',
+                  left: '90.6%',
+                  top: '46.2%',
                 }}
-                className="hero-headlight pointer-events-none absolute h-[24%] w-[10%] -translate-x-1/2 -translate-y-1/2 mix-blend-screen"
+                className="hero-headlight pointer-events-none absolute h-[9.5%] w-[4.2%] -translate-x-1/2 -translate-y-1/2 rotate-[38deg] mix-blend-screen"
               >
                 <div
                   className="h-full w-full rounded-full"
                   style={{
                     background:
-                      'radial-gradient(circle, rgba(255,255,255,0.98) 0%, rgba(214,232,255,0.72) 24%, rgba(180,210,255,0.18) 54%, transparent 74%)',
+                      'radial-gradient(ellipse at center, rgba(248,252,255,0.94) 0%, rgba(205,228,255,0.52) 42%, rgba(175,210,255,0.12) 72%, transparent 100%)',
                   }}
                 />
               </div>
 
-              {/* Forward studio floor headlight beam projecting ahead of the front splitter */}
+              {/* Front Matrix LED micro anamorphic optic glint */}
               <div
                 aria-hidden="true"
                 style={{
-                  left: '91%',
-                  top: '42%',
+                  left: '90.8%',
+                  top: '46.4%',
                 }}
-                className="hero-light-beam pointer-events-none absolute h-[64%] w-[26%] mix-blend-screen"
+                className="hero-headlight pointer-events-none absolute h-[1.6%] w-[9%] -translate-x-1/2 -translate-y-1/2 mix-blend-screen"
               >
                 <div
                   className="h-full w-full"
                   style={{
                     background:
-                      'radial-gradient(ellipse 90% 48% at 0% 45%, rgba(220,235,255,0.28) 0%, rgba(200,220,255,0.10) 45%, transparent 78%)',
-                    clipPath: 'polygon(0 8%, 100% 44%, 100% 100%, 0 68%)',
+                      'linear-gradient(90deg, transparent 0%, rgba(220,236,255,0.35) 30%, rgba(255,255,255,0.92) 50%, rgba(220,236,255,0.35) 70%, transparent 100%)',
                   }}
                 />
               </div>
 
-              {/* Rear Caliper Vermilion taillight glow on park */}
+              {/* Soft feathered forward studio floor headlight beam */}
               <div
                 aria-hidden="true"
                 style={{
-                  left: '8.44%',
-                  top: '42.42%',
+                  left: '91.4%',
+                  top: '44%',
                 }}
-                className="hero-taillight pointer-events-none absolute h-[14%] w-[9%] -translate-x-1/2 -translate-y-1/2 mix-blend-screen"
+                className="hero-light-beam pointer-events-none absolute h-[60%] w-[24%] mix-blend-screen"
+              >
+                <div
+                  className="h-full w-full"
+                  style={{
+                    background:
+                      'radial-gradient(ellipse 95% 42% at 0% 42%, rgba(224,238,255,0.22) 0%, rgba(196,220,255,0.08) 46%, transparent 78%)',
+                  }}
+                />
+              </div>
+
+              {/* Rear Caliper Vermilion 992 horizontal LED taillight blade */}
+              <div
+                aria-hidden="true"
+                style={{
+                  left: '8.5%',
+                  top: '42.4%',
+                }}
+                className="hero-taillight pointer-events-none absolute h-[3.6%] w-[8.4%] -translate-x-1/2 -translate-y-1/2 mix-blend-screen"
               >
                 <div
                   className="h-full w-full rounded-full"
                   style={{
                     background:
-                      'radial-gradient(ellipse at center, rgba(255,105,82,0.96) 0%, rgba(220,59,42,0.58) 38%, rgba(220,59,42,0.12) 68%, transparent 100%)',
+                      'linear-gradient(90deg, transparent 0%, rgba(255,95,72,0.95) 22%, rgba(255,140,115,0.98) 52%, rgba(220,59,42,0.8) 82%, transparent 100%)',
+                  }}
+                />
+              </div>
+
+              {/* Subtle wide diffused red taillight ambient bloom */}
+              <div
+                aria-hidden="true"
+                style={{
+                  left: '8.4%',
+                  top: '42.4%',
+                }}
+                className="hero-taillight pointer-events-none absolute h-[10%] w-[10%] -translate-x-1/2 -translate-y-1/2 opacity-45 mix-blend-screen"
+              >
+                <div
+                  className="h-full w-full rounded-full"
+                  style={{
+                    background:
+                      'radial-gradient(ellipse at center, rgba(220,59,42,0.5) 0%, rgba(220,59,42,0.12) 56%, transparent 100%)',
                   }}
                 />
               </div>
@@ -257,7 +306,7 @@ export default function HeroSection() {
                     className="h-full w-full rounded-full"
                     style={{
                       background:
-                        'radial-gradient(ellipse, rgba(220,234,255,0.24) 0%, transparent 74%)',
+                        'radial-gradient(ellipse, rgba(220,234,255,0.2) 0%, transparent 74%)',
                     }}
                   />
                 </div>
@@ -281,7 +330,7 @@ export default function HeroSection() {
         </div>
 
         {/* Bottom 4-item calibrated trust bar */}
-        <ul className="hero-rise-3 relative z-20 mt-4 grid grid-cols-2 gap-x-3 gap-y-2.5 border-t border-obsidian-border/85 pt-4 sm:mt-5 sm:gap-x-4 sm:gap-y-3 lg:mt-6 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-obsidian-border/85 lg:pt-5">
+        <ul className="hero-rise-3 relative z-20 order-3 mt-8 grid grid-cols-2 gap-x-3 gap-y-2.5 border-t border-obsidian-border/85 pt-4 sm:gap-x-4 sm:gap-y-3 lg:mt-6 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-obsidian-border/85 lg:pt-5">
           {TRUST_ITEMS.map((item) => (
             <li
               key={item.label}
