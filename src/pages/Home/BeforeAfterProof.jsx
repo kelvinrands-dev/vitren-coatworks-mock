@@ -46,16 +46,16 @@ export default function BeforeAfterProof() {
     >
       <div className="mx-auto flex w-full max-w-[1280px] flex-1 flex-col justify-between px-4 pt-8 pb-6 sm:px-6 sm:pt-10 sm:pb-8 lg:px-8 lg:pt-5 lg:pb-5 xl:pt-7 xl:pb-7">
         {/* Top editorial headline */}
-        <header className="mx-auto max-w-[680px] text-center">
+        <header className="mx-auto max-w-[760px] text-center">
           <h2
             id="proof-heading"
             className="text-balance font-display text-[clamp(1.75rem,3.6vw,2.75rem)] leading-[1.06] font-bold tracking-[-0.03em] text-ink-dark lg:text-[clamp(1.85rem,min(3.2vw,5.4svh),2.75rem)]"
           >
             Swirl-Marked to Mirror Gloss.
           </h2>
-          <p className="mx-auto mt-2.5 max-w-[54ch] text-sm leading-relaxed text-ink-dark-muted sm:text-[15px] lg:mt-1.5 lg:max-w-[64ch] lg:text-sm xl:mt-2 xl:text-[15px]">
-            Drag across the Obsidian Black finish to inspect multi-stage machine
-            correction locked under 9H SiO2 ceramic.
+          <p className="mx-auto mt-2.5 max-w-[54ch] text-sm leading-relaxed text-ink-dark-muted sm:text-[15px] lg:mt-1.5 lg:max-w-[68ch] lg:text-sm xl:mt-2 xl:text-[15px]">
+            Drag to compare multi-stage paint correction locked under 9H SiO2
+            ceramic.
           </p>
         </header>
 
