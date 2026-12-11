@@ -348,9 +348,63 @@
   transition: transform 180ms var(--ease-out);
 }
 
+@media (min-width: 1024px), (min-height: 700px) {
+  .hero-curtain-sticky {
+    position: sticky;
+    top: 65px;
+  }
+}
+
+.proof-vehicle-glide {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0) scale(0.985);
+  transition:
+    transform 680ms var(--ease-bay-brake),
+    opacity 520ms var(--ease-out);
+}
+
+.proof-vehicle-glide[data-revealed="true"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.proof-shadow-settle {
+  opacity: 0;
+  transform: scaleX(0.92);
+  transition:
+    transform 700ms var(--ease-bay-brake) 60ms,
+    opacity 540ms var(--ease-out) 60ms;
+}
+
+.proof-shadow-settle[data-revealed="true"] {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+.slider-handle {
+  transform: translate3d(-50%, -50%, 0);
+  transition:
+    transform 160ms var(--ease-out),
+    border-color 160ms var(--ease-out);
+}
+
+.slider-handle[data-dragging="true"],
+.slider-handle:active {
+  transform: translate3d(-50%, -50%, 0) scale(0.94);
+}
+
+.slider-handle[data-focused="true"] {
+  outline: 2px solid var(--color-racing-signal);
+  outline-offset: 3px;
+}
+
 @media (hover: hover) and (pointer: fine) {
   .btn-racing-hover:hover {
     background-color: var(--color-racing-hover);
+  }
+
+  .btn-obsidian-hover:hover {
+    background-color: var(--color-graphite);
   }
 
   .btn-ghost-hover:hover {
@@ -360,6 +414,10 @@
 
   .badge-lift:hover {
     transform: translate3d(0, -2px, 0);
+  }
+
+  .slider-handle:hover {
+    transform: translate3d(-50%, -50%, 0) scale(1.06);
   }
 }
 
@@ -416,5 +474,16 @@
   .nav-drawer,
   .nav-drawer-item {
     transform: none !important;
+  }
+
+  .hero-curtain-sticky {
+    position: relative !important;
+    top: auto !important;
+  }
+
+  .proof-vehicle-glide,
+  .proof-shadow-settle {
+    transform: none !important;
+    opacity: 1 !important;
   }
 }

@@ -5,7 +5,7 @@ export default function HeroSection() {
   return (
     <section
       aria-labelledby="hero-heading"
-      className="relative flex min-h-[calc(100dvh-65px)] flex-col overflow-x-clip border-b border-white/10 bg-graphite text-ink-light lg:h-[calc(100dvh-65px)] lg:min-h-[500px] lg:max-h-[920px]"
+      className="hero-curtain-sticky relative z-0 flex min-h-[calc(100dvh-65px)] flex-col overflow-x-clip border-b border-white/10 bg-graphite text-ink-light lg:h-[calc(100dvh-65px)] lg:min-h-[500px] lg:max-h-[920px]"
     >
       {/* Pure-CSS matte-graphite studio lighting falloff */}
       <div
