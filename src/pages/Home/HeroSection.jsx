@@ -2,10 +2,23 @@ import { Link } from 'react-router-dom'
 import HeroBadges from './HeroBadges'
 
 export default function HeroSection() {
+  const handleSeeResults = (event) => {
+    event.preventDefault()
+    const target = document.getElementById('before-after')
+    if (!target) return
+    const prefersReducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches
+    target.scrollIntoView({
+      behavior: prefersReducedMotion ? 'auto' : 'smooth',
+      block: 'start',
+    })
+  }
+
   return (
     <section
       aria-labelledby="hero-heading"
-      className="hero-curtain-sticky relative z-0 flex h-[calc(100svh-65px)] min-h-[520px] flex-col overflow-x-clip border-b border-white/10 bg-graphite text-ink-light md:h-auto md:min-h-[calc(100svh-65px)] lg:h-[calc(100svh-65px)] lg:min-h-[500px] lg:max-h-[920px]"
+      className="hero-curtain-sticky relative z-0 flex h-[calc(100svh-65px)] min-h-[480px] flex-col overflow-x-clip border-b border-white/10 bg-graphite text-ink-light md:h-auto md:min-h-[calc(100svh-65px)] lg:h-[calc(100svh-65px)] lg:min-h-[500px] lg:max-h-[920px]"
     >
       {/* Pure-CSS matte-graphite studio lighting falloff */}
       <div
@@ -41,6 +54,7 @@ export default function HeroSection() {
             </Link>
             <a
               href="#before-after"
+              onClick={handleSeeResults}
               className="btn-transition btn-ghost-hover inline-flex min-h-[44px] items-center justify-center rounded-lg border border-white/15 bg-graphite-deep/85 px-6 text-sm font-medium text-ink-light sm:min-h-[46px] sm:text-[15px] lg:min-h-[44px] xl:min-h-[46px]"
             >
               See Real Results
@@ -59,7 +73,7 @@ export default function HeroSection() {
           </p>
 
           {/* Moving vehicle assembly: car + spinning wheels + gloss sweep + parked lights + dual-layer contact shadow */}
-          <div className="hero-car-drive relative z-10 mx-auto w-full max-w-[330px] sm:max-w-[460px] md:max-w-[680px] lg:max-w-[min(860px,calc((100svh-345px)*2.35))]">
+          <div className="hero-car-drive relative z-10 mx-auto w-full min-w-[220px] max-w-[min(330px,calc((100svh-410px)*2.6))] sm:min-w-0 sm:max-w-[460px] md:max-w-[680px] lg:max-w-[min(860px,calc((100svh-345px)*2.35))]">
             {/* Main transparent car PNG + synced wheel overlays + ceramic gloss sweep + lights */}
             <div className="relative z-20 aspect-[1161/356] w-full">
               <img

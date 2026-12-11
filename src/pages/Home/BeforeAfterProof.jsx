@@ -42,7 +42,7 @@ export default function BeforeAfterProof() {
     <section
       id="before-after"
       aria-labelledby="proof-heading"
-      className="proof-curtain-sheet relative z-10 flex min-h-[calc(100svh-65px)] scroll-mt-[65px] flex-col overflow-x-clip border-t border-studio-border bg-studio text-ink-dark shadow-[0_-6px_18px_rgba(14,16,20,0.18)] lg:h-[calc(100svh-65px)] lg:min-h-[600px] lg:max-h-[920px] lg:shadow-[0_-12px_32px_rgba(14,16,20,0.28)]"
+      className="proof-curtain-sheet relative z-10 flex min-h-[calc(100lvh-65px)] scroll-mt-[65px] flex-col overflow-x-clip border-t border-studio-border bg-studio text-ink-dark shadow-[0_-6px_18px_rgba(14,16,20,0.18)] lg:h-[calc(100svh-65px)] lg:min-h-[600px] lg:max-h-[920px] lg:shadow-[0_-12px_32px_rgba(14,16,20,0.28)]"
     >
       <div className="mx-auto flex w-full max-w-[1280px] flex-1 flex-col justify-between px-4 pt-8 pb-6 sm:px-6 sm:pt-10 sm:pb-8 lg:px-8 lg:pt-8 lg:pb-7 xl:pt-10 xl:pb-9">
         {/* Top editorial headline */}
