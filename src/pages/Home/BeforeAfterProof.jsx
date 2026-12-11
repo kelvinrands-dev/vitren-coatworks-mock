@@ -42,7 +42,7 @@ export default function BeforeAfterProof() {
     <section
       id="before-after"
       aria-labelledby="proof-heading"
-      className="relative z-10 flex min-h-[calc(100dvh-65px)] scroll-mt-[65px] flex-col overflow-x-clip border-t border-studio-border bg-studio text-ink-dark shadow-[0_-12px_32px_rgba(14,16,20,0.28)] lg:h-[calc(100dvh-65px)] lg:min-h-[600px] lg:max-h-[920px]"
+      className="proof-curtain-sheet relative z-10 flex min-h-[calc(100svh-65px)] scroll-mt-[65px] flex-col overflow-x-clip border-t border-studio-border bg-studio text-ink-dark shadow-[0_-6px_18px_rgba(14,16,20,0.18)] lg:h-[calc(100svh-65px)] lg:min-h-[600px] lg:max-h-[920px] lg:shadow-[0_-12px_32px_rgba(14,16,20,0.28)]"
     >
       <div className="mx-auto flex w-full max-w-[1280px] flex-1 flex-col justify-between px-4 pt-8 pb-6 sm:px-6 sm:pt-10 sm:pb-8 lg:px-8 lg:pt-8 lg:pb-7 xl:pt-10 xl:pb-9">
         {/* Top editorial headline */}
@@ -64,7 +64,7 @@ export default function BeforeAfterProof() {
           ref={stageObserverRef}
           className="relative my-auto flex flex-col items-center justify-center py-4 lg:py-2"
         >
-          <div className="w-full max-w-[960px] lg:max-w-[min(920px,calc((100dvh-310px)*2.85))]">
+          <div className="w-full max-w-[960px] lg:max-w-[min(920px,calc((100svh-310px)*2.85))]">
             <div
               data-revealed={revealed ? 'true' : 'false'}
               className="proof-vehicle-glide relative z-20"
@@ -119,7 +119,7 @@ export default function BeforeAfterProof() {
             {PROOF_STATS.map((stat, index) => (
               <div
                 key={stat.label}
-                className={`${
+                className={`flex flex-col justify-between ${
                   index === 0 ? 'pr-3 sm:pr-6' : 'px-3 sm:px-6'
                 } ${index === PROOF_STATS.length - 1 ? 'pr-0' : ''}`}
               >

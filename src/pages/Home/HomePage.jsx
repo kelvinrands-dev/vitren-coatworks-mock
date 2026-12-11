@@ -9,7 +9,7 @@ import FinalCtaBanner from './FinalCtaBanner'
 export default function HomePage() {
   return (
     <main id="main-content">
-      <div className="relative">
+      <div className="curtain-stack relative">
         <HeroSection />
         <BeforeAfterProof />
       </div>
