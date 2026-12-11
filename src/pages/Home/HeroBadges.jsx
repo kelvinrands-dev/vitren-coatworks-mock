@@ -362,19 +362,19 @@ export default function HeroBadges() {
   return (
     <ul
       aria-label="Studio credentials"
-      className="hero-rise-3 relative z-20 order-3 mt-3 grid grid-cols-2 gap-x-3 gap-y-2.5 sm:mt-4 sm:gap-x-4 sm:gap-y-3.5 md:mx-auto md:mt-6 md:w-full md:max-w-[540px] md:gap-x-8 md:gap-y-6 md:border-t md:border-white/10 md:pt-6 lg:mx-0 lg:mt-0 lg:flex lg:max-w-none lg:items-center lg:justify-between lg:gap-4 lg:pt-3 xl:pt-4"
+      className="hero-rise-3 relative z-20 order-3 mt-3 grid grid-cols-2 gap-x-4 gap-y-3.5 sm:mt-4 sm:gap-y-4 md:mx-auto md:mt-6 md:w-full md:max-w-[540px] md:gap-x-8 md:gap-y-6 md:border-t md:border-white/10 md:pt-6 lg:mx-0 lg:mt-0 lg:flex lg:max-w-none lg:items-center lg:justify-between lg:gap-4 lg:pt-3 xl:pt-4"
     >
       {HERO_BADGES.map(({ id, title, detail, Badge }, index) => (
         <Fragment key={id}>
           <li className="badge-lift flex flex-col items-center text-center lg:flex-row lg:items-center lg:gap-3.5 lg:text-left">
-            <div className="badge-emblem-shadow h-10 w-10 shrink-0 sm:h-11 sm:w-11 md:h-[50px] md:w-[50px] lg:h-[48px] lg:w-[48px]">
+            <div className="badge-emblem-shadow h-[50px] w-[50px] shrink-0 lg:h-[48px] lg:w-[48px]">
               <Badge />
             </div>
-            <div className="mt-1.5 flex min-w-0 flex-col sm:mt-2 lg:mt-0">
-              <span className="font-display text-[12.5px] leading-tight font-bold tracking-[-0.015em] text-ink-light tabular-nums sm:text-[13px] lg:text-[14.5px]">
+            <div className="mt-2 flex min-w-0 flex-col lg:mt-0">
+              <span className="font-display text-[13px] leading-tight font-bold tracking-[-0.015em] text-ink-light tabular-nums lg:text-[14.5px]">
                 {title}
               </span>
-              <span className="mt-0.5 text-[10.5px] leading-snug text-[#9ea4b0] sm:text-[11px] lg:text-xs">
+              <span className="mt-0.5 text-[11px] leading-snug text-[#9ea4b0] lg:text-xs">
                 {detail}
               </span>
             </div>
