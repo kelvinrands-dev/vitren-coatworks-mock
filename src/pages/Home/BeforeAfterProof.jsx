@@ -42,18 +42,18 @@ export default function BeforeAfterProof() {
     <section
       id="before-after"
       aria-labelledby="proof-heading"
-      className="proof-curtain-sheet relative z-10 flex min-h-[calc(100lvh-65px)] scroll-mt-[65px] flex-col overflow-x-clip border-t border-studio-border bg-studio text-ink-dark shadow-[0_-6px_18px_rgba(14,16,20,0.18)] lg:h-[calc(100svh-65px)] lg:min-h-[600px] lg:max-h-[920px] lg:shadow-[0_-12px_32px_rgba(14,16,20,0.28)]"
+      className="proof-curtain-sheet relative z-10 flex min-h-[calc(100lvh-65px)] scroll-mt-[65px] flex-col overflow-x-clip border-t border-studio-border bg-studio text-ink-dark shadow-[0_-6px_18px_rgba(14,16,20,0.18)] lg:h-[calc(100svh-65px)] lg:min-h-[500px] lg:max-h-[920px] lg:shadow-[0_-12px_32px_rgba(14,16,20,0.28)]"
     >
-      <div className="mx-auto flex w-full max-w-[1280px] flex-1 flex-col justify-between px-4 pt-8 pb-6 sm:px-6 sm:pt-10 sm:pb-8 lg:px-8 lg:pt-8 lg:pb-7 xl:pt-10 xl:pb-9">
+      <div className="mx-auto flex w-full max-w-[1280px] flex-1 flex-col justify-between px-4 pt-8 pb-6 sm:px-6 sm:pt-10 sm:pb-8 lg:px-8 lg:pt-5 lg:pb-5 xl:pt-7 xl:pb-7">
         {/* Top editorial headline */}
         <header className="mx-auto max-w-[680px] text-center">
           <h2
             id="proof-heading"
-            className="text-balance font-display text-[clamp(1.75rem,3.6vw,2.75rem)] leading-[1.06] font-bold tracking-[-0.03em] text-ink-dark"
+            className="text-balance font-display text-[clamp(1.75rem,3.6vw,2.75rem)] leading-[1.06] font-bold tracking-[-0.03em] text-ink-dark lg:text-[clamp(1.85rem,min(3.2vw,5.4svh),2.75rem)]"
           >
             Swirl-Marked to Mirror Gloss.
           </h2>
-          <p className="mx-auto mt-2.5 max-w-[54ch] text-sm leading-relaxed text-ink-dark-muted sm:text-[15px]">
+          <p className="mx-auto mt-2.5 max-w-[54ch] text-sm leading-relaxed text-ink-dark-muted sm:text-[15px] lg:mt-1.5 lg:max-w-[64ch] lg:text-sm xl:mt-2 xl:text-[15px]">
             Drag across the Obsidian Black finish to inspect multi-stage machine
             correction locked under 9H SiO2 ceramic.
           </p>
@@ -62,9 +62,9 @@ export default function BeforeAfterProof() {
         {/* Center seamless studio Cybertruck stage */}
         <div
           ref={stageObserverRef}
-          className="relative my-auto flex flex-col items-center justify-center py-4 lg:py-2"
+          className="relative my-auto flex min-h-0 flex-col items-center justify-center py-4 lg:py-1"
         >
-          <div className="w-full max-w-[960px] lg:max-w-[min(920px,calc((100svh-310px)*2.85))]">
+          <div className="w-full max-w-[960px] lg:max-w-[min(880px,calc((100svh-355px)*2.95))]">
             <div
               data-revealed={revealed ? 'true' : 'false'}
               className="proof-vehicle-glide relative z-20"
@@ -114,7 +114,7 @@ export default function BeforeAfterProof() {
         </div>
 
         {/* Bottom calibrated telemetry strip & primary route CTA */}
-        <div className="flex flex-col gap-4 border-t border-studio-border pt-4 sm:pt-5 lg:flex-row lg:items-center lg:justify-between lg:gap-8">
+        <div className="flex flex-col gap-4 border-t border-studio-border pt-4 sm:pt-5 lg:flex-row lg:items-center lg:justify-between lg:gap-8 lg:pt-3.5 xl:pt-4">
           <dl className="grid grid-cols-3 divide-x divide-studio-border lg:min-w-[540px]">
             {PROOF_STATS.map((stat, index) => (
               <div
@@ -135,7 +135,7 @@ export default function BeforeAfterProof() {
 
           <Link
             to="/work"
-            className="btn-transition btn-obsidian-hover btn-press inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-lg bg-ink-dark px-6 text-sm font-semibold text-ink-light sm:w-auto sm:text-[15px] lg:shrink-0"
+            className="btn-transition btn-obsidian-hover btn-press inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-lg bg-ink-dark px-6 text-sm font-semibold text-ink-light sm:w-auto sm:text-[15px] lg:min-h-[44px] lg:shrink-0 xl:min-h-[46px]"
           >
             <span>Explore Full Gallery</span>
             <svg

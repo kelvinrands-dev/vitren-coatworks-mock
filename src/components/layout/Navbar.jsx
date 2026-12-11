@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 
 const NAV_LINKS = [
@@ -13,14 +13,27 @@ export default function Navbar() {
   const routeKey = `${pathname}${hash}`
   const [openForRoute, setOpenForRoute] = useState(null)
   const menuOpen = openForRoute === routeKey
+  const drawerRef = useRef(null)
 
   useEffect(() => {
     if (!menuOpen) return undefined
     const handleKeyDown = (event) => {
       if (event.key === 'Escape') setOpenForRoute(null)
     }
+    const handleScroll = () => setOpenForRoute(null)
+    const handleWheel = (event) => {
+      if (!drawerRef.current?.contains(event.target)) {
+        setOpenForRoute(null)
+      }
+    }
     window.addEventListener('keydown', handleKeyDown)
-    return () => window.removeEventListener('keydown', handleKeyDown)
+    window.addEventListener('scroll', handleScroll, { passive: true })
+    window.addEventListener('wheel', handleWheel, { passive: true })
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown)
+      window.removeEventListener('scroll', handleScroll)
+      window.removeEventListener('wheel', handleWheel)
+    }
   }, [menuOpen])
 
   const isActive = (to) => {
@@ -129,6 +142,7 @@ export default function Navbar() {
         {/* Overlay mobile dropdown: positioned outside document flow so page content never shifts */}
         <div
           id="mobile-nav-drawer"
+          ref={drawerRef}
           data-open={menuOpen ? 'true' : 'false'}
           aria-hidden={!menuOpen}
           inert={!menuOpen}
@@ -172,6 +186,7 @@ export default function Navbar() {
         aria-hidden="true"
         data-open={menuOpen ? 'true' : 'false'}
         onClick={() => setOpenForRoute(null)}
+        onTouchMove={() => setOpenForRoute(null)}
         className="nav-scrim fixed inset-x-0 top-[65px] bottom-0 z-30 bg-[#121317]/55 lg:hidden"
       />
     </>
