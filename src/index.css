@@ -410,6 +410,23 @@
   outline-offset: 3px;
 }
 
+.service-stage-media {
+  transition:
+    opacity 280ms var(--ease-out),
+    transform 360ms var(--ease-bay-brake);
+}
+
+.service-stage-media[data-active="false"] {
+  opacity: 0;
+  transform: scale(1.03);
+  pointer-events: none;
+}
+
+.service-stage-media[data-active="true"] {
+  opacity: 1;
+  transform: scale(1);
+}
+
 @media (hover: hover) and (pointer: fine) {
   .btn-racing-hover:hover {
     background-color: var(--color-racing-hover);
@@ -430,6 +447,10 @@
 
   .slider-handle:hover {
     transform: translate3d(-50%, -50%, 0) scale(1.06);
+  }
+
+  .service-tab-row:hover {
+    background-color: rgba(48, 50, 56, 0.55);
   }
 }
 
@@ -502,5 +523,15 @@
   .proof-shadow-settle {
     transform: none !important;
     opacity: 1 !important;
+  }
+
+  .service-stage-media[data-active="true"] {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+
+  .service-stage-media[data-active="false"] {
+    transform: none !important;
+    opacity: 0 !important;
   }
 }
