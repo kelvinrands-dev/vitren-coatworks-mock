@@ -43,7 +43,7 @@ export const CORE_SERVICES = [
       src: '/images/service-ceramic-coating.webp',
       width: 1200,
       height: 800,
-      alt: 'Dark metallic Agate Grey Porsche 911 (992) inside the Vitren Coatworks Scottsdale bay as a specialist in black nitrile gloves applies 9H SiO2 ceramic coating across the hood',
+      alt: 'Obsidian Black Mercedes-AMG GT Coupe in the Vitren Coatworks Scottsdale bay with liquid-glass 9H SiO2 mirror sheen and dense hydrophobic water droplets across the hood and fenders',
     },
     tiers: [
       {
@@ -99,7 +99,7 @@ export const CORE_SERVICES = [
       src: '/images/service-paint-correction.webp',
       width: 1200,
       height: 800,
-      alt: 'Dark metallic Agate Grey Porsche 911 (992) undergoing cordless dual-action machine paint correction under overhead Scottsdale inspection bay LED lights',
+      alt: 'Jet Black BMW M4 Competition undergoing 50/50 paint correction in the Scottsdale bay with precision masking tape, studio inspection tripod light, and cordless dual-action polisher on a rolling cart',
     },
     tiers: [
       {
@@ -139,7 +139,7 @@ export const CORE_SERVICES = [
       src: '/images/service-studio-detail.webp',
       width: 1200,
       height: 800,
-      alt: 'Dark metallic Agate Grey Porsche 911 (992) with driver door open in the Scottsdale studio bay as a gloved specialist details the cockpit trim with a fine brush',
+      alt: 'Dark Obsidian Range Rover SV in the Scottsdale studio bay with driver-side doors open revealing restored factory-matte Saddle Tan quilted leather interior and satin-dressed exterior',
     },
     tiers: [
       {
