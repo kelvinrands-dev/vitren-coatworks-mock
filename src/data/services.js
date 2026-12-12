@@ -43,7 +43,7 @@ export const CORE_SERVICES = [
       src: '/images/service-ceramic-coating.webp',
       width: 1200,
       height: 800,
-      alt: 'Obsidian Black Mercedes-AMG GT Coupe in the Vitren Coatworks Scottsdale bay with liquid-glass 9H SiO2 mirror sheen and dense hydrophobic water droplets across the hood and fenders',
+      alt: 'Carmine Red Metallic Mercedes-AMG GT Coupe in the Vitren Coatworks Scottsdale bay with liquid-glass 9H SiO2 mirror sheen and dense hydrophobic water droplets across the hood and fenders',
     },
     tiers: [
       {
