@@ -1,8 +1,8 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { CORE_SERVICES, formatCurrency } from '../../data/services'
 
-function ArrowRightIcon() {
+function ArrowRightIcon({ className = '' }) {
   return (
     <svg
       width="16"
@@ -10,7 +10,7 @@ function ArrowRightIcon() {
       viewBox="0 0 16 16"
       fill="none"
       aria-hidden="true"
-      className="shrink-0"
+      className={`shrink-0 ${className}`.trim()}
     >
       <path
         d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12"
@@ -50,7 +50,64 @@ function ServiceSpecStrip({ specs, className = '' }) {
 export default function ServicesOverview() {
   const [activeId, setActiveId] = useState(CORE_SERVICES[0].id)
   const [switchCount, setSwitchCount] = useState(0)
+  const [litCardIds, setLitCardIds] = useState(() => {
+    if (
+      typeof window !== 'undefined' &&
+      (typeof window.IntersectionObserver === 'undefined' ||
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+    ) {
+      return CORE_SERVICES.map((service) => service.id)
+    }
+    return []
+  })
   const tabRefs = useRef([])
+  const mobileCardRefs = useRef([])
+
+  useEffect(() => {
+    if (
+      typeof window === 'undefined' ||
+      typeof window.IntersectionObserver === 'undefined' ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      return undefined
+    }
+
+    const observer = new window.IntersectionObserver(
+      (entries) => {
+        const newlyLit = []
+
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue
+          const serviceId = entry.target.dataset.serviceId
+          if (serviceId) {
+            newlyLit.push(serviceId)
+          }
+          observer.unobserve(entry.target)
+        }
+
+        if (newlyLit.length > 0) {
+          setLitCardIds((prev) => {
+            const next = [...prev]
+            for (const id of newlyLit) {
+              if (!next.includes(id)) {
+                next.push(id)
+              }
+            }
+            return next.length === prev.length ? prev : next
+          })
+        }
+      },
+      { threshold: 0.35, rootMargin: '0px 0px -8% 0px' },
+    )
+
+    for (const node of mobileCardRefs.current) {
+      if (node) {
+        observer.observe(node)
+      }
+    }
+
+    return () => observer.disconnect()
+  }, [])
 
   const activeService =
     CORE_SERVICES.find((service) => service.id === activeId) ?? CORE_SERVICES[0]
@@ -273,10 +330,10 @@ export default function ServicesOverview() {
               <div className="mt-auto flex items-center justify-between gap-3 border-t border-white/10 bg-graphite-deep/60 px-5 py-4">
                 <Link
                   to={`/services#${activeService.id}`}
-                  className="btn-transition btn-ghost-hover btn-press inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-white/15 bg-graphite-deep px-4 text-sm font-semibold text-ink-light"
+                  className="btn-transition btn-ghost-hover btn-press btn-arrow-trigger inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-white/15 bg-graphite-deep px-4 text-sm font-semibold text-ink-light"
                 >
                   <span>Explore {activeService.name}</span>
-                  <ArrowRightIcon />
+                  <ArrowRightIcon className="btn-arrow" />
                 </Link>
 
                 <Link
@@ -292,81 +349,109 @@ export default function ServicesOverview() {
 
         {/* Mobile & Tablet Stacked Studio Dossier (<lg) */}
         <div className="mt-8 grid gap-5 lg:hidden">
-          {CORE_SERVICES.map((service) => (
-            <article
-              key={service.id}
-              className="overflow-hidden rounded-xl border border-white/10 bg-graphite-surface"
-            >
-              <div className="relative aspect-[16/10] w-full overflow-hidden bg-graphite-deep">
-                <img
-                  src={service.image.src}
-                  alt={service.image.alt}
-                  width={service.image.width}
-                  height={service.image.height}
-                  loading="lazy"
-                  decoding="async"
-                  className="block h-full w-full object-cover"
-                />
+          {CORE_SERVICES.map((service, index) => {
+            const isLit = litCardIds.includes(service.id)
 
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0"
-                  style={{
-                    background:
-                      'linear-gradient(to top, rgba(32,33,38,0.82) 0%, rgba(32,33,38,0.16) 45%, transparent 75%)',
-                  }}
-                />
+            return (
+              <article
+                key={service.id}
+                ref={(node) => {
+                  mobileCardRefs.current[index] = node
+                }}
+                data-service-id={service.id}
+                className="overflow-hidden rounded-xl border border-white/10 bg-graphite-surface"
+              >
+                <div className="relative aspect-[16/10] w-full overflow-hidden bg-graphite-deep">
+                  <img
+                    src={service.image.src}
+                    alt={service.image.alt}
+                    width={service.image.width}
+                    height={service.image.height}
+                    loading="lazy"
+                    decoding="async"
+                    data-lit={isLit ? 'true' : 'false'}
+                    className="service-mobile-media block h-full w-full object-cover select-none"
+                  />
 
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-center justify-between gap-2 px-4 py-3">
-                  <span className="font-mono text-[11px] font-medium tracking-[0.1em] text-ink-light uppercase">
-                    {service.bayCode}
-                  </span>
-                  {service.badge && (
-                    <span className="rounded border border-white/15 bg-graphite-deep/90 px-2 py-0.5 font-mono text-[10px] tracking-[0.08em] text-ink-light uppercase">
-                      {service.badge}
-                    </span>
+                  {isLit && (
+                    <div
+                      aria-hidden="true"
+                      className="service-bay-sheen pointer-events-none absolute inset-y-0 left-0 z-[15] w-[36%] mix-blend-screen"
+                      style={{
+                        background:
+                          'linear-gradient(105deg, transparent 0%, rgba(255,255,255,0.05) 28%, rgba(240,248,255,0.28) 50%, rgba(255,255,255,0.05) 72%, transparent 100%)',
+                      }}
+                    />
                   )}
+
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 z-20"
+                    style={{
+                      background:
+                        'linear-gradient(to top, rgba(32,33,38,0.82) 0%, rgba(32,33,38,0.16) 45%, transparent 75%)',
+                    }}
+                  />
+
+                  <div className="pointer-events-none absolute inset-x-0 bottom-0 z-30 flex items-center justify-between gap-2 px-4 py-3">
+                    <div className="flex items-center gap-2">
+                      <span
+                        aria-hidden="true"
+                        className={`h-1.5 w-1.5 shrink-0 rounded-full transition-colors duration-300 ${
+                          isLit ? 'bg-racing-signal' : 'bg-white/30'
+                        }`}
+                      />
+                      <span className="font-mono text-[11px] font-medium tracking-[0.1em] text-ink-light uppercase">
+                        {service.bayCode}
+                      </span>
+                    </div>
+                    {service.badge && (
+                      <span className="rounded border border-white/15 bg-graphite-deep/90 px-2 py-0.5 font-mono text-[10px] tracking-[0.08em] text-ink-light uppercase">
+                        {service.badge}
+                      </span>
+                    )}
+                  </div>
                 </div>
-              </div>
 
-              <div className="p-4 sm:p-5">
-                <div className="flex items-baseline justify-between gap-3">
-                  <h3 className="font-display text-xl font-bold tracking-[-0.02em] text-ink-light">
-                    {service.name}
-                  </h3>
-                  <span className="shrink-0 font-mono text-sm font-semibold text-ink-light tabular-nums">
-                    From {formatCurrency(service.basePrice)}
-                  </span>
+                <div className="p-4 sm:p-5">
+                  <div className="flex items-baseline justify-between gap-3">
+                    <h3 className="font-display text-xl font-bold tracking-[-0.02em] text-ink-light">
+                      {service.name}
+                    </h3>
+                    <span className="shrink-0 font-mono text-sm font-semibold text-ink-light tabular-nums">
+                      From {formatCurrency(service.basePrice)}
+                    </span>
+                  </div>
+
+                  <p className="mt-2 text-sm leading-relaxed text-ink-light-muted">
+                    {service.summary}
+                  </p>
                 </div>
 
-                <p className="mt-2 text-sm leading-relaxed text-ink-light-muted">
-                  {service.summary}
-                </p>
-              </div>
+                <ServiceSpecStrip
+                  specs={service.specs}
+                  className="px-4 py-3.5 sm:px-5"
+                />
 
-              <ServiceSpecStrip
-                specs={service.specs}
-                className="px-4 py-3.5 sm:px-5"
-              />
+                <div className="flex items-center justify-between gap-3 border-t border-white/10 bg-graphite-deep/60 px-4 py-3 sm:px-5">
+                  <Link
+                    to={`/services#${service.id}`}
+                    className="btn-transition btn-ghost-hover btn-press btn-arrow-trigger inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-white/15 bg-graphite-deep px-4 text-sm font-semibold text-ink-light"
+                  >
+                    <span>Explore Package</span>
+                    <ArrowRightIcon className="btn-arrow" />
+                  </Link>
 
-              <div className="flex items-center justify-between gap-3 border-t border-white/10 bg-graphite-deep/60 px-4 py-3 sm:px-5">
-                <Link
-                  to={`/services#${service.id}`}
-                  className="btn-transition btn-ghost-hover btn-press inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-white/15 bg-graphite-deep px-4 text-sm font-semibold text-ink-light"
-                >
-                  <span>Explore Package</span>
-                  <ArrowRightIcon />
-                </Link>
-
-                <Link
-                  to={`/quote?service=${service.id}`}
-                  className="btn-transition inline-flex min-h-[44px] items-center px-3 font-mono text-xs tracking-[0.06em] text-ink-light-muted uppercase underline-offset-4 hover:text-ink-light hover:underline"
-                >
-                  Quote This
-                </Link>
-              </div>
-            </article>
-          ))}
+                  <Link
+                    to={`/quote?service=${service.id}`}
+                    className="btn-transition inline-flex min-h-[44px] items-center px-3 font-mono text-xs tracking-[0.06em] text-ink-light-muted uppercase underline-offset-4 hover:text-ink-light hover:underline"
+                  >
+                    Quote This
+                  </Link>
+                </div>
+              </article>
+            )
+          })}
         </div>
 
         {/* Bottom conversion bar */}
@@ -378,10 +463,10 @@ export default function ServicesOverview() {
 
           <Link
             to="/services"
-            className="btn-transition btn-racing-hover btn-press inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-lg bg-racing px-6 text-sm font-semibold text-ink-light sm:w-auto sm:shrink-0 sm:text-[15px]"
+            className="btn-transition btn-racing-hover btn-press btn-arrow-trigger inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-lg bg-racing px-6 text-sm font-semibold text-ink-light sm:w-auto sm:shrink-0 sm:text-[15px]"
           >
             <span>Compare Packages &amp; Pricing</span>
-            <ArrowRightIcon />
+            <ArrowRightIcon className="btn-arrow" />
           </Link>
         </div>
       </div>
