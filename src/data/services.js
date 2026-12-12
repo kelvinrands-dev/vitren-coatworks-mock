@@ -43,7 +43,7 @@ export const CORE_SERVICES = [
       src: '/images/service-ceramic-coating.webp',
       width: 1200,
       height: 800,
-      alt: 'Macro studio view of tight hydrophobic water beading across dark metallic 9H SiO2 ceramic-coated clear coat under Scottsdale inspection bay lighting',
+      alt: 'Dark metallic Agate Grey Porsche 911 (992) inside the Vitren Coatworks Scottsdale bay as a specialist in black nitrile gloves applies 9H SiO2 ceramic coating across the hood',
     },
     tiers: [
       {
@@ -99,7 +99,7 @@ export const CORE_SERVICES = [
       src: '/images/service-paint-correction.webp',
       width: 1200,
       height: 800,
-      alt: 'Swirl-free curved dark obsidian sports car fender reflecting overhead studio LED inspection tubes after multi-stage machine paint correction',
+      alt: 'Dark metallic Agate Grey Porsche 911 (992) undergoing cordless dual-action machine paint correction under overhead Scottsdale inspection bay LED lights',
     },
     tiers: [
       {
@@ -139,7 +139,7 @@ export const CORE_SERVICES = [
       src: '/images/service-studio-detail.webp',
       width: 1200,
       height: 800,
-      alt: 'Restored matte-finish perforated black leather and Alcantara sports car cockpit under clean Scottsdale studio lighting',
+      alt: 'Dark metallic Agate Grey Porsche 911 (992) with driver door open in the Scottsdale studio bay as a gloved specialist details the cockpit trim with a fine brush',
     },
     tiers: [
       {

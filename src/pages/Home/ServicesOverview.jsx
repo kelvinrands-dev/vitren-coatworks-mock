@@ -49,10 +49,17 @@ function ServiceSpecStrip({ specs, className = '' }) {
 
 export default function ServicesOverview() {
   const [activeId, setActiveId] = useState(CORE_SERVICES[0].id)
+  const [switchCount, setSwitchCount] = useState(0)
   const tabRefs = useRef([])
 
   const activeService =
     CORE_SERVICES.find((service) => service.id === activeId) ?? CORE_SERVICES[0]
+
+  const selectService = (nextId) => {
+    if (nextId === activeId) return
+    setActiveId(nextId)
+    setSwitchCount((count) => count + 1)
+  }
 
   const handleTabKeyDown = (event, currentIndex) => {
     const count = CORE_SERVICES.length
@@ -70,7 +77,7 @@ export default function ServicesOverview() {
 
     if (nextIndex === null) return
     event.preventDefault()
-    setActiveId(CORE_SERVICES[nextIndex].id)
+    selectService(CORE_SERVICES[nextIndex].id)
     tabRefs.current[nextIndex]?.focus()
   }
 
@@ -130,10 +137,10 @@ export default function ServicesOverview() {
                     aria-selected={isActive}
                     aria-controls="service-stage-panel"
                     tabIndex={isActive ? 0 : -1}
-                    onClick={() => setActiveId(service.id)}
+                    onClick={() => selectService(service.id)}
                     onPointerEnter={(event) => {
                       if (event.pointerType === 'mouse') {
-                        setActiveId(service.id)
+                        selectService(service.id)
                       }
                     }}
                     onKeyDown={(event) => handleTabKeyDown(event, index)}
@@ -198,7 +205,7 @@ export default function ServicesOverview() {
               aria-labelledby={`service-tab-${activeService.id}`}
               className="flex h-full flex-col overflow-hidden rounded-xl border border-white/10 bg-graphite-surface"
             >
-              {/* Pre-mounted crossfading studio macro image viewport */}
+              {/* Pre-mounted crossfading full-car studio inspection viewport */}
               <div className="relative aspect-[3/2] w-full overflow-hidden bg-graphite-deep">
                 {CORE_SERVICES.map((service) => {
                   const isActive = service.id === activeService.id
@@ -220,6 +227,18 @@ export default function ServicesOverview() {
                     />
                   )
                 })}
+
+                {switchCount > 0 && (
+                  <div
+                    key={switchCount}
+                    aria-hidden="true"
+                    className="service-bay-sheen pointer-events-none absolute inset-y-0 left-0 z-[15] w-[36%] mix-blend-screen"
+                    style={{
+                      background:
+                        'linear-gradient(105deg, transparent 0%, rgba(255,255,255,0.05) 28%, rgba(240,248,255,0.28) 50%, rgba(255,255,255,0.05) 72%, transparent 100%)',
+                    }}
+                  />
+                )}
 
                 <div
                   aria-hidden="true"

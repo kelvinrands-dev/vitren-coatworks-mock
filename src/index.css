@@ -427,6 +427,27 @@
   transform: scale(1);
 }
 
+@keyframes service-bay-sheen {
+  0% {
+    opacity: 0;
+    transform: translate3d(-135%, 0, 0) skewX(-20deg);
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 0.72;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(265%, 0, 0) skewX(-20deg);
+  }
+}
+
+.service-bay-sheen {
+  animation: service-bay-sheen 720ms var(--ease-out) both;
+}
+
 @media (hover: hover) and (pointer: fine) {
   .btn-racing-hover:hover {
     background-color: var(--color-racing-hover);
@@ -532,6 +553,11 @@
 
   .service-stage-media[data-active="false"] {
     transform: none !important;
+    opacity: 0 !important;
+  }
+
+  .service-bay-sheen {
+    animation: none !important;
     opacity: 0 !important;
   }
 }
