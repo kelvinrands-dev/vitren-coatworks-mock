@@ -139,7 +139,7 @@ export const CORE_SERVICES = [
       src: '/images/service-studio-detail.webp',
       width: 1200,
       height: 800,
-      alt: 'Dark Obsidian Range Rover SV in the Scottsdale studio bay with driver-side doors open revealing restored factory-matte Saddle Tan quilted leather interior and satin-dressed exterior',
+      alt: 'Dark metallic Bentley Continental GTC Convertible in the Scottsdale studio bay with roof stowed revealing restored factory-matte Cognac quilted leather interior, dressed wheels, and detailing cart',
     },
     tiers: [
       {
