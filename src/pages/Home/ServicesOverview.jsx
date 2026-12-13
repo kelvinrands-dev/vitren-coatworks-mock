@@ -154,12 +154,12 @@ export default function ServicesOverview() {
         }}
       />
 
-      <div className="relative z-10 mx-auto w-full max-w-[1280px] px-4 py-10 sm:px-6 sm:py-12 lg:px-8 lg:py-16">
+      <div className="relative z-10 mx-auto w-full max-w-[1280px] px-4 py-10 sm:px-6 sm:py-12 lg:px-8 lg:py-8 xl:py-10">
         {/* Editorial section header (no eyebrow above heading) */}
         <header className="max-w-[700px]">
           <h2
             id="services-heading"
-            className="text-balance font-display text-[clamp(1.75rem,3.6vw,2.75rem)] leading-[1.06] font-bold tracking-[-0.03em] text-ink-light"
+            className="text-balance font-display text-[clamp(1.75rem,3.6vw,2.75rem)] leading-[1.06] font-bold tracking-[-0.03em] text-ink-light lg:text-[clamp(1.85rem,min(3.2vw,5.4svh),2.75rem)]"
           >
             Three Core Disciplines. Zero Shortcuts.
           </h2>
