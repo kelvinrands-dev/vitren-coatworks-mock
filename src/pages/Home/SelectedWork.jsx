@@ -3,9 +3,38 @@ import { Link } from 'react-router-dom'
 import { LANE_ONE_BUILDS, LANE_TWO_BUILDS } from '../../data/builds'
 
 const LANE_CONFIGS = [
-  { id: 'lane-1', direction: 'right', durationMs: 48000, builds: LANE_ONE_BUILDS },
-  { id: 'lane-2', direction: 'left', durationMs: 56000, builds: LANE_TWO_BUILDS },
+  { id: 'lane-1', baseVelocity: 44, initialOffsetRatio: 0.12, builds: LANE_ONE_BUILDS },
+  { id: 'lane-2', baseVelocity: -38, initialOffsetRatio: 0.34, builds: LANE_TWO_BUILDS },
 ]
+
+function wrapX(x, loopWidth) {
+  if (!loopWidth || loopWidth <= 0) return 0
+  return (((x % loopWidth) + loopWidth) % loopWidth) - loopWidth
+}
+
+function createInitialLaneState(baseVelocity) {
+  return {
+    x: 0,
+    initialized: false,
+    loopWidth: 0,
+    velocity: baseVelocity,
+    hovered: false,
+    keyboardFocused: false,
+    pointerActive: false,
+    pointerId: null,
+    startX: 0,
+    startY: 0,
+    lastX: 0,
+    lastMoveTime: 0,
+    holdStartedAt: 0,
+    isHorizontalDrag: false,
+    isVerticalScroll: false,
+    dragVelocity: 0,
+    coasting: false,
+    resumeAt: 0,
+    suppressClickUntil: 0,
+  }
+}
 
 function ArrowRightIcon({ className = '' }) {
   return (
@@ -79,13 +108,19 @@ function CloseIcon() {
   )
 }
 
-function BuildCard({ build, isClone = false, isReducedMotion = false, onInspect }) {
+function BuildCard({
+  build,
+  laneIndex,
+  isClone = false,
+  isReducedMotion = false,
+  onInspect,
+}) {
   return (
     <button
       type="button"
       tabIndex={isClone ? -1 : 0}
       aria-hidden={isClone ? 'true' : undefined}
-      onClick={(event) => onInspect(build, event.currentTarget)}
+      onClick={(event) => onInspect(laneIndex, build, event)}
       className={`builds-card group relative w-[272px] shrink-0 overflow-hidden rounded-xl border border-white/10 bg-graphite-surface text-left sm:w-[340px] lg:w-[400px] xl:w-[430px] ${
         isReducedMotion ? 'snap-start' : ''
       }`.trim()}
@@ -98,6 +133,7 @@ function BuildCard({ build, isClone = false, isReducedMotion = false, onInspect 
           height={build.image.height}
           loading="lazy"
           decoding="async"
+          draggable={false}
           className="builds-card-img block h-full w-full object-cover select-none"
         />
 
@@ -184,102 +220,110 @@ function BuildDossierModal({ build, onClose }) {
         className="builds-modal-scrim fixed inset-0 bg-[#121317]/75"
       />
 
-      <div className="builds-modal-panel relative z-10 w-full max-w-[680px] overflow-hidden rounded-2xl border border-white/15 bg-graphite-surface text-ink-light shadow-[0_24px_64px_rgba(8,9,12,0.72)]">
-        <div className="relative aspect-[16/10] w-full overflow-hidden bg-graphite-deep">
-          <img
-            src={build.image.src}
-            alt={build.image.alt}
-            width={build.image.width}
-            height={build.image.height}
-            className="block h-full w-full object-cover select-none"
-          />
+      <div className="builds-modal-panel relative z-10 max-h-[86svh] w-full max-w-[440px] overflow-y-auto rounded-2xl border border-white/15 bg-graphite-surface text-ink-light shadow-[0_24px_64px_rgba(8,9,12,0.72)] md:max-w-[820px] md:overflow-hidden">
+        {/* Shared close button across mobile & desktop */}
+        <button
+          ref={closeButtonRef}
+          type="button"
+          onClick={onClose}
+          aria-label="Close build dossier"
+          className="btn-transition btn-ghost-hover btn-press absolute top-3.5 right-3.5 z-20 inline-flex h-11 w-11 items-center justify-center rounded-lg border border-white/15 bg-graphite-deep/95 text-ink-light"
+        >
+          <CloseIcon />
+        </button>
 
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0"
-            style={{
-              background:
-                'linear-gradient(to top, rgba(48,50,56,0.72) 0%, transparent 45%)',
-            }}
-          />
-
-          <div className="absolute inset-x-0 top-0 flex items-center justify-between p-3.5 sm:p-4">
-            <span className="rounded border border-white/15 bg-graphite-deep/90 px-2.5 py-1 font-mono text-[11px] font-medium tracking-[0.08em] text-ink-light uppercase tabular-nums">
-              {build.code} · {build.paint}
-            </span>
-
-            <button
-              ref={closeButtonRef}
-              type="button"
-              onClick={onClose}
-              aria-label="Close build dossier"
-              className="btn-transition btn-ghost-hover btn-press inline-flex h-11 w-11 items-center justify-center rounded-lg border border-white/15 bg-graphite-deep/95 text-ink-light"
-            >
-              <CloseIcon />
-            </button>
-          </div>
-        </div>
-
-        <div className="p-5 sm:p-6">
-          <h3
-            id="build-dossier-title"
-            className="font-display text-xl leading-tight font-bold tracking-[-0.025em] text-ink-light sm:text-2xl"
-          >
-            {build.year} {build.vehicle}
-          </h3>
-
-          <div className="mt-1.5 flex items-center gap-2">
-            <span
-              aria-hidden="true"
-              className="h-1.5 w-1.5 shrink-0 rounded-full bg-racing-signal"
+        <div className="grid md:grid-cols-12">
+          {/* Left Studio Photo Column */}
+          <div className="relative aspect-[16/10] w-full overflow-hidden bg-graphite-deep md:col-span-6 md:aspect-auto md:min-h-[340px]">
+            <img
+              src={build.image.src}
+              alt={build.image.alt}
+              width={build.image.width}
+              height={build.image.height}
+              draggable={false}
+              className="block h-full w-full object-cover select-none"
             />
-            <p className="font-mono text-xs font-medium tracking-[0.04em] text-ink-light-muted">
-              {build.packageLabel}
-            </p>
+
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0"
+              style={{
+                background:
+                  'linear-gradient(to top, rgba(48,50,56,0.55) 0%, transparent 45%)',
+              }}
+            />
+
+            <div className="pointer-events-none absolute top-3.5 left-3.5 z-10 pr-14 sm:top-4 sm:left-4">
+              <span className="inline-block rounded border border-white/15 bg-graphite-deep/90 px-2.5 py-1 font-mono text-[11px] font-medium tracking-[0.08em] text-ink-light uppercase tabular-nums">
+                {build.code} · {build.paint}
+              </span>
+            </div>
           </div>
 
-          <p className="mt-3.5 text-sm leading-relaxed text-ink-light-muted sm:text-[15px]">
-            {build.summary}
-          </p>
-
-          <dl className="mt-5 grid grid-cols-3 divide-x divide-white/10 border-t border-white/10 pt-4">
-            {build.specs.map((spec, index) => (
-              <div
-                key={spec.label}
-                className={
-                  index === 0
-                    ? 'pr-3 sm:pr-4'
-                    : index === build.specs.length - 1
-                      ? 'pl-3 sm:pl-4'
-                      : 'px-3 sm:px-4'
-                }
+          {/* Right Calibrated Specs & Actions Column */}
+          <div className="flex flex-col justify-between md:col-span-6">
+            <div className="p-5 sm:p-6">
+              <h3
+                id="build-dossier-title"
+                className="font-display text-xl leading-tight font-bold tracking-[-0.025em] text-ink-light sm:text-2xl md:pr-12"
               >
-                <dt className="font-mono text-[10px] tracking-[0.08em] text-ink-light-muted uppercase">
-                  {spec.label}
-                </dt>
-                <dd className="mt-1 font-mono text-xs font-semibold tracking-[-0.02em] text-ink-light tabular-nums sm:text-sm">
-                  {spec.value}
-                </dd>
+                {build.year} {build.vehicle}
+              </h3>
+
+              <div className="mt-1.5 flex items-center gap-2">
+                <span
+                  aria-hidden="true"
+                  className="h-1.5 w-1.5 shrink-0 rounded-full bg-racing-signal"
+                />
+                <p className="font-mono text-xs font-medium tracking-[0.04em] text-ink-light-muted">
+                  {build.packageLabel}
+                </p>
               </div>
-            ))}
-          </dl>
-        </div>
 
-        <div className="flex flex-col gap-3 border-t border-white/10 bg-graphite-deep/65 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-          <Link
-            to={`/quote?service=${build.category}&size=${build.vehicleSizeId}`}
-            className="btn-transition btn-racing-hover btn-press btn-arrow-trigger inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-racing px-5 text-sm font-semibold text-ink-light"
-          >
-            <span>Quote Similar Build</span>
-            <ArrowRightIcon className="btn-arrow" />
-          </Link>
+              <p className="mt-3 text-sm leading-relaxed text-ink-light-muted">
+                {build.summary}
+              </p>
 
-          <Link
-            to="/work"
-            className="btn-transition btn-ghost-hover btn-press inline-flex min-h-[44px] items-center justify-center rounded-lg border border-white/15 bg-graphite-deep px-4 font-mono text-xs font-medium tracking-[0.06em] text-ink-light uppercase"
-          >
-            View All Builds
-          </Link>
+              <dl className="mt-4 grid grid-cols-3 divide-x divide-white/10 border-t border-white/10 pt-3.5">
+                {build.specs.map((spec, index) => (
+                  <div
+                    key={spec.label}
+                    className={
+                      index === 0
+                        ? 'pr-3 sm:pr-4'
+                        : index === build.specs.length - 1
+                          ? 'pl-3 sm:pl-4'
+                          : 'px-3 sm:px-4'
+                    }
+                  >
+                    <dt className="font-mono text-[10px] tracking-[0.08em] text-ink-light-muted uppercase">
+                      {spec.label}
+                    </dt>
+                    <dd className="mt-1 font-mono text-xs font-semibold tracking-[-0.02em] text-ink-light tabular-nums sm:text-sm">
+                      {spec.value}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+
+            <div className="flex flex-col gap-2.5 border-t border-white/10 bg-graphite-deep/65 px-5 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+              <Link
+                to={`/quote?service=${build.category}&size=${build.vehicleSizeId}`}
+                className="btn-transition btn-racing-hover btn-press btn-arrow-trigger inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-racing px-5 text-sm font-semibold text-ink-light"
+              >
+                <span>Quote Similar Build</span>
+                <ArrowRightIcon className="btn-arrow" />
+              </Link>
+
+              <Link
+                to="/work"
+                className="btn-transition btn-ghost-hover btn-press inline-flex min-h-[44px] items-center justify-center rounded-lg border border-white/15 bg-graphite-deep px-4 font-mono text-xs font-medium tracking-[0.06em] text-ink-light uppercase"
+              >
+                View All Builds
+              </Link>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -297,86 +341,155 @@ export default function SelectedWork() {
   const sectionRef = useRef(null)
   const laneRefs = useRef([null, null])
   const trackRefs = useRef([null, null])
-  const animationsRef = useRef([null, null])
+  const groupRefs = useRef([null, null])
   const lastTriggerRef = useRef(null)
+  const openedByKeyboardRef = useRef(false)
 
-  const laneStateRef = useRef([
-    { currentRate: 1, hovered: false, focused: false },
-    { currentRate: 1, hovered: false, focused: false },
-  ])
+  const laneStateRef = useRef(
+    LANE_CONFIGS.map((cfg) => createInitialLaneState(cfg.baseVelocity)),
+  )
   const scrollBoostRef = useRef(0)
   const isVisibleRef = useRef(true)
   const userPausedRef = useRef(false)
   const modalOpenRef = useRef(false)
-  const damperFrameRef = useRef(null)
-  const lastDamperTimeRef = useRef(0)
+  const frameRef = useRef(null)
+  const lastFrameTimeRef = useRef(0)
 
   userPausedRef.current = isUserPaused
   modalOpenRef.current = selectedBuild !== null
 
-  const stopDamper = useCallback(() => {
-    if (damperFrameRef.current !== null) {
-      window.cancelAnimationFrame(damperFrameRef.current)
-      damperFrameRef.current = null
+  const stopLoop = useCallback(() => {
+    if (frameRef.current !== null) {
+      window.cancelAnimationFrame(frameRef.current)
+      frameRef.current = null
     }
+    lastFrameTimeRef.current = 0
   }, [])
 
-  const runDamperStep = useCallback(function step(now) {
-    if (!isVisibleRef.current) {
-      damperFrameRef.current = null
-      return
-    }
+  const applyTrackTransform = useCallback((index) => {
+    const trackEl = trackRefs.current[index]
+    if (!trackEl) return
+    const { x } = laneStateRef.current[index]
+    trackEl.style.transform = `translate3d(${x.toFixed(3)}px, 0, 0)`
+  }, [])
 
-    const prevTime = lastDamperTimeRef.current || now
-    const dt = Math.min(0.05, Math.max(0.001, (now - prevTime) / 1000))
-    lastDamperTimeRef.current = now
+  const syncLoopWidth = useCallback(
+    (index) => {
+      const groupEl = groupRefs.current[index]
+      if (!groupEl) return
+      const width = groupEl.getBoundingClientRect().width
+      if (width <= 0) return
 
-    scrollBoostRef.current *= Math.exp(-dt * 6.5)
-    if (scrollBoostRef.current < 0.004) {
-      scrollBoostRef.current = 0
-    }
+      const state = laneStateRef.current[index]
+      const cfg = LANE_CONFIGS[index]
+      state.loopWidth = width
 
-    const globalPaused = userPausedRef.current || modalOpenRef.current
-    let needsMoreFrames = scrollBoostRef.current > 0
-
-    for (let i = 0; i < 2; i += 1) {
-      const anim = animationsRef.current[i]
-      const state = laneStateRef.current[i]
-      if (!anim) continue
-
-      const isBraked = globalPaused || state.hovered || state.focused
-      const targetRate = isBraked ? 0 : 1 + scrollBoostRef.current
-      const speed = isBraked ? 11 : 6.5
-
-      state.currentRate += (targetRate - state.currentRate) * (1 - Math.exp(-dt * speed))
-
-      if (Math.abs(targetRate - state.currentRate) < 0.004) {
-        state.currentRate = targetRate
+      if (!state.initialized) {
+        state.x = -width * cfg.initialOffsetRatio
+        state.initialized = true
       } else {
-        needsMoreFrames = true
+        state.x = wrapX(state.x, width)
+      }
+      applyTrackTransform(index)
+    },
+    [applyTrackTransform],
+  )
+
+  const stepPhysics = useCallback(
+    function tick(now) {
+      if (!isVisibleRef.current) {
+        frameRef.current = null
+        lastFrameTimeRef.current = 0
+        return
       }
 
-      const safeRate = state.currentRate < 0.004 ? 0 : state.currentRate
-      if (safeRate > 0 && anim.playState === 'paused') {
-        anim.play()
+      const prevTime = lastFrameTimeRef.current || now
+      const dt = Math.min(0.05, Math.max(0.001, (now - prevTime) / 1000))
+      lastFrameTimeRef.current = now
+
+      scrollBoostRef.current *= Math.exp(-dt * 6.0)
+      if (scrollBoostRef.current < 0.004) {
+        scrollBoostRef.current = 0
       }
-      anim.playbackRate = safeRate
-    }
 
-    if (needsMoreFrames) {
-      damperFrameRef.current = window.requestAnimationFrame(step)
-    } else {
-      damperFrameRef.current = null
-      lastDamperTimeRef.current = 0
-    }
-  }, [])
+      const globalPaused = userPausedRef.current || modalOpenRef.current
 
-  const ensureDamperRunning = useCallback(() => {
+      for (let i = 0; i < LANE_CONFIGS.length; i += 1) {
+        const state = laneStateRef.current[i]
+        const cfg = LANE_CONFIGS[i]
+        const trackEl = trackRefs.current[i]
+        if (!trackEl) continue
+
+        if (state.loopWidth <= 0) {
+          syncLoopWidth(i)
+          if (state.loopWidth <= 0) continue
+        }
+
+        // Priority 1: Active pointer hold or horizontal drag
+        if (state.pointerActive && !state.isVerticalScroll) {
+          state.velocity = 0
+          state.dragVelocity *= Math.exp(-dt * 12)
+          applyTrackTransform(i)
+          continue
+        }
+
+        // Priority 2: Post-release inertial coast to rest
+        if (state.coasting) {
+          state.x = wrapX(state.x + state.velocity * dt, state.loopWidth)
+          state.velocity *= Math.exp(-dt * 6.5)
+
+          if (Math.abs(state.velocity) < 6) {
+            state.velocity = 0
+            state.coasting = false
+            state.resumeAt = now + 850
+          }
+
+          applyTrackTransform(i)
+          continue
+        }
+
+        // Priority 3: Post-interaction dwell before gently resuming
+        if (now < state.resumeAt) {
+          state.velocity = 0
+          applyTrackTransform(i)
+          continue
+        }
+
+        // Priority 4: Smooth cruise, gentle hover slowdown (35%), or global pause
+        const isPaused = globalPaused || state.keyboardFocused
+        let targetVelocity = 0
+        if (!isPaused) {
+          targetVelocity = state.hovered
+            ? cfg.baseVelocity * 0.35
+            : cfg.baseVelocity * (1 + scrollBoostRef.current)
+        }
+
+        const easeRate = isPaused ? 10 : state.hovered ? 7.5 : 4.2
+        state.velocity +=
+          (targetVelocity - state.velocity) * (1 - Math.exp(-dt * easeRate))
+
+        if (Math.abs(targetVelocity - state.velocity) < 0.2) {
+          state.velocity = targetVelocity
+        }
+
+        if (state.velocity !== 0) {
+          state.x = wrapX(state.x + state.velocity * dt, state.loopWidth)
+        }
+
+        applyTrackTransform(i)
+      }
+
+      frameRef.current = window.requestAnimationFrame(tick)
+    },
+    [applyTrackTransform, syncLoopWidth],
+  )
+
+  const startLoop = useCallback(() => {
     if (reducedMotion || !isVisibleRef.current) return
-    if (damperFrameRef.current !== null) return
-    lastDamperTimeRef.current = performance.now()
-    damperFrameRef.current = window.requestAnimationFrame(runDamperStep)
-  }, [reducedMotion, runDamperStep])
+    if (frameRef.current !== null) return
+    lastFrameTimeRef.current = performance.now()
+    frameRef.current = window.requestAnimationFrame(stepPhysics)
+  }, [reducedMotion, stepPhysics])
 
   // Track prefers-reduced-motion changes live
   useEffect(() => {
@@ -387,68 +500,45 @@ export default function SelectedWork() {
     return () => mediaQuery.removeEventListener('change', handleChange)
   }, [])
 
-  // Initialize off-main-thread WAAPI animations + IntersectionObserver + passive scroll velocity
+  // Initialize continuous physics loop, ResizeObserver, IntersectionObserver, and scroll boost
   useEffect(() => {
     if (typeof window === 'undefined' || reducedMotion) return undefined
 
-    const createdAnims = []
-
     for (let i = 0; i < LANE_CONFIGS.length; i += 1) {
-      const trackEl = trackRefs.current[i]
-      if (!trackEl || typeof trackEl.animate !== 'function') continue
-
-      const { direction, durationMs } = LANE_CONFIGS[i]
-      const keyframes =
-        direction === 'right'
-          ? [
-              { transform: 'translate3d(-50%, 0, 0)' },
-              { transform: 'translate3d(0, 0, 0)' },
-            ]
-          : [
-              { transform: 'translate3d(0, 0, 0)' },
-              { transform: 'translate3d(-50%, 0, 0)' },
-            ]
-
-      const anim = trackEl.animate(keyframes, {
-        duration: durationMs,
-        iterations: Infinity,
-        easing: 'linear',
-      })
-
-      anim.playbackRate = 1
-      animationsRef.current[i] = anim
-      laneStateRef.current[i].currentRate = 1
-      createdAnims.push(anim)
+      syncLoopWidth(i)
     }
 
-    let observer = null
+    let resizeObserver = null
+    if (typeof window.ResizeObserver !== 'undefined') {
+      resizeObserver = new window.ResizeObserver(() => {
+        for (let i = 0; i < LANE_CONFIGS.length; i += 1) {
+          syncLoopWidth(i)
+        }
+      })
+      for (const groupEl of groupRefs.current) {
+        if (groupEl) resizeObserver.observe(groupEl)
+      }
+    }
+
+    let intersectionObserver = null
     if (typeof window.IntersectionObserver !== 'undefined' && sectionRef.current) {
-      observer = new window.IntersectionObserver(
+      intersectionObserver = new window.IntersectionObserver(
         (entries) => {
           const entry = entries[0]
           if (!entry) return
 
           isVisibleRef.current = entry.isIntersecting
-          if (!entry.isIntersecting) {
-            stopDamper()
-            for (const anim of animationsRef.current) {
-              if (anim && anim.playState === 'running') {
-                anim.pause()
-              }
-            }
+          if (entry.isIntersecting) {
+            startLoop()
           } else {
-            for (let i = 0; i < animationsRef.current.length; i += 1) {
-              const anim = animationsRef.current[i]
-              if (anim && anim.playState === 'paused') {
-                anim.play()
-              }
-            }
-            ensureDamperRunning()
+            stopLoop()
           }
         },
         { rootMargin: '140px 0px' },
       )
-      observer.observe(sectionRef.current)
+      intersectionObserver.observe(sectionRef.current)
+    } else {
+      startLoop()
     }
 
     let lastScrollY = window.scrollY
@@ -462,30 +552,21 @@ export default function SelectedWork() {
       }
       if (delta < 2) return
 
-      const boost = Math.min(1.6, delta / 48)
+      const boost = Math.min(1.5, delta / 52)
       if (boost > scrollBoostRef.current) {
         scrollBoostRef.current = boost
       }
-      ensureDamperRunning()
     }
 
     window.addEventListener('scroll', handleScroll, { passive: true })
 
     return () => {
       window.removeEventListener('scroll', handleScroll)
-      observer?.disconnect()
-      stopDamper()
-      for (const anim of createdAnims) {
-        anim.cancel()
-      }
-      animationsRef.current = [null, null]
+      resizeObserver?.disconnect()
+      intersectionObserver?.disconnect()
+      stopLoop()
     }
-  }, [reducedMotion, ensureDamperRunning, stopDamper])
-
-  // Trigger smooth brake/resume whenever user pause or modal open state flips
-  useEffect(() => {
-    ensureDamperRunning()
-  }, [isUserPaused, selectedBuild, ensureDamperRunning])
+  }, [reducedMotion, syncLoopWidth, startLoop, stopLoop])
 
   const handleLanePointerEnter = (index, event) => {
     if (reducedMotion || event.pointerType !== 'mouse') return
@@ -493,7 +574,6 @@ export default function SelectedWork() {
     if (laneRefs.current[index]) {
       laneRefs.current[index].dataset.hovered = 'true'
     }
-    ensureDamperRunning()
   }
 
   const handleLanePointerLeave = (index) => {
@@ -502,32 +582,164 @@ export default function SelectedWork() {
     if (laneRefs.current[index]) {
       laneRefs.current[index].dataset.hovered = 'false'
     }
-    ensureDamperRunning()
   }
 
-  const handleLaneFocusCapture = (index) => {
+  const handleLanePointerDown = (index, event) => {
     if (reducedMotion) return
-    laneStateRef.current[index].focused = true
-    ensureDamperRunning()
+    if (event.pointerType === 'mouse' && event.button !== 0) return
+
+    const now = performance.now()
+    const state = laneStateRef.current[index]
+    state.pointerActive = true
+    state.pointerId = event.pointerId
+    state.startX = event.clientX
+    state.startY = event.clientY
+    state.lastX = event.clientX
+    state.lastMoveTime = now
+    state.holdStartedAt = now
+    state.isHorizontalDrag = false
+    state.isVerticalScroll = false
+    state.dragVelocity = 0
+    state.coasting = false
+    state.resumeAt = 0
+  }
+
+  const handleLanePointerMove = (index, event) => {
+    if (reducedMotion) return
+    const state = laneStateRef.current[index]
+    if (!state.pointerActive || event.pointerId !== state.pointerId) return
+    if (state.isVerticalScroll) return
+
+    const totalDx = event.clientX - state.startX
+    const totalDy = event.clientY - state.startY
+
+    if (!state.isHorizontalDrag) {
+      if (Math.abs(totalDy) > 8 && Math.abs(totalDy) > Math.abs(totalDx)) {
+        state.isVerticalScroll = true
+        state.pointerActive = false
+        state.pointerId = null
+        return
+      }
+
+      if (Math.abs(totalDx) > 6 && Math.abs(totalDx) >= Math.abs(totalDy)) {
+        state.isHorizontalDrag = true
+        const laneEl = laneRefs.current[index]
+        if (laneEl) {
+          laneEl.dataset.dragging = 'true'
+          try {
+            laneEl.setPointerCapture?.(event.pointerId)
+          } catch {
+            // Ignore capture errors on synthetic pointers
+          }
+        }
+      }
+    }
+
+    if (!state.isHorizontalDrag) return
+
+    const now = performance.now()
+    const dx = event.clientX - state.lastX
+    const dtSec = Math.max(0.004, (now - state.lastMoveTime) / 1000)
+    state.lastX = event.clientX
+    state.lastMoveTime = now
+
+    if (state.loopWidth > 0) {
+      state.x = wrapX(state.x + dx, state.loopWidth)
+      applyTrackTransform(index)
+    }
+
+    const instantVelocity = Math.max(-1600, Math.min(1600, dx / dtSec))
+    state.dragVelocity = state.dragVelocity * 0.45 + instantVelocity * 0.55
+  }
+
+  const finishPointerInteraction = (index, event, isCancel = false) => {
+    const state = laneStateRef.current[index]
+    if (!state.pointerActive) return
+    if (!isCancel && event.pointerId !== state.pointerId) return
+
+    const now = performance.now()
+    const wasDrag = state.isHorizontalDrag
+    const holdDuration = now - state.holdStartedAt
+    const releaseVelocity = state.dragVelocity
+    const activePointerId = state.pointerId
+
+    const laneEl = laneRefs.current[index]
+    if (laneEl) {
+      laneEl.dataset.dragging = 'false'
+      if (activePointerId !== null) {
+        try {
+          if (laneEl.hasPointerCapture?.(activePointerId)) {
+            laneEl.releasePointerCapture(activePointerId)
+          }
+        } catch {
+          // Ignore release errors
+        }
+      }
+    }
+
+    state.pointerActive = false
+    state.pointerId = null
+    state.isHorizontalDrag = false
+    state.isVerticalScroll = false
+
+    if (wasDrag) {
+      state.suppressClickUntil = now + 350
+      if (!isCancel && Math.abs(releaseVelocity) > 45) {
+        state.velocity = releaseVelocity
+        state.coasting = true
+      } else {
+        state.velocity = 0
+        state.coasting = false
+        state.resumeAt = now + 850
+      }
+    } else if (!isCancel && holdDuration >= 220) {
+      state.suppressClickUntil = now + 350
+      state.velocity = 0
+      state.coasting = false
+      state.resumeAt = now + 700
+    }
+  }
+
+  const handleLaneFocusCapture = (index, event) => {
+    if (reducedMotion) return
+    if (event.target?.matches?.(':focus-visible')) {
+      laneStateRef.current[index].keyboardFocused = true
+    } else {
+      laneStateRef.current[index].keyboardFocused = false
+    }
   }
 
   const handleLaneBlurCapture = (index, event) => {
     if (reducedMotion) return
     if (laneRefs.current[index]?.contains(event.relatedTarget)) return
-    laneStateRef.current[index].focused = false
-    ensureDamperRunning()
+    laneStateRef.current[index].keyboardFocused = false
   }
 
-  const handleInspectBuild = useCallback((build, triggerEl) => {
-    lastTriggerRef.current = triggerEl
+  const handleInspectBuild = useCallback((laneIndex, build, event) => {
+    if (performance.now() < laneStateRef.current[laneIndex].suppressClickUntil) {
+      event.preventDefault()
+      return
+    }
+
+    openedByKeyboardRef.current = event.detail === 0
+    lastTriggerRef.current = event.currentTarget
     setSelectedBuild(build)
   }, [])
 
   const handleCloseModal = useCallback(() => {
+    for (const state of laneStateRef.current) {
+      state.keyboardFocused = false
+    }
+
+    const shouldRestoreFocus = openedByKeyboardRef.current
+    openedByKeyboardRef.current = false
     setSelectedBuild(null)
-    window.requestAnimationFrame(() => {
-      lastTriggerRef.current?.focus()
-    })
+
+    if (shouldRestoreFocus) {
+      window.requestAnimationFrame(() => {
+        lastTriggerRef.current?.focus()
+      })
+    }
   }, [])
 
   return (
@@ -558,8 +770,8 @@ export default function SelectedWork() {
               Selected Studio Builds.
             </h2>
             <p className="mt-2.5 max-w-[66ch] text-sm leading-relaxed text-ink-light-muted sm:text-[15px]">
-              Porsches, Ferraris, AMG SUVs, and daily drivers corrected and
-              ceramic-locked in Scottsdale—hover or tap any build to inspect.
+              Porsches, Ferraris, AMG SUVs, and daily drivers ceramic-locked in
+              Scottsdale—drag any lane to scrub, or tap a build to inspect.
             </p>
           </div>
 
@@ -638,9 +850,19 @@ export default function SelectedWork() {
                 laneRefs.current[laneIndex] = node
               }}
               data-hovered="false"
+              data-dragging="false"
+              data-interactive={reducedMotion ? 'false' : 'true'}
+              onDragStart={(event) => event.preventDefault()}
               onPointerEnter={(event) => handleLanePointerEnter(laneIndex, event)}
               onPointerLeave={() => handleLanePointerLeave(laneIndex)}
-              onFocusCapture={() => handleLaneFocusCapture(laneIndex)}
+              onPointerDown={(event) => handleLanePointerDown(laneIndex, event)}
+              onPointerMove={(event) => handleLanePointerMove(laneIndex, event)}
+              onPointerUp={(event) => finishPointerInteraction(laneIndex, event, false)}
+              onPointerCancel={(event) => finishPointerInteraction(laneIndex, event, true)}
+              onLostPointerCapture={(event) =>
+                finishPointerInteraction(laneIndex, event, true)
+              }
+              onFocusCapture={(event) => handleLaneFocusCapture(laneIndex, event)}
               onBlurCapture={(event) => handleLaneBlurCapture(laneIndex, event)}
               className={`builds-lane ${
                 reducedMotion
@@ -653,6 +875,7 @@ export default function SelectedWork() {
                   <BuildCard
                     key={build.id}
                     build={build}
+                    laneIndex={laneIndex}
                     isReducedMotion
                     onInspect={handleInspectBuild}
                   />
@@ -664,11 +887,17 @@ export default function SelectedWork() {
                   }}
                   className="builds-track"
                 >
-                  <div className="flex shrink-0 gap-4 pr-4 sm:gap-5 sm:pr-5">
+                  <div
+                    ref={(node) => {
+                      groupRefs.current[laneIndex] = node
+                    }}
+                    className="flex shrink-0 gap-4 pr-4 sm:gap-5 sm:pr-5"
+                  >
                     {lane.builds.map((build) => (
                       <BuildCard
                         key={build.id}
                         build={build}
+                        laneIndex={laneIndex}
                         onInspect={handleInspectBuild}
                       />
                     ))}
@@ -681,6 +910,7 @@ export default function SelectedWork() {
                       <BuildCard
                         key={`${build.id}-clone`}
                         build={build}
+                        laneIndex={laneIndex}
                         isClone
                         onInspect={handleInspectBuild}
                       />

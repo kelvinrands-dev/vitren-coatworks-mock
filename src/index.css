@@ -546,9 +546,24 @@
 }
 
 /* Selected Studio Builds (Kinetic Inspection Bay) */
+.builds-lane {
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.builds-lane[data-interactive="true"] {
+  cursor: grab;
+}
+
+.builds-lane[data-dragging="true"] {
+  cursor: grabbing;
+}
+
 .builds-track {
   display: flex;
   width: max-content;
+  will-change: transform;
 }
 
 .builds-card {
@@ -558,7 +573,7 @@
     transform 160ms var(--ease-out);
 }
 
-.builds-card:active {
+.builds-lane:not([data-dragging="true"]) .builds-card:active {
   transform: scale(0.985);
 }
 
@@ -659,23 +674,23 @@
     transform: translate3d(3px, 0, 0);
   }
 
-  .builds-lane[data-hovered="true"] .builds-card:not(:hover):not(:focus-visible) {
-    opacity: 0.48;
+  .builds-lane[data-hovered="true"]:not([data-dragging="true"]) .builds-card:not(:hover):not(:focus-visible) {
+    opacity: 0.52;
   }
 
-  .builds-card:hover {
+  .builds-lane:not([data-dragging="true"]) .builds-card:hover {
     border-color: rgba(255, 255, 255, 0.28);
   }
 
-  .builds-card:hover .builds-card-img {
+  .builds-lane:not([data-dragging="true"]) .builds-card:hover .builds-card-img {
     transform: scale(1.035);
   }
 
-  .builds-card:hover .builds-card-sheen {
+  .builds-lane:not([data-dragging="true"]) .builds-card:hover .builds-card-sheen {
     animation: builds-sheen-sweep 680ms var(--ease-out) both;
   }
 
-  .builds-card:hover .builds-inspect-cue {
+  .builds-lane:not([data-dragging="true"]) .builds-card:hover .builds-inspect-cue {
     opacity: 1;
     transform: translate3d(0, 0, 0);
   }
