@@ -34,22 +34,21 @@ function ArrowRightIcon({ className = '' }) {
   )
 }
 
-function ChevronRightIcon() {
+function CloseIcon() {
   return (
     <svg
-      width="14"
-      height="14"
+      width="13"
+      height="13"
       viewBox="0 0 16 16"
       fill="none"
       aria-hidden="true"
       className="shrink-0"
     >
       <path
-        d="M6.25 4L10.25 8L6.25 12"
+        d="M4 4L12 12M12 4L4 12"
         stroke="currentColor"
         strokeWidth="1.75"
         strokeLinecap="round"
-        strokeLinejoin="round"
       />
     </svg>
   )
@@ -130,17 +129,15 @@ export default function ConceptPill() {
   return (
     <aside
       aria-label="Concept showcase notice"
-      className="pointer-events-none fixed right-0 bottom-7 z-30 flex items-center justify-end sm:bottom-8"
+      data-visible={visible ? 'true' : 'false'}
+      className="concept-pill-viewport pointer-events-none fixed right-0 bottom-7 z-30 flex items-center justify-end sm:bottom-8"
     >
       {/* Expanded Orbiting-Rim Pill */}
       <div
         aria-hidden={!expandedActive}
         inert={!expandedActive}
-        className={`concept-pill-motion mr-3 sm:mr-5 ${
-          expandedActive
-            ? 'pointer-events-auto translate-x-0 opacity-100'
-            : 'pointer-events-none translate-x-[118%] opacity-0'
-        }`}
+        data-active={expandedActive ? 'true' : 'false'}
+        className="concept-pill-expanded mr-3 sm:mr-5"
       >
         <div className="concept-pill-shell relative overflow-hidden rounded-full p-[1.5px] shadow-[0_12px_28px_rgba(8,9,12,0.52)]">
           <span aria-hidden="true" className="concept-pill-orbit" />
@@ -153,7 +150,7 @@ export default function ConceptPill() {
               onClick={(event) => {
                 if (!CONCEPT_CTA_URL) event.preventDefault()
               }}
-              className={`btn-transition btn-arrow-trigger inline-flex min-h-[44px] items-center gap-2 pr-2 text-xs font-medium text-ink-light ${
+              className={`btn-transition btn-arrow-trigger inline-flex min-h-[44px] items-center gap-2 pr-2.5 text-xs font-medium text-ink-light ${
                 CONCEPT_CTA_URL ? 'cursor-pointer' : 'cursor-default'
               }`}
             >
@@ -161,7 +158,7 @@ export default function ConceptPill() {
                 aria-hidden="true"
                 className="h-1.5 w-1.5 shrink-0 rounded-full bg-racing-signal"
               />
-              <span className="whitespace-nowrap text-ink-light">
+              <span className="leading-none whitespace-nowrap text-ink-light">
                 Want this for your studio?
               </span>
               <ArrowRightIcon className="btn-arrow text-racing-signal" />
@@ -172,11 +169,11 @@ export default function ConceptPill() {
             <button
               type="button"
               onClick={() => updateDocked(true)}
-              aria-label="Dock concept badge to screen edge"
+              aria-label="Hide concept badge to screen edge"
               title="Hide to edge"
-              className="btn-transition btn-press concept-dock-btn inline-flex min-h-[44px] min-w-[36px] items-center justify-center rounded-full text-ink-light-muted"
+              className="btn-transition btn-press concept-dock-btn inline-flex min-h-[44px] min-w-[38px] items-center justify-center rounded-full text-ink-light-muted"
             >
-              <ChevronRightIcon />
+              <CloseIcon />
             </button>
           </div>
         </div>
@@ -186,17 +183,14 @@ export default function ConceptPill() {
       <div
         aria-hidden={!dockedActive}
         inert={!dockedActive}
-        className={`concept-pill-motion absolute right-0 ${
-          dockedActive
-            ? 'pointer-events-auto translate-x-0 opacity-100'
-            : 'pointer-events-none translate-x-[110%] opacity-0'
-        }`}
+        data-active={dockedActive ? 'true' : 'false'}
+        className="concept-pill-docked absolute right-0 flex items-center"
       >
         <button
           type="button"
           onClick={() => updateDocked(false)}
-          aria-label="Expand concept showcase badge"
-          title="Concept Showcase"
+          aria-label="Show concept showcase badge"
+          title="Want this for your studio?"
           className="concept-edge-tab btn-press relative overflow-hidden rounded-l-xl p-[1.5px] pr-0 shadow-[0_10px_24px_rgba(8,9,12,0.48)]"
         >
           <span aria-hidden="true" className="concept-pill-orbit" />
