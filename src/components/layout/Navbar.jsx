@@ -46,7 +46,7 @@ export default function Navbar() {
   return (
     <>
       <header className="sticky top-0 z-40">
-        <div className="relative z-50 border-b border-white/10 bg-graphite/88 shadow-[0_1px_0_rgba(14,16,20,0.18)] backdrop-blur-md backdrop-saturate-150">
+        <div className="relative z-50 border-b border-white/10 bg-graphite bg-linear-to-b from-white/[0.055] via-white/[0.015] to-transparent shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_1px_0_rgba(14,16,20,0.18)]">
           <div className="mx-auto flex h-16 max-w-[1280px] items-center justify-between px-4 sm:px-6 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:items-center lg:px-8">
             <Link
               to="/"
@@ -146,7 +146,7 @@ export default function Navbar() {
           data-open={menuOpen ? 'true' : 'false'}
           aria-hidden={!menuOpen}
           inert={!menuOpen}
-          className="nav-drawer absolute inset-x-0 top-full z-40 border-b border-white/15 bg-graphite-deep/88 px-4 pt-2 pb-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_24px_48px_rgba(8,9,12,0.55)] backdrop-blur-md backdrop-saturate-150 lg:hidden"
+          className="nav-drawer absolute inset-x-0 top-full z-40 border-b border-white/15 bg-graphite-deep bg-linear-to-b from-white/[0.045] via-white/[0.012] to-transparent px-4 pt-2 pb-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_24px_48px_rgba(8,9,12,0.55)] lg:hidden"
         >
           <nav aria-label="Mobile navigation" className="flex flex-col">
             {NAV_LINKS.map((item, index) => {
