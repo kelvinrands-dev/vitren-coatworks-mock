@@ -10,16 +10,6 @@
   "detector": {
     "ignoreRules": [],
     "ignoreFiles": [],
-    "ignoreValues": [
-      {
-        "rule": "gradient-text",
-        "value": "*",
-        "files": [
-          "src/index.css"
-        ],
-        "createdAt": "2026-12-13T22:16:15.187Z",
-        "reason": "user confirmed: Schmidt-inspired directional frosted footer wordmark"
-      }
-    ]
+    "ignoreValues": []
   }
 }

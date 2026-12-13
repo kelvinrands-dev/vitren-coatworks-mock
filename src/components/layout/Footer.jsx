@@ -62,19 +62,18 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Monumental Recessed Diffused VITREN Wordmark */}
+        {/* Monumental Bottom-Cropped Vitren Wordmark */}
         <div
           aria-hidden="true"
-          className="relative mt-8 overflow-hidden select-none sm:mt-10 lg:mt-12"
+          className="mt-8 overflow-hidden select-none sm:mt-10 lg:mt-12"
         >
-          <span className="footer-wordmark block w-full text-center font-display text-[clamp(4.4rem,22vw,16.5rem)] leading-[0.84] font-bold tracking-[-0.04em] uppercase">
-            VITREN
+          <span className="block w-full translate-y-[18%] text-center font-display text-[clamp(6.25rem,27vw,21rem)] leading-[0.76] font-bold tracking-[-0.045em] text-ink-light">
+            Vitren
           </span>
-          <div className="footer-wordmark-wash pointer-events-none absolute inset-x-0 bottom-0 h-[55%]" />
         </div>
 
         {/* Quiet Concept Disclosure Bar */}
-        <div className="mt-6 flex flex-col gap-3 border-t border-white/10 pt-5 text-xs leading-relaxed text-ink-light-muted/85 sm:mt-8 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-3 border-t border-white/10 pt-5 text-xs leading-relaxed text-ink-light-muted/85 sm:flex-row sm:items-center sm:justify-between">
           <p className="max-w-[78ch]">
             Vitren Coatworks is an illustrative flagship concept designed and
             engineered by Kelvin Ojeamiren (
