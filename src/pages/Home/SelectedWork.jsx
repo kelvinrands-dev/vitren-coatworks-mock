@@ -195,6 +195,19 @@ function BuildDossierModal({ build, onClose }) {
   useEffect(() => {
     closeButtonRef.current?.focus()
 
+    const htmlEl = document.documentElement
+    const bodyEl = document.body
+    const prevHtmlOverflow = htmlEl.style.overflow
+    const prevBodyOverflow = bodyEl.style.overflow
+    const prevBodyPaddingRight = bodyEl.style.paddingRight
+    const scrollbarGap = window.innerWidth - htmlEl.clientWidth
+
+    htmlEl.style.overflow = 'hidden'
+    bodyEl.style.overflow = 'hidden'
+    if (scrollbarGap > 0) {
+      bodyEl.style.paddingRight = `${scrollbarGap}px`
+    }
+
     const handleKeyDown = (event) => {
       if (event.key === 'Escape') {
         event.preventDefault()
@@ -203,7 +216,12 @@ function BuildDossierModal({ build, onClose }) {
     }
 
     window.addEventListener('keydown', handleKeyDown)
-    return () => window.removeEventListener('keydown', handleKeyDown)
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown)
+      htmlEl.style.overflow = prevHtmlOverflow
+      bodyEl.style.overflow = prevBodyOverflow
+      bodyEl.style.paddingRight = prevBodyPaddingRight
+    }
   }, [onClose])
 
   return (
@@ -217,10 +235,10 @@ function BuildDossierModal({ build, onClose }) {
       <div
         aria-hidden="true"
         onClick={onClose}
-        className="builds-modal-scrim fixed inset-0 bg-[#121317]/75"
+        className="builds-modal-scrim fixed inset-0 touch-none bg-[#121317]/75"
       />
 
-      <div className="builds-modal-panel relative z-10 max-h-[86svh] w-full max-w-[440px] overflow-y-auto rounded-2xl border border-white/15 bg-graphite-surface text-ink-light shadow-[0_24px_64px_rgba(8,9,12,0.72)] md:max-w-[820px] md:overflow-hidden">
+      <div className="builds-modal-panel relative z-10 max-h-[86svh] w-full max-w-[440px] overflow-y-auto overscroll-contain rounded-2xl border border-white/15 bg-graphite-surface text-ink-light shadow-[0_24px_64px_rgba(8,9,12,0.72)] md:max-w-[820px] md:overflow-hidden">
         {/* Shared close button across mobile & desktop */}
         <button
           ref={closeButtonRef}
@@ -560,8 +578,24 @@ export default function SelectedWork() {
 
     window.addEventListener('scroll', handleScroll, { passive: true })
 
+    const touchMoveHandlers = laneRefs.current.map((laneEl, index) => {
+      if (!laneEl) return null
+      const onTouchMove = (event) => {
+        if (laneStateRef.current[index]?.isHorizontalDrag) {
+          event.preventDefault()
+        }
+      }
+      laneEl.addEventListener('touchmove', onTouchMove, { passive: false })
+      return { laneEl, onTouchMove }
+    })
+
     return () => {
       window.removeEventListener('scroll', handleScroll)
+      for (const entry of touchMoveHandlers) {
+        if (entry) {
+          entry.laneEl.removeEventListener('touchmove', entry.onTouchMove)
+        }
+      }
       resizeObserver?.disconnect()
       intersectionObserver?.disconnect()
       stopLoop()
@@ -621,7 +655,8 @@ export default function SelectedWork() {
         return
       }
 
-      if (Math.abs(totalDx) > 6 && Math.abs(totalDx) >= Math.abs(totalDy)) {
+      const lockThreshold = event.pointerType === 'touch' ? 5 : 6
+      if (Math.abs(totalDx) > lockThreshold && Math.abs(totalDx) >= Math.abs(totalDy)) {
         state.isHorizontalDrag = true
         const laneEl = laneRefs.current[index]
         if (laneEl) {
@@ -859,9 +894,10 @@ export default function SelectedWork() {
               onPointerMove={(event) => handleLanePointerMove(laneIndex, event)}
               onPointerUp={(event) => finishPointerInteraction(laneIndex, event, false)}
               onPointerCancel={(event) => finishPointerInteraction(laneIndex, event, true)}
-              onLostPointerCapture={(event) =>
+              onLostPointerCapture={(event) => {
+                if (event.target !== event.currentTarget) return
                 finishPointerInteraction(laneIndex, event, true)
-              }
+              }}
               onFocusCapture={(event) => handleLaneFocusCapture(laneIndex, event)}
               onBlurCapture={(event) => handleLaneBlurCapture(laneIndex, event)}
               className={`builds-lane ${
