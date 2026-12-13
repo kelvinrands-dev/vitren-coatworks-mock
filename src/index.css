@@ -467,7 +467,7 @@
 
 @media (min-height: 580px) {
   .process-runway {
-    height: calc(100svh - 65px + 340px);
+    height: calc(100svh - 65px + 720px);
   }
 
   .process-sticky-stage {
@@ -479,7 +479,7 @@
 
 @media (min-width: 1024px) and (min-height: 580px) {
   .process-runway {
-    height: calc(100svh - 65px + 420px);
+    height: calc(100svh - 65px + 840px);
   }
 }
 
