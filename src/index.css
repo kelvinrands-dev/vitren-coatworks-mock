@@ -738,7 +738,7 @@
   }
 
   .review-card:hover {
-    border-color: rgba(14, 16, 20, 0.24);
+    border-color: rgba(255, 255, 255, 0.24);
   }
 
   .faq-trigger:hover {

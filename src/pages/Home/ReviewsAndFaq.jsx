@@ -18,9 +18,9 @@ function StarIcon({ size = 12 }) {
   )
 }
 
-function FiveStars({ size = 12, label }) {
+function FiveStars({ size = 12, label, className = 'text-racing' }) {
   return (
-    <span className="inline-flex items-center gap-0.5 text-racing">
+    <span className={`inline-flex items-center gap-0.5 ${className}`.trim()}>
       <span className="sr-only">{label}</span>
       {[0, 1, 2, 3, 4].map((index) => (
         <StarIcon key={index} size={size} />
@@ -103,14 +103,14 @@ export default function ReviewsAndFaq() {
             {CLIENT_REVIEWS.map((review) => (
               <article
                 key={review.id}
-                className="review-card rounded-xl border border-studio-border bg-studio-surface p-4 sm:p-5"
+                className="review-card rounded-xl border border-white/10 bg-graphite p-4 text-ink-light sm:p-5"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
-                    <p className="truncate font-display text-[14px] font-bold tracking-[-0.015em] text-ink-dark sm:text-[15px]">
+                    <p className="truncate font-display text-[14px] font-bold tracking-[-0.015em] text-ink-light sm:text-[15px]">
                       {review.vehicle}
                     </p>
-                    <p className="mt-0.5 truncate text-xs text-ink-dark-muted">
+                    <p className="mt-0.5 truncate text-xs text-ink-light-muted">
                       {review.paint}
                     </p>
                   </div>
@@ -119,22 +119,23 @@ export default function ReviewsAndFaq() {
                     <FiveStars
                       size={11}
                       label={`${review.rating} out of 5 stars`}
+                      className="text-racing-signal"
                     />
-                    <span className="font-mono text-[11px] font-semibold text-ink-dark tabular-nums">
+                    <span className="font-mono text-[11px] font-semibold text-ink-light tabular-nums">
                       {review.rating}
                     </span>
                   </div>
                 </div>
 
-                <blockquote className="mt-2.5 text-[14px] leading-[1.6] text-ink-dark/90">
+                <blockquote className="mt-2.5 text-[14px] leading-[1.6] text-ink-light/90">
                   &ldquo;{review.quote}&rdquo;
                 </blockquote>
 
-                <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2 border-t border-studio-border pt-3">
-                  <span className="text-xs font-semibold text-ink-dark">
+                <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-3">
+                  <span className="text-xs font-semibold text-ink-light">
                     {review.author}
                   </span>
-                  <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-medium text-ink-dark-muted">
+                  <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-medium text-ink-light-muted">
                     <span
                       aria-hidden="true"
                       className="h-1.5 w-1.5 shrink-0 rounded-full bg-racing-signal"
@@ -160,16 +161,16 @@ export default function ReviewsAndFaq() {
                 </p>
               </div>
 
-              <div className="flex flex-wrap items-center gap-2.5 sm:shrink-0">
+              <div className="flex flex-row items-center gap-2 sm:shrink-0 sm:gap-2.5">
                 <a
                   href="tel:+14805550194"
-                  className="btn-transition btn-press studio-tel-link inline-flex min-h-[44px] items-center justify-center rounded-lg border border-studio-border bg-studio px-3.5 font-mono text-xs font-medium tracking-[0.04em] text-ink-dark tabular-nums"
+                  className="btn-transition btn-press studio-tel-link inline-flex min-h-[44px] shrink-0 items-center justify-center whitespace-nowrap rounded-lg border border-studio-border bg-studio px-3 font-mono text-[11.5px] font-medium tracking-[0.03em] text-ink-dark tabular-nums sm:px-3.5 sm:text-xs"
                 >
                   (480) 555-0194
                 </a>
                 <Link
                   to="/quote"
-                  className="btn-transition btn-obsidian-hover btn-press btn-arrow-trigger inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-ink-dark px-4 text-xs font-semibold text-ink-light"
+                  className="btn-transition btn-obsidian-hover btn-press btn-arrow-trigger inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg bg-ink-dark px-3 text-xs font-semibold text-ink-light sm:flex-none sm:gap-2 sm:px-4"
                 >
                   <span>Get a Free Quote</span>
                   <ArrowRightIcon className="btn-arrow" />
