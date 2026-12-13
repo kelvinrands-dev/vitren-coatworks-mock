@@ -686,6 +686,16 @@
   animation: faq-panel-in 210ms var(--ease-out) both;
 }
 
+/* Final CTA Banner (Ceramic SiO2 Liquid Panel) */
+.cta-liquid-panel {
+  touch-action: pan-y;
+  background-color: var(--color-graphite-deep);
+  background-image:
+    radial-gradient(ellipse 68% 72% at 78% 24%, rgba(56, 189, 248, 0.14) 0%, transparent 62%),
+    radial-gradient(ellipse 56% 64% at 32% 84%, rgba(139, 124, 246, 0.11) 0%, transparent 64%),
+    radial-gradient(ellipse 46% 52% at 88% 82%, rgba(230, 17, 21, 0.08) 0%, transparent 60%);
+}
+
 @media (hover: hover) and (pointer: fine) {
   .btn-racing-hover:hover {
     background-color: var(--color-racing-hover);
@@ -747,6 +757,11 @@
 
   .studio-tel-link:hover {
     border-color: rgba(14, 16, 20, 0.28);
+  }
+
+  .cta-tel-hover:hover {
+    border-color: rgba(142, 150, 164, 0.5);
+    background-color: rgba(32, 33, 38, 0.94);
   }
 }
 
