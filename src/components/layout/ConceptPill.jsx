@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 
 const STORAGE_KEY = 'vitren-concept-docked'
+const CONCEPT_CTA_URL = ''
 
 function readInitialDocked() {
   if (typeof window === 'undefined') return false
@@ -129,7 +130,7 @@ export default function ConceptPill() {
   return (
     <aside
       aria-label="Concept showcase notice"
-      className="pointer-events-none fixed right-0 bottom-4 z-30 flex items-center justify-end sm:bottom-5"
+      className="pointer-events-none fixed right-0 bottom-7 z-30 flex items-center justify-end sm:bottom-8"
     >
       {/* Expanded Orbiting-Rim Pill */}
       <div
@@ -145,21 +146,21 @@ export default function ConceptPill() {
           <span aria-hidden="true" className="concept-pill-orbit" />
           <div className="relative z-10 flex items-center rounded-full bg-[#1B1C21] pr-1 pl-3.5">
             <a
-              href="https://kelvinweb.dev"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-transition btn-arrow-trigger inline-flex min-h-[44px] items-center gap-2 pr-2 text-xs font-medium text-ink-light"
+              href={CONCEPT_CTA_URL || undefined}
+              target={CONCEPT_CTA_URL ? '_blank' : undefined}
+              rel={CONCEPT_CTA_URL ? 'noopener noreferrer' : undefined}
+              aria-disabled={!CONCEPT_CTA_URL || undefined}
+              onClick={(event) => {
+                if (!CONCEPT_CTA_URL) event.preventDefault()
+              }}
+              className={`btn-transition btn-arrow-trigger inline-flex min-h-[44px] items-center gap-2 pr-2 text-xs font-medium text-ink-light ${
+                CONCEPT_CTA_URL ? 'cursor-pointer' : 'cursor-default'
+              }`}
             >
               <span
                 aria-hidden="true"
                 className="h-1.5 w-1.5 shrink-0 rounded-full bg-racing-signal"
               />
-              <span className="font-mono text-[10.5px] tracking-[0.06em] text-ink-light-muted uppercase">
-                Concept<span className="hidden sm:inline"> Showcase</span>
-              </span>
-              <span aria-hidden="true" className="text-white/25">
-                ·
-              </span>
               <span className="whitespace-nowrap text-ink-light">
                 Want this for your studio?
               </span>
