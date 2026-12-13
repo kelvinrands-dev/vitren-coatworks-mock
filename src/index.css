@@ -457,6 +457,97 @@
   transform: scale(1);
 }
 
+.process-curtain-sheet {
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+}
+
+.process-runway {
+  height: auto;
+}
+
+.process-sticky-stage {
+  position: relative;
+}
+
+@media (min-height: 580px) {
+  .services-curtain-sticky {
+    position: sticky;
+    transform: translate3d(0, 0, 0);
+    backface-visibility: hidden;
+  }
+
+  .process-runway {
+    height: 260svh;
+  }
+
+  .process-sticky-stage {
+    position: sticky;
+    top: 65px;
+    height: calc(100svh - 65px);
+  }
+}
+
+@media (min-width: 1024px) and (min-height: 580px) {
+  .process-runway {
+    height: 240svh;
+  }
+}
+
+.process-rail-track {
+  will-change: transform;
+}
+
+.process-node-core {
+  transition:
+    background-color 220ms var(--ease-out),
+    border-color 220ms var(--ease-out),
+    color 220ms var(--ease-out);
+}
+
+.process-card-outline,
+.process-card-halo {
+  opacity: 0;
+  transition: opacity 220ms var(--ease-out);
+}
+
+.process-card-outline[data-connected="true"],
+.process-card-halo[data-connected="true"] {
+  opacity: 1;
+}
+
+@keyframes process-lock-pulse {
+  0% {
+    opacity: 0.68;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.68);
+  }
+}
+
+.process-node-ring {
+  opacity: 0;
+}
+
+.process-node-ring[data-connected="true"] {
+  animation: process-lock-pulse 520ms var(--ease-out) forwards;
+}
+
+@keyframes process-icon-settle {
+  0% {
+    transform: scale(0.86) rotate(-10deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+.process-icon[data-connected="true"] {
+  animation: process-icon-settle 340ms var(--ease-bay-brake) both;
+}
+
 .btn-arrow {
   transition: transform 160ms var(--ease-out);
 }
@@ -585,5 +676,40 @@
   .service-mobile-media,
   .btn-arrow {
     transform: none !important;
+  }
+
+  .services-curtain-sticky {
+    position: relative !important;
+    top: auto !important;
+    transform: none !important;
+  }
+
+  .process-curtain-sheet {
+    transform: none !important;
+  }
+
+  .process-runway {
+    height: auto !important;
+  }
+
+  .process-sticky-stage {
+    position: relative !important;
+    top: auto !important;
+    height: auto !important;
+  }
+
+  .process-node-ring {
+    animation: none !important;
+    opacity: 0 !important;
+  }
+
+  .process-icon[data-connected="true"] {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .process-card-outline[data-connected="true"],
+  .process-card-halo[data-connected="true"] {
+    opacity: 1 !important;
   }
 }

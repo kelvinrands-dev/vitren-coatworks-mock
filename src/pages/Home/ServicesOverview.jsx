@@ -60,8 +60,51 @@ export default function ServicesOverview() {
     }
     return []
   })
+  const sectionRef = useRef(null)
   const tabRefs = useRef([])
   const mobileCardRefs = useRef([])
+
+  useEffect(() => {
+    const el = sectionRef.current
+    if (!el || typeof window === 'undefined') return undefined
+
+    const minHeightQuery = window.matchMedia('(min-height: 580px)')
+    const reducedMotionQuery = window.matchMedia(
+      '(prefers-reduced-motion: reduce)',
+    )
+
+    const updateStickyTop = () => {
+      if (!minHeightQuery.matches || reducedMotionQuery.matches) {
+        el.style.top = ''
+        return
+      }
+      const stickyTop = Math.min(
+        65,
+        Math.floor(window.innerHeight - el.offsetHeight),
+      )
+      el.style.top = `${stickyTop}px`
+    }
+
+    updateStickyTop()
+
+    let observer
+    if (typeof window.ResizeObserver !== 'undefined') {
+      observer = new window.ResizeObserver(updateStickyTop)
+      observer.observe(el)
+    }
+
+    window.addEventListener('resize', updateStickyTop)
+    minHeightQuery.addEventListener('change', updateStickyTop)
+    reducedMotionQuery.addEventListener('change', updateStickyTop)
+
+    return () => {
+      observer?.disconnect()
+      window.removeEventListener('resize', updateStickyTop)
+      minHeightQuery.removeEventListener('change', updateStickyTop)
+      reducedMotionQuery.removeEventListener('change', updateStickyTop)
+      el.style.top = ''
+    }
+  }, [])
 
   useEffect(() => {
     if (
@@ -140,9 +183,10 @@ export default function ServicesOverview() {
 
   return (
     <section
+      ref={sectionRef}
       id="services"
       aria-labelledby="services-heading"
-      className="relative overflow-x-clip border-t border-white/10 bg-graphite text-ink-light"
+      className="services-curtain-sticky relative z-0 overflow-x-clip border-t border-white/10 bg-graphite text-ink-light"
     >
       {/* Overhead matte-graphite studio softbox radial illumination */}
       <div
