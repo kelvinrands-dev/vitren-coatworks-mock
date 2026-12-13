@@ -705,6 +705,42 @@
     radial-gradient(ellipse 48% 46% at 14% 100%, rgba(105, 12, 18, 0.18) 0%, transparent 68%);
 }
 
+/* Concept Pill (Orbiting Crimson Rim + Dock-to-Edge) */
+@keyframes concept-rim-orbit {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+.concept-pill-orbit {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 420px;
+  height: 420px;
+  background: conic-gradient(
+    from 0deg,
+    rgba(255, 255, 255, 0.11) 0deg,
+    rgba(255, 255, 255, 0.11) 235deg,
+    rgba(143, 10, 14, 0.72) 275deg,
+    #e61115 305deg,
+    rgba(255, 92, 96, 0.92) 322deg,
+    rgba(143, 10, 14, 0.65) 340deg,
+    rgba(255, 255, 255, 0.11) 360deg
+  );
+  animation: concept-rim-orbit 7.5s linear infinite;
+  will-change: transform;
+}
+
+.concept-pill-motion {
+  transition:
+    transform 280ms var(--ease-bay-brake),
+    opacity 220ms var(--ease-out);
+}
+
 @media (hover: hover) and (pointer: fine) {
   .btn-racing-hover:hover {
     background-color: var(--color-racing-hover);
@@ -784,6 +820,15 @@
   .footer-disclosure-link:hover {
     color: var(--color-ink-light);
     text-decoration-color: rgba(245, 246, 248, 0.65);
+  }
+
+  .concept-dock-btn:hover {
+    color: var(--color-ink-light);
+  }
+
+  .concept-edge-tab:hover .concept-edge-inner {
+    color: var(--color-ink-light);
+    background-color: #22242a;
   }
 }
 
@@ -936,5 +981,14 @@
   .review-card,
   .faq-plus-icon {
     transform: none !important;
+  }
+
+  .concept-pill-orbit {
+    animation: none !important;
+    transform: translate(-50%, -50%) rotate(310deg) !important;
+  }
+
+  .concept-pill-motion {
+    transition: none !important;
   }
 }
