@@ -196,7 +196,7 @@ export default function StudioProcess() {
         runway.offsetHeight - (window.innerHeight - stickyTop),
       )
       const raw = (stickyTop - runway.getBoundingClientRect().top) / scrollable
-      const progress = Math.min(1, Math.max(0, (raw - 0.04) / 0.86))
+      const progress = Math.min(1, Math.max(0, raw / 0.92))
 
       setTransforms(progress)
 
