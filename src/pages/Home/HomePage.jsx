@@ -13,10 +13,8 @@ export default function HomePage() {
         <HeroSection />
         <BeforeAfterProof />
       </div>
-      <div className="curtain-stack relative">
-        <ServicesOverview />
-        <StudioProcess />
-      </div>
+      <ServicesOverview />
+      <StudioProcess />
       <SelectedWork />
       <ReviewsAndFaq />
       <FinalCtaBanner />

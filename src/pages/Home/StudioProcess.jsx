@@ -242,7 +242,7 @@ export default function StudioProcess() {
     <section
       id="process"
       aria-labelledby="process-heading"
-      className="process-curtain-sheet relative z-10 scroll-mt-[65px] border-t border-studio-border bg-studio text-ink-dark shadow-[0_-6px_18px_rgba(14,16,20,0.18)] lg:shadow-[0_-12px_32px_rgba(14,16,20,0.28)]"
+      className="relative scroll-mt-[65px] border-t border-studio-border bg-studio text-ink-dark"
     >
       <div ref={runwayRef} className="process-runway relative">
         <div className="process-sticky-stage flex flex-col justify-between overflow-x-clip">

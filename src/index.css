@@ -457,11 +457,6 @@
   transform: scale(1);
 }
 
-.process-curtain-sheet {
-  transform: translate3d(0, 0, 0);
-  backface-visibility: hidden;
-}
-
 .process-runway {
   height: auto;
 }
@@ -471,12 +466,6 @@
 }
 
 @media (min-height: 580px) {
-  .services-curtain-sticky {
-    position: sticky;
-    transform: translate3d(0, 0, 0);
-    backface-visibility: hidden;
-  }
-
   .process-runway {
     height: 260svh;
   }
@@ -675,16 +664,6 @@
 
   .service-mobile-media,
   .btn-arrow {
-    transform: none !important;
-  }
-
-  .services-curtain-sticky {
-    position: relative !important;
-    top: auto !important;
-    transform: none !important;
-  }
-
-  .process-curtain-sheet {
     transform: none !important;
   }
 
