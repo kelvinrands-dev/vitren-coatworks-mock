@@ -246,29 +246,30 @@ export default function StudioProcess() {
     >
       <div ref={runwayRef} className="process-runway relative">
         <div className="process-sticky-stage flex flex-col justify-between overflow-x-clip">
-          <div className="mx-auto flex h-full w-full max-w-[1280px] flex-col justify-between px-4 py-4 sm:px-6 sm:py-6 lg:px-8 lg:py-8 xl:py-10">
+          <div className="mx-auto flex h-full w-full max-w-[1280px] flex-col justify-between px-4 pt-8 pb-6 sm:px-6 sm:pt-10 sm:pb-8 lg:px-8 lg:py-8 xl:py-10">
             {/* Editorial section header + live calibrated stage telemetry */}
-            <header className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between sm:gap-6">
-              <div className="max-w-[660px]">
+            <header>
+              <div className="flex items-start justify-between gap-3 sm:items-end sm:gap-6">
                 <h2
                   id="process-heading"
-                  className="text-balance font-display text-[clamp(1.5rem,3.4vw,2.65rem)] leading-[1.06] font-bold tracking-[-0.03em] text-ink-dark"
+                  className="text-balance font-display text-[clamp(1.75rem,3.6vw,2.75rem)] leading-[1.06] font-bold tracking-[-0.03em] text-ink-dark lg:text-[clamp(1.85rem,min(3.2vw,5.4svh),2.75rem)]"
                 >
                   The Precision Process.
                 </h2>
-                <p className="mt-1.5 max-w-[60ch] text-xs leading-snug text-ink-dark-muted sm:mt-2 sm:text-sm sm:leading-relaxed lg:text-[15px]">
-                  Four calibrated bay stages that turn raw clear coat into
-                  locked 9H gloss.
-                </p>
+
+                <div className="inline-flex w-fit shrink-0 items-center gap-2 rounded-lg border border-studio-border bg-studio-surface px-3 py-1.5 font-mono text-[11px] font-medium tracking-[0.08em] text-ink-dark uppercase tabular-nums">
+                  <span
+                    aria-hidden="true"
+                    className="h-1.5 w-1.5 shrink-0 rounded-full bg-racing-signal"
+                  />
+                  <span>STAGE 0{connectedCount} / 04</span>
+                </div>
               </div>
 
-              <div className="inline-flex w-fit shrink-0 items-center gap-2 rounded-lg border border-studio-border bg-studio-surface px-3 py-1.5 font-mono text-[11px] font-medium tracking-[0.08em] text-ink-dark uppercase tabular-nums">
-                <span
-                  aria-hidden="true"
-                  className="h-1.5 w-1.5 shrink-0 rounded-full bg-racing-signal"
-                />
-                <span>STAGE 0{connectedCount} / 04</span>
-              </div>
+              <p className="mt-2.5 max-w-[60ch] text-sm leading-relaxed text-ink-dark-muted sm:text-[15px]">
+                Four calibrated bay stages that turn raw clear coat into locked
+                9H gloss.
+              </p>
             </header>
 
             {/* Mobile & Tablet Vertical Circuit (<lg) */}

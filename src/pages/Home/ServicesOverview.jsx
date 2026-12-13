@@ -154,7 +154,7 @@ export default function ServicesOverview() {
         }}
       />
 
-      <div className="relative z-10 mx-auto w-full max-w-[1280px] px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
+      <div className="relative z-10 mx-auto w-full max-w-[1280px] px-4 py-10 sm:px-6 sm:py-12 lg:px-8 lg:py-16">
         {/* Editorial section header (no eyebrow above heading) */}
         <header className="max-w-[700px]">
           <h2
@@ -163,7 +163,7 @@ export default function ServicesOverview() {
           >
             Three Core Disciplines. Zero Shortcuts.
           </h2>
-          <p className="mt-3 max-w-[68ch] text-sm leading-relaxed text-ink-light-muted sm:text-[15px]">
+          <p className="mt-2.5 max-w-[68ch] text-sm leading-relaxed text-ink-light-muted sm:text-[15px]">
             Transparent starting rates engineered for Scottsdale sun—every
             package begins with clinical prep.
           </p>
