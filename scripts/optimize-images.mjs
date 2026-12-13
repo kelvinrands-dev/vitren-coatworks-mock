@@ -25,14 +25,17 @@ async function optimizeImages() {
     const inputPath = path.join(RAW_DIR, file.name)
     const baseName = path.basename(file.name, path.extname(file.name))
     const outputPath = path.join(OUT_DIR, `${baseName}.webp`)
-    const maxWidth = baseName.toLowerCase().includes('hero') ? 1600 : 1200
+    const isHero = baseName.toLowerCase().includes('hero')
+    const isBuild = baseName.toLowerCase().startsWith('build-')
+    const maxWidth = isHero ? 1600 : isBuild ? 900 : 1200
+    const quality = isBuild ? 80 : 82
 
     const inputStats = await fs.stat(inputPath)
     const inputKb = inputStats.size / 1024
 
     await sharp(inputPath)
       .resize({ width: maxWidth, withoutEnlargement: true })
-      .webp({ quality: 82, effort: 6 })
+      .webp({ quality, effort: 6 })
       .toFile(outputPath)
 
     const outputStats = await fs.stat(outputPath)
