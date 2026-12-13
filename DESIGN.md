@@ -48,6 +48,10 @@ Restrained alternating polarity strategy: neutrals define each bay's atmosphere,
 
 **The Calibrated Readout Rule.** All prices, warranty lengths, spec metrics, and process step numbers render in `JetBrains Mono` with `tabular-nums` so numbers align cleanly across toggles and estimators.
 
+**The Section Header Scale Rule.** Every section header uses the exact canonical `<h2>` and subhead `<p>` scale (never place eyebrows or kickers above headings):
+- **Canonical Section `<h2>`:** `font-display font-bold tracking-[-0.03em] leading-[1.06] text-balance text-[clamp(1.75rem,3.6vw,2.75rem)] lg:text-[clamp(1.85rem,min(3.2vw,5.4svh),2.75rem)]` (`28px` mobile, height-aware `~39–44px` on desktop).
+- **Canonical Section Subhead `<p>`:** `mt-2.5 text-sm leading-relaxed sm:text-[15px]` (`14px` mobile, `15px` `sm+`, 1–2 concise lines max).
+
 ## Layout
 
 **Homepage (`/`) Bay Polarity Cadence:**
@@ -59,8 +63,13 @@ Restrained alternating polarity strategy: neutrals define each bay's atmosphere,
 6. **Social Proof & FAQ (`#faq`)** — Studio Gallery Light (`#F3F4F6`)
 7. **Final CTA Banner & Footer** — Matte Graphite Dark (`#27282C`)
 
-- **Container & Rhythm:** Centered `1280px` max-width container with generous vertical bay padding (`72px–112px` desktop, `56px–72px` mobile) and hard architectural section cuts (no gradient fades between bays).
+- **Container & Horizontal Padding:** `mx-auto w-full max-w-[1280px] px-4 sm:px-6 lg:px-8` (`16px` mobile, `24px` `sm`, `32px` `lg+`) — mandatory across every section.
+- **Vertical Bay Padding (Flowing Sections — `ServicesOverview`, `SelectedWork`, `ReviewsAndFaq`, etc.):** `py-10 sm:py-12 lg:py-8 xl:py-10` (`40px` mobile, `48px` `sm`, `32px` `lg`, `40px` `xl`).
+- **Vertical Bay Padding (Viewport-Pinned Sections — `StudioProcess`, `BeforeAfterProof`):** `pt-8 pb-6 sm:pt-10 sm:pb-8 lg:py-8 xl:py-10` (`BeforeAfterProof` keeps `lg:py-5 xl:py-7`).
+- **Section Transitions:** Hard `1px` architectural border cuts (`border-t border-white/10` on dark, `border-t border-studio-border` on light); reserve `.curtain-stack` overlap strictly for Hero → Before/After while subsequent bays scroll normally.
 - **Mobile-First Ergonomics:** Zero horizontal overflow at `375px`; all interactive controls (`Navbar` actions, `VehicleSizeToggle`, `BeforeAfterSlider` handle, filter tabs, `FaqAccordion`, `/quote` inputs) maintain `>= 44px` touch targets.
+
+**The Existing-Layout Protection Rule.** Completed sections—especially `HeroSection` and `BeforeAfterProof`—are **locked reference layouts**. Never modify an existing section's layout, padding, typography, or motion unless explicitly requested. The canonical section header and padding rules apply strictly to **newly generated sections** and explicitly requested edits.
 
 ## Elevation & Depth
 
@@ -78,9 +87,11 @@ Restrained alternating polarity strategy: neutrals define each bay's atmosphere,
 ## Do's and Don'ts
 
 - **Do** alternate Dark and Light bays cleanly with hard architectural thresholds.
+- **Do** reuse the canonical Section `<h2>`, Subhead `<p>`, and `px-4 sm:px-6 lg:px-8` / vertical bay padding tokens on every new section so heading scale and rhythm never drift.
 - **Do** blend Section 2's 50/50 showcase vehicle seamlessly into the `#F3F4F6` studio canvas with horizontal spec readouts below.
 - **Do** animate strictly with compositor-only properties (`transform`, `opacity`, `clip-path`) and honor `prefers-reduced-motion`.
 - **Do** compress all generated or sourced vehicle imagery to WebP via `npm run optimize:images` (`< 200KB` hero, `< 100KB` cards/gallery) and set explicit aspect ratios.
+- **Don't** touch or refactor completed sections (`HeroSection`, `BeforeAfterProof`, or any finished bay) as a side effect of building new sections unless explicitly asked.
 - **Don't** use pure `#000000` anywhere in backgrounds or surfaces.
 - **Don't** substitute cartoon workers, vector cars, or generic car-wash clichés for real automotive studio imagery.
 - **Don't** introduce unapproved AI-default fonts (`Inter`, `Space Grotesk`, `Plus Jakarta Sans`, `DM Sans`, etc.).
