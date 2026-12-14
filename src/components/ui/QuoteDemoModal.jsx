@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 function ArrowRightIcon({ className = '' }) {
   return (
@@ -73,11 +73,121 @@ function ModalActions({ onClose, className = '' }) {
   )
 }
 
-export default function QuoteDemoModal({ isOpen, onClose, submission }) {
-  const closeButtonRef = useRef(null)
+function TruncatedValue({
+  id,
+  label,
+  text,
+  align = 'left',
+  className = '',
+  clampClass = 'truncate',
+  popoverState,
+  onOpenPopover,
+  onClosePopover,
+}) {
+  const textRef = useRef(null)
+  const [isTruncated, setIsTruncated] = useState(false)
+  const isOpen = popoverState?.id === id
 
   useEffect(() => {
-    if (!isOpen) return undefined
+    const el = textRef.current
+    if (!el) return undefined
+
+    const checkOverflow = () => {
+      const overflowX = el.scrollWidth > el.clientWidth + 1
+      const overflowY = el.scrollHeight > el.clientHeight + 1
+      setIsTruncated(overflowX || overflowY)
+    }
+
+    checkOverflow()
+
+    let resizeObserver
+    if (typeof ResizeObserver !== 'undefined') {
+      resizeObserver = new ResizeObserver(checkOverflow)
+      resizeObserver.observe(el)
+    }
+    window.addEventListener('resize', checkOverflow)
+
+    return () => {
+      resizeObserver?.disconnect()
+      window.removeEventListener('resize', checkOverflow)
+    }
+  }, [text])
+
+  const popoverPositionClass =
+    align === 'right'
+      ? 'right-0 w-[min(260px,calc(100vw-4rem))]'
+      : align === 'full'
+        ? 'inset-x-0'
+        : 'left-0 w-[min(260px,calc(100vw-4rem))]'
+
+  if (!isTruncated) {
+    return (
+      <span ref={textRef} className={`block ${clampClass} ${className}`.trim()}>
+        {text}
+      </span>
+    )
+  }
+
+  return (
+    <div
+      className="relative"
+      onMouseEnter={() => onOpenPopover(id, 'hover')}
+      onMouseLeave={() => {
+        if (popoverState?.id === id && popoverState?.mode === 'hover') {
+          onClosePopover()
+        }
+      }}
+    >
+      <button
+        type="button"
+        title=""
+        aria-expanded={isOpen}
+        aria-label={`Show full ${label}`}
+        onClick={(event) => {
+          event.stopPropagation()
+          if (popoverState?.id === id && popoverState?.mode === 'click') {
+            onClosePopover()
+          } else {
+            onOpenPopover(id, 'click')
+          }
+        }}
+        className="block w-full cursor-pointer text-left"
+      >
+        <span
+          ref={textRef}
+          className={`block ${clampClass} underline decoration-white/25 decoration-dotted underline-offset-4 ${className}`.trim()}
+        >
+          {text}
+        </span>
+      </button>
+
+      {isOpen && (
+        <div
+          role="tooltip"
+          onClick={(event) => event.stopPropagation()}
+          className={`quote-detail-popover absolute bottom-full z-30 mb-2 rounded-lg border border-white/20 bg-[#16171C] px-3 py-2 text-left shadow-[0_14px_34px_rgba(8,9,12,0.82)] ${popoverPositionClass}`}
+        >
+          <span className="block font-mono text-[9px] tracking-[0.08em] text-ink-light-muted uppercase">
+            {label}
+          </span>
+          <span className="mt-0.5 block break-words text-xs leading-snug font-medium text-ink-light">
+            {text}
+          </span>
+        </div>
+      )}
+    </div>
+  )
+}
+
+export default function QuoteDemoModal({ isOpen, onClose, submission }) {
+  const closeButtonRef = useRef(null)
+  const [popoverState, setPopoverState] = useState(null)
+
+  useEffect(() => {
+    if (!isOpen) {
+      setPopoverState(null)
+      return undefined
+    }
 
     closeButtonRef.current?.focus()
 
@@ -106,15 +216,22 @@ export default function QuoteDemoModal({ isOpen, onClose, submission }) {
     const handleKeyDown = (event) => {
       if (event.key === 'Escape') {
         event.preventDefault()
-        onClose()
+        if (popoverState) {
+          setPopoverState(null)
+        } else {
+          onClose()
+        }
       }
     }
 
     window.addEventListener('keydown', handleKeyDown)
     return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [isOpen, onClose])
+  }, [isOpen, onClose, popoverState])
 
   if (!isOpen || !submission) return null
+
+  const openPopover = (id, mode) => setPopoverState({ id, mode })
+  const closePopover = () => setPopoverState(null)
 
   return (
     <div
@@ -130,33 +247,34 @@ export default function QuoteDemoModal({ isOpen, onClose, submission }) {
         className="builds-modal-scrim fixed inset-0 touch-none bg-[#121317]/75"
       />
 
-      <div className="builds-modal-panel no-scrollbar relative z-10 max-h-[92svh] w-full max-w-[440px] overflow-y-auto overscroll-contain rounded-2xl border border-white/15 bg-graphite-surface text-ink-light shadow-[0_24px_64px_rgba(8,9,12,0.72)] md:max-w-[740px] md:overflow-hidden">
+      <div
+        onClick={closePopover}
+        className="builds-modal-panel no-scrollbar relative z-10 max-h-[92svh] w-full max-w-[440px] overflow-y-auto overscroll-contain rounded-2xl border border-white/15 bg-graphite-surface text-ink-light shadow-[0_24px_64px_rgba(8,9,12,0.72)] md:max-w-[740px] md:overflow-visible"
+      >
         <button
           ref={closeButtonRef}
           type="button"
           onClick={onClose}
           aria-label="Close quote confirmation"
-          className="btn-transition btn-ghost-hover btn-press absolute top-3 right-3 z-20 inline-flex h-11 w-11 items-center justify-center rounded-lg border border-white/15 bg-graphite-deep/95 text-ink-light sm:top-4 sm:right-4"
+          className="btn-transition btn-ghost-hover btn-press absolute top-4 right-4 z-20 inline-flex h-11 w-11 items-center justify-center rounded-lg border border-white/15 bg-graphite-deep/95 text-ink-light"
         >
           <CloseIcon />
         </button>
 
         <div className="grid md:grid-cols-12">
           {/* Left Column: Pitch & Desktop Actions */}
-          <div className="flex flex-col justify-between p-4 sm:p-6 md:col-span-6">
+          <div className="flex flex-col justify-between rounded-t-2xl p-4 sm:p-6 md:col-span-6 md:rounded-t-none md:rounded-l-2xl">
             <div>
-              <div className="flex items-start gap-3 pr-11 md:pr-0">
-                <span className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/15 bg-graphite-deep text-racing-signal">
+              <div className="flex min-h-[44px] items-center gap-3 pr-13 md:min-h-0 md:pr-0">
+                <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/15 bg-graphite-deep text-racing-signal">
                   <CheckBadgeIcon />
                 </span>
-                <div>
-                  <h3
-                    id="quote-demo-modal-title"
-                    className="font-display text-xl leading-tight font-bold tracking-[-0.025em] text-ink-light sm:text-2xl"
-                  >
-                    Demo Lead Captured.
-                  </h3>
-                </div>
+                <h3
+                  id="quote-demo-modal-title"
+                  className="font-display text-xl leading-tight font-bold tracking-[-0.025em] text-ink-light sm:text-2xl"
+                >
+                  Demo Lead Captured.
+                </h3>
               </div>
 
               <p className="mt-2.5 text-[13px] leading-snug text-ink-light-muted sm:mt-3 sm:text-sm sm:leading-relaxed">
@@ -174,7 +292,7 @@ export default function QuoteDemoModal({ isOpen, onClose, submission }) {
           </div>
 
           {/* Right Column: Recessed Inbox Lead Preview */}
-          <div className="border-t border-white/10 bg-graphite-deep p-4 sm:p-6 md:col-span-6 md:border-t-0 md:border-l">
+          <div className="rounded-b-2xl border-t border-white/10 bg-graphite-deep p-4 sm:p-6 md:col-span-6 md:rounded-b-none md:rounded-r-2xl md:border-t-0 md:border-l">
             <div className="flex items-center justify-between gap-2 border-b border-white/10 pb-2 md:pr-10">
               <span className="font-mono text-[10px] font-medium tracking-[0.08em] text-ink-light-muted uppercase">
                 Inbox Lead Preview
@@ -199,55 +317,110 @@ export default function QuoteDemoModal({ isOpen, onClose, submission }) {
             </div>
 
             <dl className="mt-2.5 grid grid-cols-2 gap-x-3 gap-y-2.5">
-              <div>
+              <div className="min-w-0">
                 <dt className="font-mono text-[10px] tracking-[0.08em] text-ink-light-muted uppercase">
                   Vehicle
                 </dt>
-                <dd className="mt-0.5 truncate text-xs font-semibold text-ink-light sm:text-[13px]">
-                  {submission.vehicleModel}
+                <dd className="mt-0.5">
+                  <TruncatedValue
+                    id="vehicle"
+                    label="Vehicle"
+                    text={submission.vehicleModel}
+                    align="left"
+                    className="text-xs font-semibold text-ink-light sm:text-[13px]"
+                    popoverState={popoverState}
+                    onOpenPopover={openPopover}
+                    onClosePopover={closePopover}
+                  />
                 </dd>
               </div>
 
-              <div>
+              <div className="min-w-0">
                 <dt className="font-mono text-[10px] tracking-[0.08em] text-ink-light-muted uppercase">
                   Size Class
                 </dt>
-                <dd className="mt-0.5 truncate font-mono text-[11px] font-medium text-ink-light tabular-nums sm:text-xs">
-                  {submission.sizeLabel}
+                <dd className="mt-0.5">
+                  <TruncatedValue
+                    id="size"
+                    label="Size Class"
+                    text={submission.sizeLabel}
+                    align="right"
+                    className="font-mono text-[11px] font-medium text-ink-light tabular-nums sm:text-xs"
+                    popoverState={popoverState}
+                    onOpenPopover={openPopover}
+                    onClosePopover={closePopover}
+                  />
                 </dd>
               </div>
 
-              <div className="col-span-2">
+              <div className="col-span-2 min-w-0">
                 <dt className="font-mono text-[10px] tracking-[0.08em] text-ink-light-muted uppercase">
                   Selected Scope
                 </dt>
-                <dd className="mt-0.5 line-clamp-2 text-xs text-ink-light">
-                  {submission.scopeSummary}
+                <dd className="mt-0.5">
+                  <TruncatedValue
+                    id="scope"
+                    label="Selected Scope"
+                    text={submission.scopeSummary}
+                    align="full"
+                    clampClass="line-clamp-2"
+                    className="text-xs text-ink-light"
+                    popoverState={popoverState}
+                    onOpenPopover={openPopover}
+                    onClosePopover={closePopover}
+                  />
                 </dd>
               </div>
 
-              <div>
+              <div className="min-w-0">
                 <dt className="font-mono text-[10px] tracking-[0.08em] text-ink-light-muted uppercase">
                   Drop-Off
                 </dt>
-                <dd className="mt-0.5 truncate font-mono text-[11px] font-medium text-ink-light sm:text-xs">
-                  {submission.timeframeLabel}
+                <dd className="mt-0.5">
+                  <TruncatedValue
+                    id="dropoff"
+                    label="Preferred Drop-Off"
+                    text={submission.timeframeLabel}
+                    align="left"
+                    className="font-mono text-[11px] font-medium text-ink-light sm:text-xs"
+                    popoverState={popoverState}
+                    onOpenPopover={openPopover}
+                    onClosePopover={closePopover}
+                  />
                 </dd>
               </div>
 
-              <div>
+              <div className="min-w-0">
                 <dt className="font-mono text-[10px] tracking-[0.08em] text-ink-light-muted uppercase">
                   Client
                 </dt>
-                <dd className="mt-0.5 truncate text-xs font-medium text-ink-light">
-                  {submission.name}
+                <dd className="mt-0.5">
+                  <TruncatedValue
+                    id="client"
+                    label="Client"
+                    text={submission.name}
+                    align="right"
+                    className="text-xs font-medium text-ink-light"
+                    popoverState={popoverState}
+                    onOpenPopover={openPopover}
+                    onClosePopover={closePopover}
+                  />
                 </dd>
               </div>
 
-              <div className="col-span-2 border-t border-white/10 pt-2">
+              <div className="col-span-2 min-w-0 border-t border-white/10 pt-2">
                 <dt className="sr-only">Contact details</dt>
-                <dd className="truncate font-mono text-[11px] text-ink-light-muted tabular-nums">
-                  {submission.email} · {submission.phone}
+                <dd>
+                  <TruncatedValue
+                    id="contact"
+                    label="Client Contact"
+                    text={`${submission.email} · ${submission.phone}`}
+                    align="full"
+                    className="font-mono text-[11px] text-ink-light-muted tabular-nums"
+                    popoverState={popoverState}
+                    onOpenPopover={openPopover}
+                    onClosePopover={closePopover}
+                  />
                 </dd>
               </div>
             </dl>
