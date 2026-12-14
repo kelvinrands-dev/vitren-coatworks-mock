@@ -48,20 +48,17 @@ export default function VehicleSizeToggle({
     <div
       role="radiogroup"
       aria-label="Vehicle size class"
-      className={`relative grid grid-cols-3 rounded-lg p-1 ${
+      className={`relative grid grid-cols-1 rounded-lg p-1 sm:grid-cols-3 ${
         isDark
           ? 'border border-white/12 bg-graphite-deep'
           : 'border border-studio-border bg-studio'
       } ${className}`.trim()}
     >
-      {/* GPU-composited sliding active thumb */}
+      {/* GPU-composited sliding active thumb (vertical on mobile, horizontal on sm+) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-y-1 left-1 w-[calc((100%-8px)/3)]"
-        style={{
-          transform: `translate3d(${activeIndex * 100}%, 0, 0)`,
-          transition: 'transform 200ms var(--ease-out)',
-        }}
+        data-index={activeIndex}
+        className="size-toggle-thumb pointer-events-none absolute inset-x-1 top-1 h-[calc((100%-8px)/3)] sm:inset-y-1 sm:right-auto sm:left-1 sm:h-auto sm:w-[calc((100%-8px)/3)]"
       >
         <div
           className={`h-full w-full rounded-[6px] ${
@@ -89,7 +86,7 @@ export default function VehicleSizeToggle({
             tabIndex={isSelected ? 0 : -1}
             onClick={() => onChange?.(size.id)}
             onKeyDown={(event) => handleKeyDown(event, index)}
-            className={`btn-press relative z-10 flex min-h-[48px] flex-col items-center justify-center gap-0.5 rounded-[6px] px-2 py-2 text-center transition-colors duration-150 sm:flex-row sm:gap-2 sm:px-3 ${
+            className={`btn-press relative z-10 flex min-h-[46px] flex-row items-center justify-between gap-2 rounded-[6px] px-3.5 py-2.5 text-left transition-colors duration-150 sm:min-h-[48px] sm:justify-center sm:px-3 sm:py-2 sm:text-center ${
               isSelected
                 ? isDark
                   ? 'text-ink-dark'
@@ -99,7 +96,7 @@ export default function VehicleSizeToggle({
                   : 'text-ink-dark-muted hover:text-ink-dark'
             }`}
           >
-            <span className="flex items-center gap-1.5">
+            <span className="flex items-center gap-2 sm:gap-1.5">
               <span
                 aria-hidden="true"
                 className={`h-1.5 w-1.5 shrink-0 rounded-full transition-colors duration-150 ${
@@ -110,7 +107,10 @@ export default function VehicleSizeToggle({
                       : 'bg-ink-dark/20'
                 }`}
               />
-              <span className="text-[12px] leading-tight font-semibold tracking-[-0.01em] sm:text-[13px] whitespace-nowrap">
+              <span className="text-[13px] leading-tight font-semibold tracking-[-0.01em] sm:hidden">
+                {size.label}
+              </span>
+              <span className="hidden text-[13px] leading-tight font-semibold tracking-[-0.01em] whitespace-nowrap sm:inline">
                 {size.shortLabel}
               </span>
             </span>
