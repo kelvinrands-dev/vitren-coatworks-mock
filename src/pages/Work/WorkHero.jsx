@@ -27,7 +27,7 @@ export default function WorkHero() {
       />
 
       <div className="relative z-10 mx-auto w-full max-w-[1280px] px-4 pt-10 pb-9 sm:px-6 sm:pt-12 sm:pb-10 lg:px-8 lg:pt-12 lg:pb-11">
-        <div className="grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-10">
+        <div className="grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-10">
           <div className="lg:col-span-6">
             <h1
               id="work-page-heading"
