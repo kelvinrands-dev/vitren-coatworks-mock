@@ -52,11 +52,86 @@ export function MobileEstimateStrip({ estimate, sizeId }) {
   )
 }
 
+export function DesktopFloatingEstimateBar({
+  visible,
+  estimate,
+  sizeId,
+  vehicleModel,
+}) {
+  const activeSize = getVehicleSize(sizeId)
+  const headline = formatEstimateHeadline(estimate)
+  const scopeText =
+    estimate.lineItems.length > 0
+      ? `${estimate.lineItems.length} ${
+          estimate.lineItems.length === 1 ? 'service' : 'services'
+        }`
+      : estimate.mode === 'recommend'
+        ? 'Studio Bay Audit'
+        : 'Select services'
+
+  return (
+    <div
+      aria-hidden={!visible}
+      inert={!visible}
+      data-visible={visible ? 'true' : 'false'}
+      className="quote-floating-bar fixed inset-x-0 top-[65px] z-30 hidden border-b border-white/12 bg-graphite-deep/98 text-ink-light shadow-[0_12px_28px_rgba(8,9,12,0.42)] lg:block"
+    >
+      <div className="mx-auto flex w-full max-w-[1280px] items-center justify-between gap-6 px-8 py-2.5">
+        <div className="flex min-w-0 items-center gap-3">
+          <div className="flex shrink-0 items-center gap-2">
+            <span
+              aria-hidden="true"
+              className="h-1.5 w-1.5 shrink-0 rounded-full bg-racing-signal"
+            />
+            <span className="font-mono text-[10px] font-medium tracking-[0.08em] text-ink-light-muted uppercase">
+              Live Ballpark
+            </span>
+          </div>
+
+          <span aria-hidden="true" className="h-3.5 w-px shrink-0 bg-white/12" />
+
+          <span className="shrink-0 rounded border border-white/12 bg-graphite px-2 py-0.5 font-mono text-[10px] font-medium tracking-[0.06em] text-ink-light tabular-nums uppercase">
+            {activeSize.shortLabel}
+          </span>
+
+          {vehicleModel.trim() && (
+            <span className="truncate text-xs font-medium text-ink-light-muted">
+              {vehicleModel.trim()}
+            </span>
+          )}
+        </div>
+
+        <div className="flex shrink-0 items-center gap-6">
+          <div className="flex items-center gap-3 font-mono text-[11px] text-ink-light-muted tabular-nums">
+            <span>{scopeText}</span>
+            {estimate.estimatedBayTime !== '—' && (
+              <>
+                <span aria-hidden="true" className="text-white/20">
+                  ·
+                </span>
+                <span>Est. {estimate.estimatedBayTime}</span>
+              </>
+            )}
+          </div>
+
+          <div
+            key={`${headline}-${sizeId}`}
+            className="price-settle font-mono text-xl font-semibold tracking-[-0.02em] text-ink-light tabular-nums"
+          >
+            {headline}
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
 export default function QuoteEstimatePanel({
   estimate,
   sizeId,
   vehicleModel,
   timeframe,
+  panelRef,
 }) {
   const activeSize = getVehicleSize(sizeId)
   const activeTimeframe =
@@ -74,8 +149,9 @@ export default function QuoteEstimatePanel({
 
   return (
     <aside
+      ref={panelRef}
       aria-label="Live studio estimate"
-      className="hidden lg:sticky lg:top-[89px] lg:block"
+      className="hidden lg:block"
     >
       <div className="rounded-2xl border border-graphite-border bg-graphite p-6 text-ink-light shadow-[0_20px_44px_rgba(14,16,20,0.16)]">
         {/* Header */}

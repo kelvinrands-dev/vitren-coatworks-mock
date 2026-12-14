@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import QuoteDemoModal from '../../components/ui/QuoteDemoModal'
 import {
@@ -10,7 +10,10 @@ import {
   formatCurrency,
   getVehicleSize,
 } from '../../data/services'
-import QuoteEstimatePanel, { MobileEstimateStrip } from './QuoteEstimatePanel'
+import QuoteEstimatePanel, {
+  DesktopFloatingEstimateBar,
+  MobileEstimateStrip,
+} from './QuoteEstimatePanel'
 import QuoteEstimatorForm from './QuoteEstimatorForm'
 import QuoteHero from './QuoteHero'
 
@@ -83,9 +86,31 @@ export default function QuotePage() {
   const [errors, setErrors] = useState({})
   const [submission, setSubmission] = useState(null)
   const [modalOpen, setModalOpen] = useState(false)
+  const [showDesktopBar, setShowDesktopBar] = useState(false)
+  const estimatePanelRef = useRef(null)
 
   useEffect(() => {
     document.title = 'Get a Free Quote | Vitren Coatworks — Scottsdale'
+  }, [])
+
+  useEffect(() => {
+    const target = estimatePanelRef.current
+    if (!target) return undefined
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setShowDesktopBar(
+          !entry.isIntersecting && entry.boundingClientRect.bottom <= 65,
+        )
+      },
+      {
+        threshold: 0,
+        rootMargin: '-65px 0px 0px 0px',
+      },
+    )
+
+    observer.observe(target)
+    return () => observer.disconnect()
   }, [])
 
   useEffect(() => {
@@ -239,6 +264,13 @@ export default function QuotePage() {
 
       <MobileEstimateStrip estimate={estimate} sizeId={selectedSize} />
 
+      <DesktopFloatingEstimateBar
+        visible={showDesktopBar}
+        estimate={estimate}
+        sizeId={selectedSize}
+        vehicleModel={vehicleModel}
+      />
+
       <section
         aria-label="Quote estimator form and live summary"
         className="border-t border-studio-border bg-studio text-ink-dark"
@@ -273,6 +305,7 @@ export default function QuotePage() {
 
             <div className="lg:col-span-5 xl:col-span-4">
               <QuoteEstimatePanel
+                panelRef={estimatePanelRef}
                 estimate={estimate}
                 sizeId={selectedSize}
                 vehicleModel={vehicleModel}
