@@ -297,3 +297,63 @@ export const STUDIO_BUILDS = [
 
 export const LANE_ONE_BUILDS = STUDIO_BUILDS.filter((build) => build.lane === 1)
 export const LANE_TWO_BUILDS = STUDIO_BUILDS.filter((build) => build.lane === 2)
+
+export const WORK_CATEGORIES = [
+  { id: 'all', label: 'All' },
+  { id: 'ceramic-coating', label: 'Ceramic Coating' },
+  { id: 'paint-correction', label: 'Paint Correction' },
+  { id: 'studio-detail', label: 'Interior Restoration' },
+]
+
+export const BEFORE_AFTER_CASES = [
+  {
+    id: 'obsidian-swirl-correction',
+    code: 'LAB 01',
+    title: '2-Stage Swirl & Haze Correction',
+    vehicle: 'Obsidian Black Metallic Clear Coat',
+    category: 'paint-correction',
+    vehicleSizeId: 'sedan',
+    beforeLabel: 'Before · Swirls',
+    afterLabel: 'After · 9H SiO2',
+    beforeSrc: '/images/work-paint-before.webp',
+    afterSrc: '/images/work-paint-after.webp',
+    width: 1200,
+    height: 675,
+    beforeAlt:
+      'Close-up of Obsidian Black Metallic hood clear coat covered in circular brush-wash swirl marks and hazy micro-marring under high-CRI inspection lighting',
+    afterAlt:
+      'Same Obsidian Black Metallic hood after two-stage machine polishing and 9H SiO2 ceramic coating showing sharp mirror reflection with zero swirl scatter',
+    metrics: [
+      { label: 'Defect Cut', value: '95% Swirls' },
+      { label: 'Final Gloss', value: '98 GU' },
+      { label: 'Bay Time', value: '2 Days' },
+    ],
+    summary:
+      'Rotary and dual-action leveling removed years of automated car-wash cobwebbing before locking deep jet-black clarity under 9H SiO2 ceramic.',
+  },
+  {
+    id: 'cabin-leather-restoration',
+    code: 'LAB 02',
+    title: 'Dry-Vapor Cabin & Leather Reset',
+    vehicle: 'Semi-Aniline Leather & Carpet',
+    category: 'studio-detail',
+    vehicleSizeId: 'mid-suv',
+    beforeLabel: 'Before · Oil & Dust',
+    afterLabel: 'After · OEM Matte',
+    beforeSrc: '/images/work-interior-before.webp',
+    afterSrc: '/images/work-interior-after.webp',
+    width: 1200,
+    height: 675,
+    beforeAlt:
+      'Luxury GT SUV driver cockpit with shiny body-oil glaze on Cognac leather bolsters, desert dust in console seams, and soiled black floor carpet',
+    afterAlt:
+      'Same driver cockpit after dry-vapor steam extraction and leather conditioning showing rich factory-matte Cognac leather grain and spotless carpet',
+    metrics: [
+      { label: 'Finish', value: 'OEM Matte' },
+      { label: 'Sanitation', value: 'Dry Vapor' },
+      { label: 'Bay Time', value: '1 Day' },
+    ],
+    summary:
+      'Low-moisture vapor extraction and pH-balanced leather conditioning stripped shiny body oils and desert grit to restore supple OEM matte texture.',
+  },
+]

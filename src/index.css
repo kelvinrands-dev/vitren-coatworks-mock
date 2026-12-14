@@ -833,9 +833,22 @@
     animation: builds-sheen-sweep 680ms var(--ease-out) both;
   }
 
-  .builds-lane:not([data-dragging="true"]) .builds-card:hover .builds-inspect-cue {
+  .builds-lane:not([data-dragging="true"]) .builds-card:hover .builds-inspect-cue,
+  .builds-grid .builds-card:hover .builds-inspect-cue {
     opacity: 1;
     transform: translate3d(0, 0, 0);
+  }
+
+  .builds-grid .builds-card:hover {
+    border-color: rgba(255, 255, 255, 0.28);
+  }
+
+  .builds-grid .builds-card:hover .builds-card-img {
+    transform: scale(1.035);
+  }
+
+  .builds-grid .builds-card:hover .builds-card-sheen {
+    animation: builds-sheen-sweep 680ms var(--ease-out) both;
   }
 
   .review-card:hover {

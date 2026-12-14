@@ -7,6 +7,7 @@ import ConceptPill from './components/layout/ConceptPill'
 import HomePage from './pages/Home/HomePage'
 
 const ServicesPage = lazy(() => import('./pages/Services/ServicesPage'))
+const WorkPage = lazy(() => import('./pages/Work/WorkPage'))
 
 function RoutePlaceholder({ title }) {
   return (
@@ -29,7 +30,7 @@ export default function App() {
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/services" element={<ServicesPage />} />
-          <Route path="/work" element={<RoutePlaceholder title="Selected Studio Builds" />} />
+          <Route path="/work" element={<WorkPage />} />
           <Route path="/quote" element={<RoutePlaceholder title="Get a Free Quote" />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
