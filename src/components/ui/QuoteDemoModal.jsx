@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 
 function ArrowRightIcon({ className = '' }) {
   return (
@@ -73,108 +73,172 @@ function ModalActions({ onClose, className = '' }) {
   )
 }
 
+function isElementTruncated(el) {
+  if (!el) return false
+  return el.scrollWidth > el.clientWidth || el.scrollHeight > el.clientHeight
+}
+
 function TruncatedValue({
   id,
   label,
   text,
-  align = 'left',
   className = '',
   clampClass = 'truncate',
   popoverState,
   onOpenPopover,
   onClosePopover,
 }) {
+  const triggerRef = useRef(null)
   const textRef = useRef(null)
   const [isTruncated, setIsTruncated] = useState(false)
   const isOpen = popoverState?.id === id
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const el = textRef.current
     if (!el) return undefined
 
-    const checkOverflow = () => {
-      const overflowX = el.scrollWidth > el.clientWidth + 1
-      const overflowY = el.scrollHeight > el.clientHeight + 1
-      setIsTruncated(overflowX || overflowY)
+    let rafId = 0
+    let active = true
+
+    const measure = () => {
+      if (!active) return
+      setIsTruncated(isElementTruncated(el))
     }
 
-    checkOverflow()
+    measure()
+    rafId = window.requestAnimationFrame(measure)
+
+    if (document.fonts?.ready) {
+      document.fonts.ready.then(measure).catch(() => {})
+    }
 
     let resizeObserver
     if (typeof ResizeObserver !== 'undefined') {
-      resizeObserver = new ResizeObserver(checkOverflow)
+      resizeObserver = new ResizeObserver(measure)
       resizeObserver.observe(el)
     }
-    window.addEventListener('resize', checkOverflow)
+    window.addEventListener('resize', measure)
 
     return () => {
+      active = false
+      window.cancelAnimationFrame(rafId)
       resizeObserver?.disconnect()
-      window.removeEventListener('resize', checkOverflow)
+      window.removeEventListener('resize', measure)
     }
   }, [text])
 
-  const popoverPositionClass =
-    align === 'right'
-      ? 'right-0 w-[min(260px,calc(100vw-4rem))]'
-      : align === 'full'
-        ? 'inset-x-0'
-        : 'left-0 w-[min(260px,calc(100vw-4rem))]'
+  const getRectPayload = () => {
+    const rect = triggerRef.current?.getBoundingClientRect()
+    if (!rect) return null
+    return {
+      top: rect.top,
+      bottom: rect.bottom,
+      left: rect.left,
+      right: rect.right,
+      width: rect.width,
+    }
+  }
 
-  if (!isTruncated) {
-    return (
-      <span ref={textRef} className={`block ${clampClass} ${className}`.trim()}>
-        {text}
-      </span>
-    )
+  const handlePointerEnter = (event) => {
+    if (event.pointerType !== 'mouse') return
+    if (!isElementTruncated(textRef.current)) return
+    const rect = getRectPayload()
+    if (rect) {
+      onOpenPopover({ id, label, text, mode: 'hover', rect })
+    }
+  }
+
+  const handlePointerLeave = (event) => {
+    if (event.pointerType !== 'mouse') return
+    if (popoverState?.id === id && popoverState?.mode === 'hover') {
+      onClosePopover()
+    }
+  }
+
+  const handleClick = (event) => {
+    if (!isElementTruncated(textRef.current)) return
+    event.stopPropagation()
+
+    if (popoverState?.id === id && popoverState?.mode === 'click') {
+      onClosePopover()
+      return
+    }
+
+    const rect = getRectPayload()
+    if (rect) {
+      onOpenPopover({ id, label, text, mode: 'click', rect })
+    }
   }
 
   return (
-    <div
-      className="relative"
-      onMouseEnter={() => onOpenPopover(id, 'hover')}
-      onMouseLeave={() => {
-        if (popoverState?.id === id && popoverState?.mode === 'hover') {
-          onClosePopover()
-        }
-      }}
+    <button
+      ref={triggerRef}
+      type="button"
+      title=""
+      tabIndex={isTruncated ? 0 : -1}
+      aria-expanded={isTruncated ? isOpen : undefined}
+      aria-label={isTruncated ? `Show full ${label}` : undefined}
+      onPointerEnter={handlePointerEnter}
+      onPointerLeave={handlePointerLeave}
+      onClick={handleClick}
+      className={`block w-full text-left ${
+        isTruncated ? 'cursor-pointer' : 'cursor-default'
+      }`}
     >
-      <button
-        type="button"
-        title=""
-        aria-expanded={isOpen}
-        aria-label={`Show full ${label}`}
-        onClick={(event) => {
-          event.stopPropagation()
-          if (popoverState?.id === id && popoverState?.mode === 'click') {
-            onClosePopover()
-          } else {
-            onOpenPopover(id, 'click')
-          }
-        }}
-        className="block w-full cursor-pointer text-left"
+      <span
+        ref={textRef}
+        className={`block ${clampClass} ${
+          isTruncated
+            ? 'underline decoration-white/30 decoration-dotted underline-offset-4'
+            : ''
+        } ${className}`.trim()}
       >
-        <span
-          ref={textRef}
-          className={`block ${clampClass} underline decoration-white/25 decoration-dotted underline-offset-4 ${className}`.trim()}
-        >
-          {text}
-        </span>
-      </button>
+        {text}
+      </span>
+    </button>
+  )
+}
 
-      {isOpen && (
-        <div
-          role="tooltip"
-          onClick={(event) => event.stopPropagation()}
-          className={`quote-detail-popover absolute bottom-full z-30 mb-2 rounded-lg border border-white/20 bg-[#16171C] px-3 py-2 text-left shadow-[0_14px_34px_rgba(8,9,12,0.82)] ${popoverPositionClass}`}
-        >
-          <span className="block font-mono text-[9px] tracking-[0.08em] text-ink-light-muted uppercase">
-            {label}
-          </span>
-          <span className="mt-0.5 block break-words text-xs leading-snug font-medium text-ink-light">
-            {text}
-          </span>
-        </div>
-      )}
+function FixedDetailPopover({ popoverState }) {
+  if (!popoverState?.rect) return null
+
+  const { label, text, rect } = popoverState
+  const viewportWidth = typeof window !== 'undefined' ? window.innerWidth : 375
+  const viewportHeight = typeof window !== 'undefined' ? window.innerHeight : 667
+
+  const popoverWidth = Math.min(280, viewportWidth - 32)
+  const rawLeft = rect.left + rect.width / 2 - popoverWidth / 2
+  const clampedLeft = Math.max(
+    16,
+    Math.min(rawLeft, viewportWidth - popoverWidth - 16),
+  )
+
+  const placeAbove = rect.top > 110
+  const positionStyle = placeAbove
+    ? {
+        left: `${clampedLeft}px`,
+        width: `${popoverWidth}px`,
+        bottom: `${viewportHeight - rect.top + 8}px`,
+      }
+    : {
+        left: `${clampedLeft}px`,
+        width: `${popoverWidth}px`,
+        top: `${rect.bottom + 8}px`,
+      }
+
+  return (
+    <div
+      role="tooltip"
+      style={positionStyle}
+      onClick={(event) => event.stopPropagation()}
+      className="quote-detail-popover fixed z-[60] rounded-lg border border-white/20 bg-[#16171C] px-3 py-2 text-left shadow-[0_14px_34px_rgba(8,9,12,0.84)]"
+    >
+      <span className="block font-mono text-[9px] tracking-[0.08em] text-ink-light-muted uppercase">
+        {label}
+      </span>
+      <span className="mt-0.5 block break-words text-xs leading-snug font-medium text-ink-light">
+        {text}
+      </span>
     </div>
   )
 }
@@ -224,13 +288,18 @@ export default function QuoteDemoModal({ isOpen, onClose, submission }) {
       }
     }
 
+    const handleDismiss = () => setPopoverState(null)
+
     window.addEventListener('keydown', handleKeyDown)
-    return () => window.removeEventListener('keydown', handleKeyDown)
+    window.addEventListener('resize', handleDismiss)
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown)
+      window.removeEventListener('resize', handleDismiss)
+    }
   }, [isOpen, onClose, popoverState])
 
   if (!isOpen || !submission) return null
 
-  const openPopover = (id, mode) => setPopoverState({ id, mode })
   const closePopover = () => setPopoverState(null)
 
   return (
@@ -249,7 +318,8 @@ export default function QuoteDemoModal({ isOpen, onClose, submission }) {
 
       <div
         onClick={closePopover}
-        className="builds-modal-panel no-scrollbar relative z-10 max-h-[92svh] w-full max-w-[440px] overflow-y-auto overscroll-contain rounded-2xl border border-white/15 bg-graphite-surface text-ink-light shadow-[0_24px_64px_rgba(8,9,12,0.72)] md:max-w-[740px] md:overflow-visible"
+        onScroll={closePopover}
+        className="builds-modal-panel no-scrollbar relative z-10 max-h-[92svh] w-full max-w-[440px] overflow-y-auto overscroll-contain rounded-2xl border border-white/15 bg-graphite-surface text-ink-light shadow-[0_24px_64px_rgba(8,9,12,0.72)] md:max-w-[740px] md:overflow-hidden"
       >
         <button
           ref={closeButtonRef}
@@ -263,7 +333,7 @@ export default function QuoteDemoModal({ isOpen, onClose, submission }) {
 
         <div className="grid md:grid-cols-12">
           {/* Left Column: Pitch & Desktop Actions */}
-          <div className="flex flex-col justify-between rounded-t-2xl p-4 sm:p-6 md:col-span-6 md:rounded-t-none md:rounded-l-2xl">
+          <div className="flex flex-col justify-between p-4 sm:p-6 md:col-span-6">
             <div>
               <div className="flex min-h-[44px] items-center gap-3 pr-13 md:min-h-0 md:pr-0">
                 <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/15 bg-graphite-deep text-racing-signal">
@@ -292,7 +362,7 @@ export default function QuoteDemoModal({ isOpen, onClose, submission }) {
           </div>
 
           {/* Right Column: Recessed Inbox Lead Preview */}
-          <div className="rounded-b-2xl border-t border-white/10 bg-graphite-deep p-4 sm:p-6 md:col-span-6 md:rounded-b-none md:rounded-r-2xl md:border-t-0 md:border-l">
+          <div className="border-t border-white/10 bg-graphite-deep p-4 sm:p-6 md:col-span-6 md:border-t-0 md:border-l">
             <div className="flex items-center justify-between gap-2 border-b border-white/10 pb-2 md:pr-10">
               <span className="font-mono text-[10px] font-medium tracking-[0.08em] text-ink-light-muted uppercase">
                 Inbox Lead Preview
@@ -326,10 +396,9 @@ export default function QuoteDemoModal({ isOpen, onClose, submission }) {
                     id="vehicle"
                     label="Vehicle"
                     text={submission.vehicleModel}
-                    align="left"
                     className="text-xs font-semibold text-ink-light sm:text-[13px]"
                     popoverState={popoverState}
-                    onOpenPopover={openPopover}
+                    onOpenPopover={setPopoverState}
                     onClosePopover={closePopover}
                   />
                 </dd>
@@ -344,10 +413,9 @@ export default function QuoteDemoModal({ isOpen, onClose, submission }) {
                     id="size"
                     label="Size Class"
                     text={submission.sizeLabel}
-                    align="right"
                     className="font-mono text-[11px] font-medium text-ink-light tabular-nums sm:text-xs"
                     popoverState={popoverState}
-                    onOpenPopover={openPopover}
+                    onOpenPopover={setPopoverState}
                     onClosePopover={closePopover}
                   />
                 </dd>
@@ -362,11 +430,10 @@ export default function QuoteDemoModal({ isOpen, onClose, submission }) {
                     id="scope"
                     label="Selected Scope"
                     text={submission.scopeSummary}
-                    align="full"
                     clampClass="line-clamp-2"
                     className="text-xs text-ink-light"
                     popoverState={popoverState}
-                    onOpenPopover={openPopover}
+                    onOpenPopover={setPopoverState}
                     onClosePopover={closePopover}
                   />
                 </dd>
@@ -381,10 +448,9 @@ export default function QuoteDemoModal({ isOpen, onClose, submission }) {
                     id="dropoff"
                     label="Preferred Drop-Off"
                     text={submission.timeframeLabel}
-                    align="left"
                     className="font-mono text-[11px] font-medium text-ink-light sm:text-xs"
                     popoverState={popoverState}
-                    onOpenPopover={openPopover}
+                    onOpenPopover={setPopoverState}
                     onClosePopover={closePopover}
                   />
                 </dd>
@@ -399,10 +465,9 @@ export default function QuoteDemoModal({ isOpen, onClose, submission }) {
                     id="client"
                     label="Client"
                     text={submission.name}
-                    align="right"
                     className="text-xs font-medium text-ink-light"
                     popoverState={popoverState}
-                    onOpenPopover={openPopover}
+                    onOpenPopover={setPopoverState}
                     onClosePopover={closePopover}
                   />
                 </dd>
@@ -415,10 +480,9 @@ export default function QuoteDemoModal({ isOpen, onClose, submission }) {
                     id="contact"
                     label="Client Contact"
                     text={`${submission.email} · ${submission.phone}`}
-                    align="full"
                     className="font-mono text-[11px] text-ink-light-muted tabular-nums"
                     popoverState={popoverState}
-                    onOpenPopover={openPopover}
+                    onOpenPopover={setPopoverState}
                     onClosePopover={closePopover}
                   />
                 </dd>
@@ -432,6 +496,8 @@ export default function QuoteDemoModal({ isOpen, onClose, submission }) {
           </div>
         </div>
       </div>
+
+      <FixedDetailPopover popoverState={popoverState} />
     </div>
   )
 }
