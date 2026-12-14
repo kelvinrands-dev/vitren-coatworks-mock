@@ -893,6 +893,14 @@
   .light-card-hover:hover {
     border-color: rgba(14, 16, 20, 0.24);
   }
+
+  .quote-service-card:hover {
+    border-color: rgba(14, 16, 20, 0.28);
+  }
+
+  .quote-choice-pill:hover {
+    border-color: rgba(255, 255, 255, 0.32);
+  }
 }
 
 @keyframes price-fade {

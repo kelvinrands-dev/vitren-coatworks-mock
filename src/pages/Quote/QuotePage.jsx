@@ -1,0 +1,293 @@
+import { useEffect, useMemo, useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
+import QuoteDemoModal from '../../components/ui/QuoteDemoModal'
+import {
+  CORE_SERVICES,
+  QUOTE_TIMEFRAMES,
+  VEHICLE_SIZES,
+  calculateQuoteEstimate,
+  findTierById,
+  formatCurrency,
+  getVehicleSize,
+} from '../../data/services'
+import QuoteEstimatePanel, { MobileEstimateStrip } from './QuoteEstimatePanel'
+import QuoteEstimatorForm from './QuoteEstimatorForm'
+import QuoteHero from './QuoteHero'
+
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+
+function parseInitialParams(searchParams) {
+  const sizeParam = searchParams.get('size')
+  const serviceParam = searchParams.get('service')
+  const tierParam = searchParams.get('tier')
+
+  const validSize = VEHICLE_SIZES.some((item) => item.id === sizeParam)
+    ? sizeParam
+    : 'sedan'
+
+  const matchedTier = tierParam ? findTierById(tierParam) : null
+  const validService = CORE_SERVICES.find((item) => item.id === serviceParam)
+
+  let initialServices = []
+  let initialTiers = {}
+  const summaryParts = []
+
+  if (matchedTier) {
+    initialServices = [matchedTier.service.id]
+    initialTiers = { [matchedTier.service.id]: matchedTier.tier.id }
+    summaryParts.push(matchedTier.tier.name)
+  } else if (validService) {
+    initialServices = [validService.id]
+    summaryParts.push(validService.name)
+  }
+
+  if (sizeParam && VEHICLE_SIZES.some((item) => item.id === sizeParam)) {
+    summaryParts.push(getVehicleSize(validSize).shortLabel)
+  }
+
+  return {
+    sizeId: validSize,
+    services: initialServices,
+    tiers: initialTiers,
+    handoffSummary: summaryParts.length > 0 ? summaryParts.join(' · ') : null,
+  }
+}
+
+export default function QuotePage() {
+  const [searchParams, setSearchParams] = useSearchParams()
+  const paramKey = searchParams.toString()
+
+  const initialFromUrl = useMemo(
+    () => parseInitialParams(new URLSearchParams(paramKey)),
+    [paramKey],
+  )
+
+  const [selectedSize, setSelectedSize] = useState(initialFromUrl.sizeId)
+  const [selectedServices, setSelectedServices] = useState(
+    initialFromUrl.services,
+  )
+  const [selectedTiers, setSelectedTiers] = useState(initialFromUrl.tiers)
+  const [recommendMode, setRecommendMode] = useState(false)
+  const [handoffSummary, setHandoffSummary] = useState(
+    initialFromUrl.handoffSummary,
+  )
+
+  const [vehicleModel, setVehicleModel] = useState('')
+  const [timeframe, setTimeframe] = useState('next-2-weeks')
+  const [notes, setNotes] = useState('')
+  const [contact, setContact] = useState({
+    name: '',
+    email: '',
+    phone: '',
+  })
+  const [errors, setErrors] = useState({})
+  const [submission, setSubmission] = useState(null)
+  const [modalOpen, setModalOpen] = useState(false)
+
+  useEffect(() => {
+    document.title = 'Get a Free Quote | Vitren Coatworks — Scottsdale'
+  }, [])
+
+  useEffect(() => {
+    setSelectedSize(initialFromUrl.sizeId)
+    setSelectedServices(initialFromUrl.services)
+    setSelectedTiers(initialFromUrl.tiers)
+    setRecommendMode(false)
+    setHandoffSummary(initialFromUrl.handoffSummary)
+  }, [initialFromUrl])
+
+  const estimate = useMemo(
+    () =>
+      calculateQuoteEstimate({
+        selectedServices,
+        selectedTiers,
+        sizeId: selectedSize,
+        recommendMode,
+      }),
+    [selectedServices, selectedTiers, selectedSize, recommendMode],
+  )
+
+  const handleResetHandoff = () => {
+    setSelectedSize('sedan')
+    setSelectedServices([])
+    setSelectedTiers({})
+    setRecommendMode(false)
+    setHandoffSummary(null)
+    if (paramKey) {
+      setSearchParams({}, { replace: true })
+    }
+  }
+
+  const handleToggleService = (serviceId) => {
+    setRecommendMode(false)
+    setErrors((prev) => ({ ...prev, services: undefined }))
+    setSelectedServices((prev) => {
+      if (prev.includes(serviceId)) {
+        return prev.filter((id) => id !== serviceId)
+      }
+      return [...prev, serviceId]
+    })
+  }
+
+  const handleSelectTier = (serviceId, tierId) => {
+    setRecommendMode(false)
+    setSelectedTiers((prev) => {
+      const next = { ...prev }
+      if (!tierId) {
+        delete next[serviceId]
+      } else {
+        next[serviceId] = tierId
+      }
+      return next
+    })
+  }
+
+  const handleToggleRecommendMode = () => {
+    setErrors((prev) => ({ ...prev, services: undefined }))
+    setRecommendMode((prev) => {
+      const next = !prev
+      if (next) {
+        setSelectedServices([])
+      }
+      return next
+    })
+  }
+
+  const handleContactChange = (field, value) => {
+    setContact((prev) => ({ ...prev, [field]: value }))
+    setErrors((prev) => ({ ...prev, [field]: undefined }))
+  }
+
+  const handleSubmit = (event) => {
+    event.preventDefault()
+
+    const nextErrors = {}
+    if (!vehicleModel.trim()) {
+      nextErrors.vehicleModel = 'Enter your vehicle year, make, and model.'
+    }
+    if (!recommendMode && selectedServices.length === 0) {
+      nextErrors.services =
+        'Select at least one service or choose “Not Sure — Recommend for Me”.'
+    }
+    if (!contact.name.trim()) {
+      nextErrors.name = 'Enter your name.'
+    }
+    if (!EMAIL_PATTERN.test(contact.email.trim())) {
+      nextErrors.email = 'Enter a valid email address.'
+    }
+    const digitCount = contact.phone.replace(/\D/g, '').length
+    if (digitCount < 7) {
+      nextErrors.phone = 'Enter a valid phone number.'
+    }
+
+    if (Object.keys(nextErrors).length > 0) {
+      setErrors(nextErrors)
+      const firstErrorTarget = nextErrors.vehicleModel
+        ? 'quote-vehicle-model'
+        : nextErrors.services
+          ? 'quote-services-group'
+          : nextErrors.name
+            ? 'quote-name'
+            : nextErrors.email
+              ? 'quote-email'
+              : 'quote-phone'
+      const element = document.getElementById(firstErrorTarget)
+      element?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+      if (element && typeof element.focus === 'function' && firstErrorTarget !== 'quote-services-group') {
+        element.focus({ preventScroll: true })
+      }
+      return
+    }
+
+    const activeSize = getVehicleSize(selectedSize)
+    const activeTimeframe =
+      QUOTE_TIMEFRAMES.find((item) => item.id === timeframe) ??
+      QUOTE_TIMEFRAMES[0]
+
+    const estimateDisplay =
+      estimate.mode === 'recommend'
+        ? 'Custom Inspection Quote'
+        : estimate.isExact
+          ? formatCurrency(estimate.min)
+          : `${formatCurrency(estimate.min)} – ${formatCurrency(estimate.max)}`
+
+    const scopeSummary =
+      estimate.mode === 'recommend'
+        ? 'Studio Recommendation Requested (High-CRI Bay Audit)'
+        : estimate.lineItems.map((item) => item.label).join(' + ')
+
+    setSubmission({
+      vehicleModel: vehicleModel.trim(),
+      sizeLabel: activeSize.label,
+      scopeSummary,
+      estimateDisplay,
+      timeframeLabel: activeTimeframe.label,
+      notes: notes.trim(),
+      name: contact.name.trim(),
+      email: contact.email.trim(),
+      phone: contact.phone.trim(),
+    })
+    setModalOpen(true)
+  }
+
+  return (
+    <main id="main-content" className="bg-studio text-ink-dark">
+      <QuoteHero
+        handoffSummary={handoffSummary}
+        onResetHandoff={handleResetHandoff}
+      />
+
+      <MobileEstimateStrip estimate={estimate} sizeId={selectedSize} />
+
+      <section
+        aria-label="Quote estimator form and live summary"
+        className="border-t border-studio-border bg-studio text-ink-dark"
+      >
+        <div className="mx-auto w-full max-w-[1280px] px-4 py-8 sm:px-6 sm:py-10 lg:px-8 lg:py-12">
+          <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
+            <div className="lg:col-span-7 xl:col-span-8">
+              <QuoteEstimatorForm
+                selectedSize={selectedSize}
+                onSizeChange={setSelectedSize}
+                vehicleModel={vehicleModel}
+                onVehicleModelChange={(value) => {
+                  setVehicleModel(value)
+                  setErrors((prev) => ({ ...prev, vehicleModel: undefined }))
+                }}
+                selectedServices={selectedServices}
+                selectedTiers={selectedTiers}
+                onToggleService={handleToggleService}
+                onSelectTier={handleSelectTier}
+                recommendMode={recommendMode}
+                onToggleRecommendMode={handleToggleRecommendMode}
+                timeframe={timeframe}
+                onTimeframeChange={setTimeframe}
+                notes={notes}
+                onNotesChange={setNotes}
+                contact={contact}
+                onContactChange={handleContactChange}
+                errors={errors}
+                onSubmit={handleSubmit}
+              />
+            </div>
+
+            <div className="lg:col-span-5 xl:col-span-4">
+              <QuoteEstimatePanel
+                estimate={estimate}
+                sizeId={selectedSize}
+                vehicleModel={vehicleModel}
+                timeframe={timeframe}
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <QuoteDemoModal
+        isOpen={modalOpen}
+        onClose={() => setModalOpen(false)}
+        submission={submission}
+      />
+    </main>
+  )
+}

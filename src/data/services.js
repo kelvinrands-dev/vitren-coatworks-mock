@@ -303,3 +303,105 @@ export function buildQuoteUrl({ service, tier, size } = {}) {
   const query = params.toString()
   return query ? `/quote?${query}` : '/quote'
 }
+
+export const QUOTE_TIMEFRAMES = [
+  { id: 'this-week', label: 'This Week', note: 'Next open bay' },
+  { id: 'next-2-weeks', label: 'Next 2 Weeks', note: 'Flexible drop-off' },
+  { id: 'this-month', label: 'This Month', note: 'Planning ahead' },
+  { id: 'flexible', label: 'Flexible / Researching', note: 'No rush' },
+]
+
+export function findTierById(tierId) {
+  if (!tierId) return null
+  for (const service of CORE_SERVICES) {
+    const tier = service.tiers?.find((item) => item.id === tierId)
+    if (tier) return { service, tier }
+  }
+  return null
+}
+
+export function calculateQuoteEstimate({
+  selectedServices = [],
+  selectedTiers = {},
+  sizeId = 'sedan',
+  recommendMode = false,
+} = {}) {
+  if (recommendMode) {
+    return {
+      mode: 'recommend',
+      min: 0,
+      max: 0,
+      isExact: false,
+      lineItems: [],
+      estimatedBayTime: 'Confirmed on inspection',
+    }
+  }
+
+  const selectedSet = new Set(selectedServices)
+  const lineItems = []
+  let min = 0
+  let max = 0
+
+  for (const service of CORE_SERVICES) {
+    if (!selectedSet.has(service.id) || !service.tiers?.length) continue
+
+    const chosenTierId = selectedTiers[service.id]
+    const chosenTier = chosenTierId
+      ? service.tiers.find((item) => item.id === chosenTierId)
+      : null
+
+    if (chosenTier) {
+      const price = getAdjustedPrice(chosenTier.basePrice, sizeId)
+      min += price
+      max += price
+      lineItems.push({
+        serviceId: service.id,
+        serviceName: service.name,
+        tierId: chosenTier.id,
+        tierName: chosenTier.name,
+        label: `${service.name} · ${chosenTier.name}`,
+        min: price,
+        max: price,
+        isExact: true,
+        bayTime: chosenTier.bayTime,
+      })
+    } else {
+      const tierPrices = service.tiers.map((tier) =>
+        getAdjustedPrice(tier.basePrice, sizeId),
+      )
+      const serviceMin = Math.min(...tierPrices)
+      const serviceMax = Math.max(...tierPrices)
+      const serviceBaySpec = service.specs?.find((s) => s.label === 'Bay Time')
+      min += serviceMin
+      max += serviceMax
+      lineItems.push({
+        serviceId: service.id,
+        serviceName: service.name,
+        tierId: null,
+        tierName: null,
+        label: service.name,
+        min: serviceMin,
+        max: serviceMax,
+        isExact: serviceMin === serviceMax,
+        bayTime: serviceBaySpec?.value ?? '1–2 Days',
+      })
+    }
+  }
+
+  let estimatedBayTime = '—'
+  if (lineItems.length === 1) {
+    estimatedBayTime = lineItems[0].bayTime
+  } else if (lineItems.length > 1) {
+    const includesCeramic = selectedSet.has('ceramic-coating')
+    estimatedBayTime = includesCeramic ? '2–4 Days' : '1–3 Days'
+  }
+
+  return {
+    mode: lineItems.length > 0 ? 'estimate' : 'empty',
+    min,
+    max,
+    isExact: lineItems.length > 0 && min === max,
+    lineItems,
+    estimatedBayTime,
+  }
+}

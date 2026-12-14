@@ -8,14 +8,7 @@ import HomePage from './pages/Home/HomePage'
 
 const ServicesPage = lazy(() => import('./pages/Services/ServicesPage'))
 const WorkPage = lazy(() => import('./pages/Work/WorkPage'))
-
-function RoutePlaceholder({ title }) {
-  return (
-    <main>
-      <h1>{title}</h1>
-    </main>
-  )
-}
+const QuotePage = lazy(() => import('./pages/Quote/QuotePage'))
 
 function RouteFallback() {
   return <main className="min-h-[70svh] bg-graphite" aria-busy="true" />
@@ -31,7 +24,7 @@ export default function App() {
           <Route path="/" element={<HomePage />} />
           <Route path="/services" element={<ServicesPage />} />
           <Route path="/work" element={<WorkPage />} />
-          <Route path="/quote" element={<RoutePlaceholder title="Get a Free Quote" />} />
+          <Route path="/quote" element={<QuotePage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </Suspense>
