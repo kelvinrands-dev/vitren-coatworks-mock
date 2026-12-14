@@ -51,6 +51,9 @@ export const CORE_SERVICES = [
         name: '2-Year Entry Shield',
         basePrice: 899,
         warranty: '2 Years',
+        bayTime: '1–2 Days',
+        coatingSpec: '1 Layer 9H SiO2',
+        bestFor: 'Daily drivers & leased vehicles seeking effortless washes.',
         coverage: ['Painted Surfaces', 'Single-Stage Prep Wash', 'Carfax Entry'],
       },
       {
@@ -58,6 +61,9 @@ export const CORE_SERVICES = [
         name: '5-Year Flagship Armor',
         basePrice: 1399,
         warranty: '5 Years',
+        bayTime: '2–3 Days',
+        coatingSpec: '2 Layers 9H SiO2 + Top Coat',
+        bestFor: 'Scottsdale daily exotics & SUVs parked under high-UV sun.',
         recommended: true,
         coverage: [
           'Paint + Trim',
@@ -71,6 +77,9 @@ export const CORE_SERVICES = [
         name: '7-Year Concierge Package',
         basePrice: 1899,
         warranty: '7 Years',
+        bayTime: '3–4 Days',
+        coatingSpec: 'Multi-Layer 9H SiO2 + Wheels-Off',
+        bestFor: 'Collector & flagship builds requiring full wheels-off protection.',
         coverage: [
           'Full Paint + Trim',
           'Wheels Off + Calipers',
@@ -107,17 +116,33 @@ export const CORE_SERVICES = [
         name: '1-Stage Gloss Enhancement',
         basePrice: 549,
         defectRemoval: '60–75%',
+        bayTime: '1 Day',
+        bestFor: 'Newer clear coats with light wash marring or dealership swirls.',
         description:
           'Single-stage machine polish to clear light wash marring and restore showroom clarity.',
+        included: [
+          'Iron & clay bar decontamination',
+          'Ultrasonic paint-depth gauge audit',
+          'Single-stage DA machine polish',
+          'IPA panel wipe & SiO2 sealant',
+        ],
       },
       {
         id: 'correction-2stage',
         name: '2-Stage Full Correction',
         basePrice: 949,
         defectRemoval: '85–95%',
+        bayTime: '2 Days',
+        bestFor: 'Dark finishes, etched water spots, and deeper clear-coat haze.',
         recommended: true,
         description:
           'Heavy compound cut followed by jeweling polish for deep swirl, haze, and oxidation removal.',
+        included: [
+          'Full decontamination & panel-by-panel depth map',
+          'Heavy microfiber/foam cutting pass',
+          'Fine jeweling polish under high-CRI lights',
+          'IPA panel wipe ready for ceramic bonding',
+        ],
       },
     ],
   },
@@ -146,15 +171,31 @@ export const CORE_SERVICES = [
         id: 'detail-studio',
         name: 'Full Studio Detail',
         basePrice: 279,
+        bayTime: '6–8 Hrs',
+        bestFor: 'Routine seasonal reset for daily drivers and luxury SUVs.',
         description:
           'pH-neutral hand wash, iron decontamination, dry-vapor cabin steam, matte leather conditioning, and engine bay dress.',
+        included: [
+          'pH-neutral foam bath & iron fallout removal',
+          'Wheel barrels, calipers & tire satin dress',
+          'Dry-vapor steam & factory-matte leather care',
+          'Engine bay degrease & non-greasy trim dress',
+        ],
       },
       {
         id: 'detail-concours',
         name: 'Concours Reset Detail',
         basePrice: 449,
+        bayTime: '1–2 Days',
+        bestFor: 'Pre-sale preparation, recent acquisitions, or neglected cabins.',
         description:
           'Extended multi-hour interior extraction, Alcantara restoration, tight-crevice decontamination, and SiO2 spray sealant.',
+        included: [
+          'Full Studio Detail exterior & clay bar prep',
+          'Hot-water carpet & upholstery extraction',
+          'Alcantara & perforated leather deep clean',
+          '6-month SiO2 hydrophobic spray sealant',
+        ],
       },
     ],
   },
@@ -202,4 +243,63 @@ export function calculateEstimateRange(serviceIds = [], sizeId = 'sedan') {
   }
 
   return { min, max }
+}
+
+export const CERAMIC_COMPARISON_ROWS = [
+  {
+    id: 'lifespan',
+    metric: 'Lifespan',
+    unprotected: 'None — degrades daily',
+    wax: '4–8 weeks in AZ heat',
+    ceramic: '2–7 years (warranted)',
+  },
+  {
+    id: 'uv',
+    metric: 'UV & Sun Protection',
+    unprotected: 'Zero — clear coat oxidizes',
+    wax: 'Minimal — melts above 140°F',
+    ceramic: 'High-UV 9H SiO2 glass shield',
+  },
+  {
+    id: 'hydrophobicity',
+    metric: 'Water Beading / Hydrophobicity',
+    unprotected: 'Flat sheeting & mineral spotting',
+    wax: 'Short-lived surface beading',
+    ceramic: 'Extreme 110°+ contact angle',
+  },
+  {
+    id: 'wash-time',
+    metric: 'Maintenance Wash Time',
+    unprotected: '45–60 min — grime bonds',
+    wax: '35–45 min — frequent re-wax',
+    ceramic: '15–20 min — self-cleaning rinse',
+  },
+]
+
+export const DETAIL_CHECKLISTS = {
+  exterior: [
+    'pH-neutral snow foam pre-soak & two-bucket hand wash',
+    'Chemical iron fallout & tar decontamination',
+    'Wheel barrels, brake calipers & lug recesses deep-cleaned',
+    'Door jambs, fuel door & trunk seals hand-wiped',
+    'Engine bay low-pressure rinse & satin OEM dressing',
+    'Satin non-sling tire & exterior trim UV conditioning',
+  ],
+  interior: [
+    '212°F dry-vapor steam sanitization of vents & console',
+    'pH-balanced matte leather cleanse & natural conditioner',
+    'Alcantara & suede brushed with dedicated soft media',
+    'Precision crevice blow-out & streak-free glass polish',
+    'Carpet & floor mat agitation with targeted stain lift',
+    'Zero silicone, zero greasy dashboard shine',
+  ],
+}
+
+export function buildQuoteUrl({ service, tier, size } = {}) {
+  const params = new URLSearchParams()
+  if (service) params.set('service', service)
+  if (tier) params.set('tier', tier)
+  if (size) params.set('size', size)
+  const query = params.toString()
+  return query ? `/quote?${query}` : '/quote'
 }

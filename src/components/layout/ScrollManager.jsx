@@ -26,21 +26,30 @@ export default function ScrollManager() {
 
     if (hash) {
       const targetId = hash.slice(1)
+      let frameId = null
+      let attempts = 0
+      const maxAttempts = 20
+
       const scrollToTarget = () => {
         const el = document.getElementById(targetId)
-        if (!el) return false
-        el.scrollIntoView({
-          behavior: prefersReducedMotion ? 'auto' : 'smooth',
-          block: 'start',
-        })
-        return true
+        if (el) {
+          el.scrollIntoView({
+            behavior: prefersReducedMotion ? 'auto' : 'smooth',
+            block: 'start',
+          })
+          return
+        }
+
+        if (attempts < maxAttempts) {
+          attempts += 1
+          frameId = requestAnimationFrame(scrollToTarget)
+        }
       }
 
-      if (!scrollToTarget()) {
-        const frame = requestAnimationFrame(scrollToTarget)
-        return () => cancelAnimationFrame(frame)
+      scrollToTarget()
+      return () => {
+        if (frameId !== null) cancelAnimationFrame(frameId)
       }
-      return undefined
     }
 
     window.scrollTo({ top: 0, left: 0, behavior: 'auto' })

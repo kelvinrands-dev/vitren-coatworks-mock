@@ -876,6 +876,25 @@
     color: var(--color-ink-light);
     background-color: #22242a;
   }
+
+  .light-card-hover:hover {
+    border-color: rgba(14, 16, 20, 0.24);
+  }
+}
+
+@keyframes price-fade {
+  from {
+    opacity: 0.45;
+    transform: translate3d(0, 2px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.price-settle {
+  animation: price-fade 180ms var(--ease-out) both;
 }
 
 @layer base {
@@ -1038,5 +1057,11 @@
   .concept-pill-expanded,
   .concept-pill-docked {
     transition: none !important;
+  }
+
+  .price-settle {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
   }
 }
