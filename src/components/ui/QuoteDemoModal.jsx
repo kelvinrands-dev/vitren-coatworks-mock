@@ -56,7 +56,7 @@ function ModalActions({ onClose, className = '' }) {
         href="https://kelvinweb.dev"
         target="_blank"
         rel="noopener noreferrer"
-        className="btn-transition btn-racing-hover btn-press btn-arrow-trigger inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-lg bg-racing px-5 text-sm font-semibold text-ink-light"
+        className="btn-transition btn-racing-hover btn-press btn-arrow-trigger inline-flex min-h-11.5 w-full items-center justify-center gap-2 rounded-lg bg-racing px-5 text-sm font-semibold text-ink-light"
       >
         <span>Book a Build for Your Shop</span>
         <ArrowRightIcon className="btn-arrow" />
@@ -65,7 +65,7 @@ function ModalActions({ onClose, className = '' }) {
       <button
         type="button"
         onClick={onClose}
-        className="btn-transition btn-ghost-hover btn-press inline-flex min-h-[44px] w-full items-center justify-center rounded-lg border border-white/15 bg-graphite-deep px-5 text-sm font-medium text-ink-light"
+        className="btn-transition btn-ghost-hover btn-press inline-flex min-h-11 w-full items-center justify-center rounded-lg border border-white/15 bg-graphite-deep px-5 text-sm font-medium text-ink-light"
       >
         Keep Exploring
       </button>
@@ -231,12 +231,12 @@ function FixedDetailPopover({ popoverState }) {
       role="tooltip"
       style={positionStyle}
       onClick={(event) => event.stopPropagation()}
-      className="quote-detail-popover fixed z-[60] rounded-lg border border-white/20 bg-[#16171C] px-3 py-2 text-left shadow-[0_14px_34px_rgba(8,9,12,0.84)]"
+      className="quote-detail-popover fixed z-60 rounded-lg border border-white/20 bg-[#16171C] px-3 py-2 text-left shadow-[0_14px_34px_rgba(8,9,12,0.84)]"
     >
       <span className="block font-mono text-[9px] tracking-[0.08em] text-ink-light-muted uppercase">
         {label}
       </span>
-      <span className="mt-0.5 block break-words text-xs leading-snug font-medium text-ink-light">
+      <span className="mt-0.5 block wrap-break-word text-xs leading-snug font-medium text-ink-light">
         {text}
       </span>
     </div>
@@ -248,10 +248,7 @@ export default function QuoteDemoModal({ isOpen, onClose, submission }) {
   const [popoverState, setPopoverState] = useState(null)
 
   useEffect(() => {
-    if (!isOpen) {
-      setPopoverState(null)
-      return undefined
-    }
+    if (!isOpen) return undefined
 
     closeButtonRef.current?.focus()
 
@@ -275,12 +272,14 @@ export default function QuoteDemoModal({ isOpen, onClose, submission }) {
     }
   }, [isOpen])
 
+  const activePopover = isOpen ? popoverState : null
+
   useEffect(() => {
     if (!isOpen) return undefined
     const handleKeyDown = (event) => {
       if (event.key === 'Escape') {
         event.preventDefault()
-        if (popoverState) {
+        if (activePopover) {
           setPopoverState(null)
         } else {
           onClose()
@@ -296,11 +295,15 @@ export default function QuoteDemoModal({ isOpen, onClose, submission }) {
       window.removeEventListener('keydown', handleKeyDown)
       window.removeEventListener('resize', handleDismiss)
     }
-  }, [isOpen, onClose, popoverState])
+  }, [isOpen, onClose, activePopover])
 
   if (!isOpen || !submission) return null
 
   const closePopover = () => setPopoverState(null)
+  const handleClose = () => {
+    setPopoverState(null)
+    onClose()
+  }
 
   return (
     <div
@@ -312,19 +315,19 @@ export default function QuoteDemoModal({ isOpen, onClose, submission }) {
       {/* Non-blurred opaque-tint scrim per DESIGN.md */}
       <div
         aria-hidden="true"
-        onClick={onClose}
+        onClick={handleClose}
         className="builds-modal-scrim fixed inset-0 touch-none bg-[#121317]/75"
       />
 
       <div
         onClick={closePopover}
         onScroll={closePopover}
-        className="builds-modal-panel no-scrollbar relative z-10 max-h-[92svh] w-full max-w-[440px] overflow-y-auto overscroll-contain rounded-2xl border border-white/15 bg-graphite-surface text-ink-light shadow-[0_24px_64px_rgba(8,9,12,0.72)] md:max-w-[740px] md:overflow-hidden"
+        className="builds-modal-panel no-scrollbar relative z-10 max-h-[92svh] w-full max-w-110 overflow-y-auto overscroll-contain rounded-2xl border border-white/15 bg-graphite-surface text-ink-light shadow-[0_24px_64px_rgba(8,9,12,0.72)] md:max-w-185 md:overflow-hidden"
       >
         <button
           ref={closeButtonRef}
           type="button"
-          onClick={onClose}
+          onClick={handleClose}
           aria-label="Close quote confirmation"
           className="btn-transition btn-ghost-hover btn-press absolute top-4 right-4 z-20 inline-flex h-11 w-11 items-center justify-center rounded-lg border border-white/15 bg-graphite-deep/95 text-ink-light"
         >
@@ -335,7 +338,7 @@ export default function QuoteDemoModal({ isOpen, onClose, submission }) {
           {/* Left Column: Pitch & Desktop Actions */}
           <div className="flex flex-col justify-between p-4 sm:p-6 md:col-span-6">
             <div>
-              <div className="flex min-h-[44px] items-center gap-3 pr-13 md:min-h-0 md:pr-0">
+              <div className="flex min-h-11 items-center gap-3 pr-13 md:min-h-0 md:pr-0">
                 <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/15 bg-graphite-deep text-racing-signal">
                   <CheckBadgeIcon />
                 </span>
@@ -356,7 +359,7 @@ export default function QuoteDemoModal({ isOpen, onClose, submission }) {
             </div>
 
             <ModalActions
-              onClose={onClose}
+              onClose={handleClose}
               className="mt-6 hidden flex-col gap-2.5 md:flex"
             />
           </div>
@@ -397,7 +400,7 @@ export default function QuoteDemoModal({ isOpen, onClose, submission }) {
                     label="Vehicle"
                     text={submission.vehicleModel}
                     className="text-xs font-semibold text-ink-light sm:text-[13px]"
-                    popoverState={popoverState}
+                    popoverState={activePopover}
                     onOpenPopover={setPopoverState}
                     onClosePopover={closePopover}
                   />
@@ -414,7 +417,7 @@ export default function QuoteDemoModal({ isOpen, onClose, submission }) {
                     label="Size Class"
                     text={submission.sizeLabel}
                     className="font-mono text-[11px] font-medium text-ink-light tabular-nums sm:text-xs"
-                    popoverState={popoverState}
+                    popoverState={activePopover}
                     onOpenPopover={setPopoverState}
                     onClosePopover={closePopover}
                   />
@@ -432,7 +435,7 @@ export default function QuoteDemoModal({ isOpen, onClose, submission }) {
                     text={submission.scopeSummary}
                     clampClass="line-clamp-2"
                     className="text-xs text-ink-light"
-                    popoverState={popoverState}
+                    popoverState={activePopover}
                     onOpenPopover={setPopoverState}
                     onClosePopover={closePopover}
                   />
@@ -449,7 +452,7 @@ export default function QuoteDemoModal({ isOpen, onClose, submission }) {
                     label="Preferred Drop-Off"
                     text={submission.timeframeLabel}
                     className="font-mono text-[11px] font-medium text-ink-light sm:text-xs"
-                    popoverState={popoverState}
+                    popoverState={activePopover}
                     onOpenPopover={setPopoverState}
                     onClosePopover={closePopover}
                   />
@@ -466,7 +469,7 @@ export default function QuoteDemoModal({ isOpen, onClose, submission }) {
                     label="Client"
                     text={submission.name}
                     className="text-xs font-medium text-ink-light"
-                    popoverState={popoverState}
+                    popoverState={activePopover}
                     onOpenPopover={setPopoverState}
                     onClosePopover={closePopover}
                   />
@@ -481,7 +484,7 @@ export default function QuoteDemoModal({ isOpen, onClose, submission }) {
                     label="Client Contact"
                     text={`${submission.email} · ${submission.phone}`}
                     className="font-mono text-[11px] text-ink-light-muted tabular-nums"
-                    popoverState={popoverState}
+                    popoverState={activePopover}
                     onOpenPopover={setPopoverState}
                     onClosePopover={closePopover}
                   />
@@ -490,14 +493,14 @@ export default function QuoteDemoModal({ isOpen, onClose, submission }) {
             </dl>
 
             <ModalActions
-              onClose={onClose}
+              onClose={handleClose}
               className="mt-4 flex flex-col gap-2 md:hidden"
             />
           </div>
         </div>
       </div>
 
-      <FixedDetailPopover popoverState={popoverState} />
+      <FixedDetailPopover popoverState={activePopover} />
     </div>
   )
 }
