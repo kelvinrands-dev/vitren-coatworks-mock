@@ -1,6 +1,7 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { VEHICLE_SIZES } from '../../data/services'
+import { usePageMeta } from '../../hooks/usePageMeta'
 import ServicesHero from './ServicesHero'
 import CeramicTiersSection from './CeramicTiersSection'
 import CeramicComparisonMatrix from './CeramicComparisonMatrix'
@@ -17,13 +18,12 @@ export default function ServicesPage() {
     VALID_SIZE_IDS.has(initialSizeParam) ? initialSizeParam : 'sedan',
   )
 
-  useEffect(() => {
-    const previousTitle = document.title
-    document.title = 'Services & Pricing | Vitren Coatworks — Scottsdale, AZ'
-    return () => {
-      document.title = previousTitle
-    }
-  }, [])
+  usePageMeta({
+    title: 'Services & Pricing | Vitren Coatworks — Scottsdale, AZ',
+    description:
+      'Compare 2-, 5-, and 7-year 9H ceramic coating tiers, single- and two-stage paint correction, and studio detailing prices by vehicle size in Scottsdale.',
+    path: '/services',
+  })
 
   return (
     <main id="main-content">
