@@ -159,7 +159,7 @@ export default function QuoteEstimatorForm({
               aria-describedby={
                 errors.vehicleModel ? 'quote-vehicle-model-error' : undefined
               }
-              className={`min-h-[48px] w-full rounded-lg border bg-studio px-3.5 text-sm text-ink-dark placeholder:text-ink-dark-muted/70 ${
+              className={`min-h-[48px] w-full rounded-lg border bg-studio px-3.5 text-sm text-ink-dark placeholder:text-[#5B6270] ${
                 errors.vehicleModel
                   ? 'border-racing'
                   : 'border-studio-border focus:border-graphite'
@@ -245,7 +245,7 @@ export default function QuoteEstimatorForm({
                           {service.name}
                         </span>
                         <span
-                          className={`font-mono text-[10px] tracking-[0.08em] uppercase ${
+                          className={`font-mono text-[11px] tracking-[0.08em] uppercase ${
                             isSelected
                               ? 'text-ink-light-muted'
                               : 'text-ink-dark-muted'
@@ -279,7 +279,7 @@ export default function QuoteEstimatorForm({
                 {/* Inline tier refinement pills when service is active */}
                 {isSelected && service.tiers?.length > 0 && (
                   <div className="border-t border-white/10 px-4 pt-3 pb-3.5">
-                    <p className="mb-2 font-mono text-[10px] tracking-[0.08em] text-ink-light-muted uppercase">
+                    <p className="mb-2 font-mono text-[11px] tracking-[0.08em] text-ink-light-muted uppercase">
                       Optional Tier Refinement
                     </p>
                     <div className="flex flex-wrap gap-2">
@@ -442,7 +442,7 @@ export default function QuoteEstimatorForm({
                     {item.label}
                   </span>
                   <span
-                    className={`mt-0.5 pl-3.5 font-mono text-[10px] tracking-[0.04em] uppercase ${
+                    className={`mt-0.5 pl-3.5 font-mono text-[11px] tracking-[0.04em] uppercase ${
                       isSelected
                         ? 'text-ink-light-muted'
                         : 'text-ink-dark-muted'
@@ -469,7 +469,7 @@ export default function QuoteEstimatorForm({
               value={notes}
               onChange={(event) => onNotesChange(event.target.value)}
               placeholder="e.g. Brand-new delivery, dark metallic swirls, front-clip PPF already installed..."
-              className="w-full rounded-lg border border-studio-border bg-studio px-3.5 py-2.5 text-sm text-ink-dark placeholder:text-ink-dark-muted/70 focus:border-graphite"
+              className="w-full rounded-lg border border-studio-border bg-studio px-3.5 py-2.5 text-sm text-ink-dark placeholder:text-[#5B6270] focus:border-graphite"
             />
           </div>
         </div>
@@ -520,7 +520,7 @@ export default function QuoteEstimatorForm({
               placeholder="Marcus Vance"
               aria-invalid={Boolean(errors.name)}
               aria-describedby={errors.name ? 'quote-name-error' : undefined}
-              className={`min-h-[48px] w-full rounded-lg border bg-studio px-3.5 text-sm text-ink-dark placeholder:text-ink-dark-muted/70 ${
+              className={`min-h-[48px] w-full rounded-lg border bg-studio px-3.5 text-sm text-ink-dark placeholder:text-[#5B6270] ${
                 errors.name
                   ? 'border-racing'
                   : 'border-studio-border focus:border-graphite'
@@ -557,7 +557,7 @@ export default function QuoteEstimatorForm({
               placeholder="marcus@example.com"
               aria-invalid={Boolean(errors.email)}
               aria-describedby={errors.email ? 'quote-email-error' : undefined}
-              className={`min-h-[48px] w-full rounded-lg border bg-studio px-3.5 text-sm text-ink-dark placeholder:text-ink-dark-muted/70 ${
+              className={`min-h-[48px] w-full rounded-lg border bg-studio px-3.5 text-sm text-ink-dark placeholder:text-[#5B6270] ${
                 errors.email
                   ? 'border-racing'
                   : 'border-studio-border focus:border-graphite'
@@ -595,7 +595,7 @@ export default function QuoteEstimatorForm({
               placeholder="(480) 555-0142"
               aria-invalid={Boolean(errors.phone)}
               aria-describedby={errors.phone ? 'quote-phone-error' : undefined}
-              className={`min-h-[48px] w-full rounded-lg border bg-studio px-3.5 text-sm text-ink-dark placeholder:text-ink-dark-muted/70 ${
+              className={`min-h-[48px] w-full rounded-lg border bg-studio px-3.5 text-sm text-ink-dark placeholder:text-[#5B6270] ${
                 errors.phone
                   ? 'border-racing'
                   : 'border-studio-border focus:border-graphite'
@@ -621,7 +621,7 @@ export default function QuoteEstimatorForm({
             <span>Request Exact Studio Quote</span>
             <ArrowRightIcon className="btn-arrow" />
           </button>
-          <p className="mt-2.5 text-center font-mono text-[11px] tracking-[0.03em] text-ink-dark-muted">
+          <p className="mt-2.5 text-center font-mono text-xs tracking-[0.03em] text-ink-dark-muted">
             No deposit required · Exact quote confirmed within 2 business hours.
           </p>
         </div>

@@ -144,6 +144,12 @@ export default function Navbar() {
   return (
     <>
       <header className="sticky top-0 z-40">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:rounded-lg focus:bg-racing focus:px-4 focus:py-2.5 focus:text-xs focus:font-semibold focus:text-ink-light focus:shadow-lg"
+        >
+          Skip to main content
+        </a>
         <div className="relative z-50 border-b border-white/10 bg-graphite bg-linear-to-b from-white/[0.055] via-white/[0.015] to-transparent shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_1px_0_rgba(14,16,20,0.18)]">
           <div className="mx-auto flex h-16 max-w-[1280px] items-center justify-between px-4 sm:px-6 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:items-center lg:px-8">
             <div className="relative lg:justify-self-start">

@@ -30,7 +30,7 @@ export function MobileEstimateStrip({
               aria-hidden="true"
               className="h-1.5 w-1.5 shrink-0 rounded-full bg-racing-signal"
             />
-            <span className="font-mono text-[10px] font-medium tracking-[0.08em] text-ink-light-muted uppercase">
+            <span className="font-mono text-[11px] font-medium tracking-[0.08em] text-ink-light-muted uppercase">
               Live Ballpark
             </span>
           </div>
@@ -109,7 +109,7 @@ export function DesktopFloatingEstimateBar({
               aria-hidden="true"
               className="h-1.5 w-1.5 shrink-0 rounded-full bg-racing-signal"
             />
-            <span className="font-mono text-[10px] font-medium tracking-[0.08em] text-ink-light-muted uppercase">
+            <span className="font-mono text-[11px] font-medium tracking-[0.08em] text-ink-light-muted uppercase">
               Live Ballpark
             </span>
           </div>
@@ -210,7 +210,7 @@ export default function QuoteEstimatePanel({
               Live Ballpark
             </span>
           </div>
-          <span className="rounded border border-white/12 bg-graphite-deep px-2.5 py-1 font-mono text-[10px] font-medium tracking-[0.06em] text-ink-light-muted tabular-nums uppercase">
+          <span className="rounded border border-white/12 bg-graphite-deep px-2.5 py-1 font-mono text-[11px] font-medium tracking-[0.06em] text-ink-light-muted tabular-nums uppercase">
             {activeSize.shortLabel} · {getMultiplierBadge(activeSize.multiplier)}
           </span>
         </div>
@@ -230,7 +230,7 @@ export default function QuoteEstimatePanel({
 
         {/* Itemized Scope */}
         <div className="border-b border-white/10 py-4">
-          <p className="font-mono text-[10px] font-medium tracking-[0.08em] text-ink-light-muted uppercase">
+          <p className="font-mono text-[11px] font-medium tracking-[0.08em] text-ink-light-muted uppercase">
             Configured Scope
           </p>
 
@@ -270,7 +270,7 @@ export default function QuoteEstimatePanel({
         {/* Telemetry Rows */}
         <dl className="space-y-2.5 border-b border-white/10 py-4 text-xs">
           <div className="flex items-baseline justify-between gap-3">
-            <dt className="font-mono text-[10px] tracking-[0.08em] text-ink-light-muted uppercase">
+            <dt className="font-mono text-[11px] tracking-[0.08em] text-ink-light-muted uppercase">
               Vehicle
             </dt>
             <dd className="max-w-[210px] truncate text-right font-medium text-ink-light">
@@ -279,7 +279,7 @@ export default function QuoteEstimatePanel({
           </div>
 
           <div className="flex items-baseline justify-between gap-3">
-            <dt className="font-mono text-[10px] tracking-[0.08em] text-ink-light-muted uppercase">
+            <dt className="font-mono text-[11px] tracking-[0.08em] text-ink-light-muted uppercase">
               Est. Bay Time
             </dt>
             <dd className="font-mono font-medium text-ink-light tabular-nums">
@@ -288,7 +288,7 @@ export default function QuoteEstimatePanel({
           </div>
 
           <div className="flex items-baseline justify-between gap-3">
-            <dt className="font-mono text-[10px] tracking-[0.08em] text-ink-light-muted uppercase">
+            <dt className="font-mono text-[11px] tracking-[0.08em] text-ink-light-muted uppercase">
               Drop-Off Window
             </dt>
             <dd className="font-mono font-medium text-ink-light">
@@ -319,7 +319,7 @@ export default function QuoteEstimatePanel({
 
         {/* Direct Studio Contact */}
         <div className="pt-4">
-          <p className="font-mono text-[10px] tracking-[0.08em] text-ink-light-muted uppercase">
+          <p className="font-mono text-[11px] tracking-[0.08em] text-ink-light-muted uppercase">
             Prefer to talk to a specialist?
           </p>
           <a
@@ -331,7 +331,7 @@ export default function QuoteEstimatePanel({
               (480) 555-0194
             </span>
           </a>
-          <p className="mt-2.5 text-[11px] leading-relaxed text-ink-light-muted">
+          <p className="mt-2.5 text-xs leading-relaxed text-ink-light-muted">
             15420 N Hayden Rd, Suite 108 · Scottsdale, AZ 85260
           </p>
         </div>

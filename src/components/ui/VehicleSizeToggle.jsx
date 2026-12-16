@@ -116,14 +116,14 @@ export default function VehicleSizeToggle({
             </span>
 
             <span
-              className={`font-mono text-[10px] leading-none font-medium tracking-[0.06em] tabular-nums uppercase ${
+              className={`font-mono text-[11px] leading-none font-medium tracking-[0.06em] tabular-nums uppercase ${
                 isSelected
                   ? isDark
                     ? 'text-ink-dark-muted'
                     : 'text-ink-light-muted'
                   : isDark
                     ? 'text-titanium'
-                    : 'text-ink-dark-muted/80'
+                    : 'text-ink-dark-muted'
               }`}
             >
               {badge}

@@ -37,7 +37,7 @@ export default function WorkPage() {
   }, [])
 
   return (
-    <main>
+    <main id="main-content">
       <WorkHero />
       <TransformationsSection />
       <BuildsGallerySection

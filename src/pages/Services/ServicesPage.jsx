@@ -26,7 +26,7 @@ export default function ServicesPage() {
   }, [])
 
   return (
-    <main>
+    <main id="main-content">
       <ServicesHero
         selectedSize={selectedSize}
         onSelectSize={setSelectedSize}

@@ -63,7 +63,7 @@ export default function Footer() {
         </div>
 
         {/* Quiet Concept Disclosure Bar */}
-        <div className="mt-8 flex flex-col gap-3 border-t border-white/10 pt-5 text-xs leading-relaxed text-ink-light-muted/85 sm:mt-10 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-8 flex flex-col gap-3 border-t border-white/10 pt-5 text-xs leading-relaxed text-ink-light/80 sm:mt-10 sm:flex-row sm:items-center sm:justify-between">
           <p className="max-w-[78ch]">
             Vitren Coatworks is an illustrative flagship concept designed and
             engineered by Kelvin Ojeamiren (
@@ -71,14 +71,14 @@ export default function Footer() {
               href="https://kelvinweb.dev"
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-transition footer-disclosure-link text-ink-light/90 underline decoration-white/25 underline-offset-4"
+              className="btn-transition footer-disclosure-link text-ink-light underline decoration-white/30 underline-offset-4"
             >
               kelvinweb.dev
             </a>
             ). Pricing, reviews, and studio details are for demonstration
             purposes.
           </p>
-          <p className="shrink-0 font-mono text-[11px] tracking-[0.06em] text-ink-light-muted/75 uppercase tabular-nums">
+          <p className="shrink-0 font-mono text-[11px] tracking-[0.06em] text-ink-light/85 uppercase tabular-nums">
             © 2026 Vitren Coatworks
           </p>
         </div>
