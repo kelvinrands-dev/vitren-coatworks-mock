@@ -9,7 +9,7 @@ function RatingMedallionSvg() {
       focusable="false"
     >
       <defs>
-        <linearGradient id="hb-rim-circle" x1="12%" y1="6%" x2="88%" y2="94%">
+        <linearGradient id="hb-rim-star" x1="12%" y1="6%" x2="88%" y2="94%">
           <stop offset="0%" stopColor="#f3f5f9" />
           <stop offset="28%" stopColor="#b2bbc9" />
           <stop offset="56%" stopColor="#4f5563" />
@@ -30,36 +30,50 @@ function RatingMedallionSvg() {
           <stop offset="0%" stopColor="rgba(255,255,255,0.28)" />
           <stop offset="100%" stopColor="rgba(255,255,255,0)" />
         </linearGradient>
+        <clipPath id="hb-star-core-clip">
+          <polygon points="32,9.2 40.6,22.1 55.6,26.3 46,38.5 46.6,54.1 32,48.7 17.4,54.1 18,38.5 8.4,26.3 23.4,22.1" />
+        </clipPath>
       </defs>
 
-      {/* Machined outer titanium bevel ring */}
-      <circle cx="32" cy="32" r="28" fill="url(#hb-rim-circle)" />
-      {/* Recessed dark undercut */}
-      <circle cx="32" cy="32" r="23.5" fill="#14151a" />
-      {/* Racing-Red enamel face */}
-      <circle cx="32" cy="32" r="22.2" fill="url(#hb-enamel-red)" />
-      {/* Subtle inner glass highlight */}
-      <path
-        d="M14 25 A20 20 0 0 1 50 25 A22 14 0 0 0 14 25 Z"
-        fill="url(#hb-glass-sheen)"
+      {/* Machined outer titanium bevel star */}
+      <polygon
+        points="32,3.5 42.6,19.4 61,24.6 49.1,39.6 49.9,58.7 32,52 14.1,58.7 14.9,39.6 3,24.6 21.4,19.4"
+        fill="url(#hb-rim-star)"
       />
-      <circle
-        cx="32"
-        cy="32"
-        r="21.5"
+      {/* Recessed dark undercut */}
+      <polygon
+        points="32,7.8 41.1,21.5 56.9,25.9 46.7,38.8 47.4,55.2 32,49.5 16.6,55.2 17.3,38.8 7.1,25.9 22.9,21.5"
+        fill="#14151a"
+      />
+      {/* Racing-Red enamel face */}
+      <polygon
+        points="32,9.2 40.6,22.1 55.6,26.3 46,38.5 46.6,54.1 32,48.7 17.4,54.1 18,38.5 8.4,26.3 23.4,22.1"
+        fill="url(#hb-enamel-red)"
+      />
+      {/* Subtle inner glass highlight */}
+      <rect
+        x="6"
+        y="8"
+        width="52"
+        height="26"
+        fill="url(#hb-glass-sheen)"
+        clipPath="url(#hb-star-core-clip)"
+      />
+      <polygon
+        points="32,10.4 40.2,22.7 54.4,26.7 45.3,38.3 45.9,53.1 32,48 18.1,53.1 18.7,38.3 9.6,26.7 23.8,22.7"
         fill="none"
-        stroke="rgba(255,255,255,0.16)"
-        strokeWidth="0.8"
+        stroke="rgba(255,255,255,0.18)"
+        strokeWidth="0.85"
       />
 
       {/* Embossed 4.9 numeral */}
       <text
         x="32"
-        y="34.2"
+        y="40.7"
         textAnchor="middle"
         fontFamily="Archivo, ui-sans-serif, system-ui, sans-serif"
         fontWeight="800"
-        fontSize="16.5"
+        fontSize="15.5"
         letterSpacing="-0.5"
         fill="rgba(24,4,6,0.68)"
       >
@@ -67,27 +81,16 @@ function RatingMedallionSvg() {
       </text>
       <text
         x="32"
-        y="33"
+        y="39.5"
         textAnchor="middle"
         fontFamily="Archivo, ui-sans-serif, system-ui, sans-serif"
         fontWeight="800"
-        fontSize="16.5"
+        fontSize="15.5"
         letterSpacing="-0.5"
         fill="url(#hb-silver-face)"
       >
         4.9
       </text>
-
-      {/* Precision metallic star below */}
-      <path
-        d="M32 39.2 L33.7 42.6 L37.5 43.2 L34.7 45.9 L35.4 49.7 L32 47.9 L28.6 49.7 L29.3 45.9 L26.5 43.2 L30.3 42.6 Z"
-        fill="rgba(24,4,6,0.58)"
-        transform="translate(0 1)"
-      />
-      <path
-        d="M32 39.2 L33.7 42.6 L37.5 43.2 L34.7 45.9 L35.4 49.7 L32 47.9 L28.6 49.7 L29.3 45.9 L26.5 43.2 L30.3 42.6 Z"
-        fill="url(#hb-silver-face)"
-      />
     </svg>
   )
 }
