@@ -29,7 +29,7 @@ export default function TransformationsSection() {
     <section
       id="transformations"
       aria-labelledby="transformations-heading"
-      className="border-t border-studio-border bg-studio text-ink-dark"
+      className="scroll-mt-20 border-t border-studio-border bg-studio text-ink-dark"
     >
       <div className="mx-auto w-full max-w-[1280px] px-4 py-10 sm:px-6 sm:py-12 lg:px-8 lg:py-12">
         <header className="max-w-[680px]">

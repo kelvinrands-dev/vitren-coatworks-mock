@@ -74,7 +74,7 @@ export default function BuildsGallerySection({ activeCategory, onSelectCategory 
     <section
       id="builds"
       aria-labelledby="builds-archive-heading"
-      className="relative overflow-x-clip border-t border-white/10 bg-graphite text-ink-light"
+      className="relative scroll-mt-20 overflow-x-clip border-t border-white/10 bg-graphite text-ink-light"
     >
       {/* Overhead matte-graphite studio softbox radial illumination */}
       <div

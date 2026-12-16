@@ -12,6 +12,20 @@ export default function ServicesHero({ selectedSize, onSelectSize }) {
   const activeSize = getVehicleSize(selectedSize)
   const multiplierDisplay = `${activeSize.multiplier.toFixed(2).replace(/\.00$/, '.0')}x`
 
+  const handleJumpClick = (event, href) => {
+    const target = document.getElementById(href.slice(1))
+    if (!target) return
+    event.preventDefault()
+    const prefersReducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)',
+    ).matches
+    target.scrollIntoView({
+      behavior: prefersReducedMotion ? 'auto' : 'smooth',
+      block: 'start',
+    })
+    window.history.replaceState(null, '', href)
+  }
+
   return (
     <section
       aria-labelledby="services-page-heading"
@@ -77,6 +91,7 @@ export default function ServicesHero({ selectedSize, onSelectSize }) {
             <a
               key={item.href}
               href={item.href}
+              onClick={(event) => handleJumpClick(event, item.href)}
               className="btn-transition btn-ghost-hover btn-press inline-flex min-h-[44px] items-center rounded-lg border border-white/12 bg-graphite-deep px-3.5 text-xs font-medium tracking-[0.01em] text-ink-light-muted hover:text-ink-light sm:px-4 sm:text-[13px]"
             >
               {item.label}

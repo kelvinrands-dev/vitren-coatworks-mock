@@ -114,8 +114,9 @@ export default function QuoteEstimatorForm({
     >
       {/* 01 / Vehicle Size & Model */}
       <section
+        id="step-vehicle"
         aria-labelledby="step-vehicle-heading"
-        className="rounded-2xl border border-studio-border bg-studio-surface p-5 sm:p-6"
+        className="scroll-mt-32 rounded-2xl border border-studio-border bg-studio-surface p-5 sm:p-6"
       >
         <StepHeader
           index="01"
@@ -179,8 +180,9 @@ export default function QuoteEstimatorForm({
 
       {/* 02 / Protection & Services */}
       <section
+        id="step-services"
         aria-labelledby="step-services-heading"
-        className="rounded-2xl border border-studio-border bg-studio-surface p-5 sm:p-6"
+        className="scroll-mt-32 rounded-2xl border border-studio-border bg-studio-surface p-5 sm:p-6"
       >
         <div className="flex flex-col gap-1 border-b border-studio-border pb-4">
           <div className="flex items-baseline gap-2.5">
@@ -396,8 +398,9 @@ export default function QuoteEstimatorForm({
 
       {/* 03 / Preferred Drop-Off Timing */}
       <section
+        id="step-timing"
         aria-labelledby="step-timing-heading"
-        className="rounded-2xl border border-studio-border bg-studio-surface p-5 sm:p-6"
+        className="scroll-mt-32 rounded-2xl border border-studio-border bg-studio-surface p-5 sm:p-6"
       >
         <StepHeader
           index="03"
@@ -474,8 +477,9 @@ export default function QuoteEstimatorForm({
 
       {/* 04 / Contact Details */}
       <section
+        id="step-contact"
         aria-labelledby="step-contact-heading"
-        className="rounded-2xl border border-studio-border bg-studio-surface p-5 sm:p-6"
+        className="scroll-mt-32 rounded-2xl border border-studio-border bg-studio-surface p-5 sm:p-6"
       >
         <div className="flex flex-col gap-1 border-b border-studio-border pb-4">
           <div className="flex items-baseline gap-2.5">

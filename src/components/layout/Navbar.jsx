@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
+import { useActiveSection } from '../../hooks/useActiveSection'
 
 const NAV_LINKS = [
   { label: 'Services', to: '/services' },
@@ -12,8 +13,42 @@ export default function Navbar() {
   const { pathname, hash } = useLocation()
   const routeKey = `${pathname}${hash}`
   const [openForRoute, setOpenForRoute] = useState(null)
+  const [tipRoute, setTipRoute] = useState(null)
   const menuOpen = openForRoute === routeKey
   const drawerRef = useRef(null)
+  const isQuoteRoute = pathname === '/quote'
+
+  const activeSection = useActiveSection(['process', 'faq'], {
+    enabled: pathname === '/',
+  })
+
+  const showHomeTip = pathname !== '/' && tipRoute === pathname && !menuOpen
+
+  useEffect(() => {
+    if (pathname === '/') return undefined
+
+    const showTimer = window.setTimeout(() => {
+      setTipRoute(pathname)
+    }, 420)
+
+    const hideTimer = window.setTimeout(() => {
+      setTipRoute((prev) => (prev === pathname ? null : prev))
+    }, 4420)
+
+    const handleScroll = () => {
+      if (window.scrollY > 40) {
+        setTipRoute(null)
+      }
+    }
+
+    window.addEventListener('scroll', handleScroll, { passive: true })
+
+    return () => {
+      window.clearTimeout(showTimer)
+      window.clearTimeout(hideTimer)
+      window.removeEventListener('scroll', handleScroll)
+    }
+  }, [pathname])
 
   useEffect(() => {
     if (!menuOpen) return undefined
@@ -38,9 +73,34 @@ export default function Navbar() {
 
   const isActive = (to) => {
     if (to.startsWith('/#')) {
-      return pathname === '/' && hash === to.slice(1)
+      const targetId = to.slice(2)
+      return (
+        pathname === '/' &&
+        (activeSection === targetId || (!activeSection && hash === to.slice(1)))
+      )
     }
     return pathname === to
+  }
+
+  const handleNavClick = (event, to) => {
+    setOpenForRoute(null)
+    if (to.startsWith('/#') && pathname === '/') {
+      const targetId = to.slice(2)
+      const target = document.getElementById(targetId)
+      if (target) {
+        event.preventDefault()
+        const prefersReducedMotion = window.matchMedia(
+          '(prefers-reduced-motion: reduce)',
+        ).matches
+        target.scrollIntoView({
+          behavior: prefersReducedMotion ? 'auto' : 'smooth',
+          block: 'start',
+        })
+        if (hash !== to.slice(1)) {
+          window.history.pushState(null, '', to)
+        }
+      }
+    }
   }
 
   return (
@@ -48,19 +108,49 @@ export default function Navbar() {
       <header className="sticky top-0 z-40">
         <div className="relative z-50 border-b border-white/10 bg-graphite bg-linear-to-b from-white/[0.055] via-white/[0.015] to-transparent shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_1px_0_rgba(14,16,20,0.18)]">
           <div className="mx-auto flex h-16 max-w-[1280px] items-center justify-between px-4 sm:px-6 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:items-center lg:px-8">
-            <Link
-              to="/"
-              onClick={() => setOpenForRoute(null)}
-              className="inline-flex min-h-[44px] flex-col justify-center pr-2 leading-none lg:justify-self-start"
-              aria-label="Vitren Coatworks home"
-            >
-              <span className="font-display text-[17px] leading-none font-bold tracking-[0.04em] text-ink-light sm:text-[19px]">
-                VITREN
-              </span>
-              <span className="mt-[3px] font-mono text-[8.5px] leading-none tracking-[0.26em] text-[#9ea4b0] uppercase sm:text-[9px]">
-                COATWORKS
-              </span>
-            </Link>
+            <div className="relative lg:justify-self-start">
+              <Link
+                to="/"
+                onClick={() => {
+                  setOpenForRoute(null)
+                  setTipRoute(null)
+                }}
+                className="inline-flex min-h-[44px] flex-col justify-center pr-2 leading-none"
+                aria-label="Vitren Coatworks home"
+              >
+                <span className="font-display text-[17px] leading-none font-bold tracking-[0.04em] text-ink-light sm:text-[19px]">
+                  VITREN
+                </span>
+                <span className="mt-[3px] font-mono text-[8.5px] leading-none tracking-[0.26em] text-[#9ea4b0] uppercase sm:text-[9px]">
+                  COATWORKS
+                </span>
+              </Link>
+
+              <Link
+                to="/"
+                data-visible={showHomeTip ? 'true' : 'false'}
+                aria-hidden={!showHomeTip}
+                tabIndex={showHomeTip ? 0 : -1}
+                onClick={() => {
+                  setOpenForRoute(null)
+                  setTipRoute(null)
+                }}
+                className="nav-home-tip absolute top-full left-0 z-50 mt-2.5 inline-flex items-center gap-2 rounded-lg border border-white/15 bg-graphite-deep px-2.5 py-1.5 whitespace-nowrap shadow-[0_12px_28px_rgba(8,9,12,0.5)]"
+              >
+                <span
+                  aria-hidden="true"
+                  className="absolute -top-[5px] left-4 h-2 w-2 rotate-45 border-t border-l border-white/15 bg-graphite-deep"
+                />
+                <span
+                  aria-hidden="true"
+                  className="h-1.5 w-1.5 shrink-0 rounded-full bg-racing-signal"
+                />
+                <span className="font-mono text-[10.5px] font-medium tracking-[0.04em] text-ink-light">
+                  <span className="lg:hidden">Tap logo for Home</span>
+                  <span className="hidden lg:inline">Click logo for Home</span>
+                </span>
+              </Link>
+            </div>
 
             <nav
               aria-label="Primary navigation"
@@ -72,13 +162,23 @@ export default function Navbar() {
                   <Link
                     key={item.to}
                     to={item.to}
-                    className={`btn-transition inline-flex min-h-[44px] items-center text-sm font-medium ${
+                    onClick={(event) => handleNavClick(event, item.to)}
+                    aria-current={
+                      !item.to.startsWith('/#') && active ? 'page' : undefined
+                    }
+                    className={`btn-transition inline-flex min-h-[44px] items-center gap-2 text-sm font-medium ${
                       active
                         ? 'text-ink-light'
                         : 'text-ink-light-muted hover:text-ink-light'
                     }`}
                   >
-                    {item.label}
+                    {active && (
+                      <span
+                        aria-hidden="true"
+                        className="h-1.5 w-1.5 shrink-0 rounded-full bg-racing-signal"
+                      />
+                    )}
+                    <span>{item.label}</span>
                   </Link>
                 )
               })}
@@ -91,30 +191,47 @@ export default function Navbar() {
               >
                 (480) 555-0194
               </a>
-              <Link
-                to="/quote"
-                className="btn-transition btn-racing-hover btn-press inline-flex min-h-[44px] items-center justify-center rounded-lg bg-racing px-4 text-sm font-semibold text-ink-light"
-              >
-                Get a Free Quote
-              </Link>
+              {!isQuoteRoute && (
+                <Link
+                  to="/quote"
+                  className="btn-transition btn-racing-hover btn-press inline-flex min-h-[44px] items-center justify-center rounded-lg bg-racing px-4 text-sm font-semibold text-ink-light"
+                >
+                  Get a Free Quote
+                </Link>
+              )}
             </div>
 
             <div className="flex items-center gap-2 lg:hidden">
-              <Link
-                to="/quote"
-                onClick={() => setOpenForRoute(null)}
-                className="btn-transition btn-racing-hover btn-press inline-flex min-h-[44px] items-center justify-center rounded-lg bg-racing px-3.5 text-xs font-semibold text-ink-light"
-              >
-                Free Quote
-              </Link>
+              {isQuoteRoute ? (
+                <a
+                  href="tel:+14805550194"
+                  onClick={() => setOpenForRoute(null)}
+                  className="btn-transition btn-press inline-flex min-h-[44px] items-center justify-center rounded-lg border border-white/15 bg-graphite-deep px-3 font-mono text-[11px] font-medium text-ink-light"
+                >
+                  Call Studio
+                </a>
+              ) : (
+                <Link
+                  to="/quote"
+                  onClick={() => setOpenForRoute(null)}
+                  className="btn-transition btn-racing-hover btn-press inline-flex min-h-[44px] items-center justify-center rounded-lg bg-racing px-3.5 text-xs font-semibold text-ink-light"
+                >
+                  Free Quote
+                </Link>
+              )}
               <button
                 type="button"
-                onClick={() =>
-                  setOpenForRoute((prev) => (prev === routeKey ? null : routeKey))
-                }
+                onClick={() => {
+                  setTipRoute(null)
+                  setOpenForRoute((prev) =>
+                    prev === routeKey ? null : routeKey,
+                  )
+                }}
                 aria-expanded={menuOpen}
                 aria-controls="mobile-nav-drawer"
-                aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+                aria-label={
+                  menuOpen ? 'Close navigation menu' : 'Open navigation menu'
+                }
                 className="btn-transition btn-press inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-white/10 bg-graphite-deep text-ink-light"
               >
                 <span className="relative block h-4 w-[18px]" aria-hidden="true">
@@ -155,12 +272,23 @@ export default function Navbar() {
                 <Link
                   key={item.to}
                   to={item.to}
-                  onClick={() => setOpenForRoute(null)}
+                  onClick={(event) => handleNavClick(event, item.to)}
+                  aria-current={
+                    !item.to.startsWith('/#') && active ? 'page' : undefined
+                  }
                   className={`nav-drawer-item nav-drawer-item-${index + 1} flex min-h-[48px] items-center justify-between border-b border-white/10 text-base font-medium ${
                     active ? 'text-ink-light' : 'text-ink-light-muted'
                   }`}
                 >
-                  <span>{item.label}</span>
+                  <span className="inline-flex items-center gap-2.5">
+                    {active && (
+                      <span
+                        aria-hidden="true"
+                        className="h-1.5 w-1.5 shrink-0 rounded-full bg-racing-signal"
+                      />
+                    )}
+                    <span>{item.label}</span>
+                  </span>
                   <span className="font-mono text-xs text-titanium">→</span>
                 </Link>
               )

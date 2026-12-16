@@ -12,14 +12,19 @@ function getMultiplierBadge(multiplier) {
   return `+${Math.round((multiplier - 1) * 100)}%`
 }
 
-export function MobileEstimateStrip({ estimate, sizeId }) {
+export function MobileEstimateStrip({
+  estimate,
+  sizeId,
+  quickAction,
+  onQuickAction,
+}) {
   const activeSize = getVehicleSize(sizeId)
   const headline = formatEstimateHeadline(estimate)
 
   return (
     <div className="sticky top-[65px] z-20 border-y border-white/10 bg-graphite-deep/95 text-ink-light lg:hidden">
-      <div className="mx-auto flex w-full max-w-[1280px] items-center justify-between gap-3 px-4 py-2.5 sm:px-6">
-        <div className="min-w-0">
+      <div className="mx-auto flex w-full max-w-[1280px] items-center justify-between gap-2.5 px-4 py-2 sm:px-6">
+        <div className="min-w-0 flex-1">
           <div className="flex items-center gap-1.5">
             <span
               aria-hidden="true"
@@ -41,11 +46,30 @@ export function MobileEstimateStrip({ estimate, sizeId }) {
           </p>
         </div>
 
-        <div
-          key={`${headline}-${sizeId}`}
-          className="price-settle shrink-0 font-mono text-lg font-semibold tracking-[-0.02em] text-ink-light tabular-nums"
-        >
-          {headline}
+        <div className="flex shrink-0 items-center gap-2.5">
+          <div
+            key={`${headline}-${sizeId}`}
+            className="price-settle font-mono text-base font-semibold tracking-[-0.02em] text-ink-light tabular-nums sm:text-lg"
+          >
+            {headline}
+          </div>
+
+          {quickAction && (
+            <button
+              type="button"
+              onClick={onQuickAction}
+              className={`btn-transition btn-press inline-flex min-h-[44px] items-center gap-1 rounded-lg px-3 text-xs font-semibold ${
+                quickAction.isReady
+                  ? 'btn-racing-hover bg-racing text-ink-light'
+                  : 'border border-white/15 bg-graphite text-ink-light'
+              }`}
+            >
+              <span>{quickAction.mobileLabel}</span>
+              <span aria-hidden="true" className="font-mono text-[11px]">
+                {quickAction.isReady ? '→' : '↓'}
+              </span>
+            </button>
+          )}
         </div>
       </div>
     </div>
@@ -57,6 +81,8 @@ export function DesktopFloatingEstimateBar({
   estimate,
   sizeId,
   vehicleModel,
+  quickAction,
+  onQuickAction,
 }) {
   const activeSize = getVehicleSize(sizeId)
   const headline = formatEstimateHeadline(estimate)
@@ -120,6 +146,23 @@ export function DesktopFloatingEstimateBar({
           >
             {headline}
           </div>
+
+          {quickAction && (
+            <button
+              type="button"
+              onClick={onQuickAction}
+              className={`btn-transition btn-press inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded-lg px-3.5 text-xs font-semibold ${
+                quickAction.isReady
+                  ? 'btn-racing-hover bg-racing text-ink-light'
+                  : 'border border-white/15 bg-graphite text-ink-light hover:border-white/25 hover:bg-graphite-surface'
+              }`}
+            >
+              <span>{quickAction.desktopLabel}</span>
+              <span aria-hidden="true" className="font-mono text-[11px]">
+                {quickAction.isReady ? '→' : '↓'}
+              </span>
+            </button>
+          )}
         </div>
       </div>
     </div>
@@ -132,6 +175,8 @@ export default function QuoteEstimatePanel({
   vehicleModel,
   timeframe,
   panelRef,
+  quickAction,
+  onQuickAction,
 }) {
   const activeSize = getVehicleSize(sizeId)
   const activeTimeframe =
@@ -251,6 +296,26 @@ export default function QuoteEstimatePanel({
             </dd>
           </div>
         </dl>
+
+        {/* Quick Contextual Action */}
+        {quickAction && (
+          <div className="border-b border-white/10 py-4">
+            <button
+              type="button"
+              onClick={onQuickAction}
+              className={`btn-transition btn-press inline-flex min-h-[48px] w-full cursor-pointer items-center justify-center gap-2 rounded-lg px-4 text-xs font-semibold tracking-[0.01em] sm:text-[13px] ${
+                quickAction.isReady
+                  ? 'btn-racing-hover bg-racing text-ink-light'
+                  : 'border border-white/15 bg-graphite-deep text-ink-light hover:border-white/25 hover:bg-graphite-surface'
+              }`}
+            >
+              <span>{quickAction.desktopLabel}</span>
+              <span aria-hidden="true" className="font-mono text-xs">
+                {quickAction.isReady ? '→' : '↓'}
+              </span>
+            </button>
+          </div>
+        )}
 
         {/* Direct Studio Contact */}
         <div className="pt-4">

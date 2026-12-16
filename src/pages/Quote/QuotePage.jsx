@@ -65,6 +65,7 @@ export default function QuotePage() {
     [paramKey],
   )
 
+  const [prevParamKey, setPrevParamKey] = useState(paramKey)
   const [selectedSize, setSelectedSize] = useState(initialFromUrl.sizeId)
   const [selectedServices, setSelectedServices] = useState(
     initialFromUrl.services,
@@ -74,6 +75,15 @@ export default function QuotePage() {
   const [handoffSummary, setHandoffSummary] = useState(
     initialFromUrl.handoffSummary,
   )
+
+  if (prevParamKey !== paramKey) {
+    setPrevParamKey(paramKey)
+    setSelectedSize(initialFromUrl.sizeId)
+    setSelectedServices(initialFromUrl.services)
+    setSelectedTiers(initialFromUrl.tiers)
+    setRecommendMode(false)
+    setHandoffSummary(initialFromUrl.handoffSummary)
+  }
 
   const [vehicleModel, setVehicleModel] = useState('')
   const [timeframe, setTimeframe] = useState('next-2-weeks')
@@ -90,7 +100,11 @@ export default function QuotePage() {
   const estimatePanelRef = useRef(null)
 
   useEffect(() => {
+    const previousTitle = document.title
     document.title = 'Get a Free Quote | Vitren Coatworks — Scottsdale'
+    return () => {
+      document.title = previousTitle
+    }
   }, [])
 
   useEffect(() => {
@@ -113,13 +127,6 @@ export default function QuotePage() {
     return () => observer.disconnect()
   }, [])
 
-  useEffect(() => {
-    setSelectedSize(initialFromUrl.sizeId)
-    setSelectedServices(initialFromUrl.services)
-    setSelectedTiers(initialFromUrl.tiers)
-    setRecommendMode(false)
-    setHandoffSummary(initialFromUrl.handoffSummary)
-  }, [initialFromUrl])
 
   const estimate = useMemo(
     () =>
@@ -183,6 +190,105 @@ export default function QuotePage() {
     setErrors((prev) => ({ ...prev, [field]: undefined }))
   }
 
+  const quickActionState = useMemo(() => {
+    const hasVehicle = vehicleModel.trim().length > 0
+    const hasServices = recommendMode || selectedServices.length > 0
+    const hasName = contact.name.trim().length > 0
+    const hasEmail = EMAIL_PATTERN.test(contact.email.trim())
+    const hasPhone = contact.phone.replace(/\D/g, '').length >= 7
+
+    const isReady = hasVehicle && hasServices && hasName && hasEmail && hasPhone
+    const nextTargetId = !hasVehicle
+      ? 'quote-vehicle-model'
+      : !hasServices
+        ? 'quote-services-group'
+        : !hasName
+          ? 'quote-name'
+          : !hasEmail
+            ? 'quote-email'
+            : 'quote-phone'
+
+    if (isReady) {
+      return {
+        isReady: true,
+        nextTargetId: null,
+        desktopLabel: 'Submit Quote',
+        mobileLabel: 'Submit',
+      }
+    }
+
+    if (hasVehicle && hasServices) {
+      return {
+        isReady: false,
+        nextTargetId,
+        desktopLabel: 'Continue to Contact',
+        mobileLabel: 'Contact',
+      }
+    }
+
+    return {
+      isReady: false,
+      nextTargetId,
+      desktopLabel: 'Continue Quote',
+      mobileLabel: 'Continue',
+    }
+  }, [vehicleModel, recommendMode, selectedServices.length, contact])
+
+  const submitValidatedQuote = () => {
+    const activeSize = getVehicleSize(selectedSize)
+    const activeTimeframe =
+      QUOTE_TIMEFRAMES.find((item) => item.id === timeframe) ??
+      QUOTE_TIMEFRAMES[0]
+
+    const estimateDisplay =
+      estimate.mode === 'recommend'
+        ? 'Custom Inspection Quote'
+        : estimate.isExact
+          ? formatCurrency(estimate.min)
+          : `${formatCurrency(estimate.min)} – ${formatCurrency(estimate.max)}`
+
+    const scopeSummary =
+      estimate.mode === 'recommend'
+        ? 'Studio Recommendation Requested (High-CRI Bay Audit)'
+        : estimate.lineItems.map((item) => item.label).join(' + ')
+
+    setSubmission({
+      vehicleModel: vehicleModel.trim(),
+      sizeLabel: activeSize.label,
+      scopeSummary,
+      estimateDisplay,
+      timeframeLabel: activeTimeframe.label,
+      notes: notes.trim(),
+      name: contact.name.trim(),
+      email: contact.email.trim(),
+      phone: contact.phone.trim(),
+    })
+    setModalOpen(true)
+  }
+
+  const handleQuickAction = () => {
+    if (quickActionState.isReady) {
+      submitValidatedQuote()
+      return
+    }
+
+    const element = document.getElementById(quickActionState.nextTargetId)
+    if (!element) return
+    const prefersReducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)',
+    ).matches
+    element.scrollIntoView({
+      behavior: prefersReducedMotion ? 'auto' : 'smooth',
+      block: 'center',
+    })
+    if (
+      typeof element.focus === 'function' &&
+      quickActionState.nextTargetId !== 'quote-services-group'
+    ) {
+      element.focus({ preventScroll: true })
+    }
+  }
+
   const handleSubmit = (event) => {
     event.preventDefault()
 
@@ -224,35 +330,7 @@ export default function QuotePage() {
       return
     }
 
-    const activeSize = getVehicleSize(selectedSize)
-    const activeTimeframe =
-      QUOTE_TIMEFRAMES.find((item) => item.id === timeframe) ??
-      QUOTE_TIMEFRAMES[0]
-
-    const estimateDisplay =
-      estimate.mode === 'recommend'
-        ? 'Custom Inspection Quote'
-        : estimate.isExact
-          ? formatCurrency(estimate.min)
-          : `${formatCurrency(estimate.min)} – ${formatCurrency(estimate.max)}`
-
-    const scopeSummary =
-      estimate.mode === 'recommend'
-        ? 'Studio Recommendation Requested (High-CRI Bay Audit)'
-        : estimate.lineItems.map((item) => item.label).join(' + ')
-
-    setSubmission({
-      vehicleModel: vehicleModel.trim(),
-      sizeLabel: activeSize.label,
-      scopeSummary,
-      estimateDisplay,
-      timeframeLabel: activeTimeframe.label,
-      notes: notes.trim(),
-      name: contact.name.trim(),
-      email: contact.email.trim(),
-      phone: contact.phone.trim(),
-    })
-    setModalOpen(true)
+    submitValidatedQuote()
   }
 
   return (
@@ -262,13 +340,20 @@ export default function QuotePage() {
         onResetHandoff={handleResetHandoff}
       />
 
-      <MobileEstimateStrip estimate={estimate} sizeId={selectedSize} />
+      <MobileEstimateStrip
+        estimate={estimate}
+        sizeId={selectedSize}
+        quickAction={quickActionState}
+        onQuickAction={handleQuickAction}
+      />
 
       <DesktopFloatingEstimateBar
         visible={showDesktopBar}
         estimate={estimate}
         sizeId={selectedSize}
         vehicleModel={vehicleModel}
+        quickAction={quickActionState}
+        onQuickAction={handleQuickAction}
       />
 
       <section
@@ -310,6 +395,8 @@ export default function QuotePage() {
                 sizeId={selectedSize}
                 vehicleModel={vehicleModel}
                 timeframe={timeframe}
+                quickAction={quickActionState}
+                onQuickAction={handleQuickAction}
               />
             </div>
           </div>

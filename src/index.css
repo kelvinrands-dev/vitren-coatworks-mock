@@ -340,6 +340,24 @@
     opacity 140ms var(--ease-out);
 }
 
+.nav-home-tip {
+  opacity: 0;
+  transform: translate3d(0, -6px, 0);
+  pointer-events: none;
+  transition:
+    opacity 180ms var(--ease-out),
+    transform 180ms var(--ease-out);
+}
+
+.nav-home-tip[data-visible="true"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  pointer-events: auto;
+  transition:
+    opacity 240ms var(--ease-out),
+    transform 240ms var(--ease-out);
+}
+
 .badge-emblem-shadow {
   filter: drop-shadow(0 8px 14px rgba(8, 9, 12, 0.52));
 }
@@ -1041,6 +1059,11 @@
   .nav-drawer,
   .nav-drawer-item {
     transform: none !important;
+  }
+
+  .nav-home-tip {
+    transform: none !important;
+    transition: opacity 120ms linear !important;
   }
 
   .hero-curtain-sticky {

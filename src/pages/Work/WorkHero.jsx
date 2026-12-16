@@ -11,6 +11,19 @@ const SECTION_JUMPS = [
 ]
 
 export default function WorkHero() {
+  const handleJumpClick = (event, href) => {
+    const target = document.getElementById(href.slice(1))
+    if (!target) return
+    event.preventDefault()
+    const prefersReducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)',
+    ).matches
+    target.scrollIntoView({
+      behavior: prefersReducedMotion ? 'auto' : 'smooth',
+      block: 'start',
+    })
+    window.history.replaceState(null, '', href)
+  }
   return (
     <section
       aria-labelledby="work-page-heading"
@@ -77,6 +90,7 @@ export default function WorkHero() {
             <a
               key={item.href}
               href={item.href}
+              onClick={(event) => handleJumpClick(event, item.href)}
               className="btn-transition btn-ghost-hover btn-press inline-flex min-h-[44px] items-center rounded-lg border border-white/12 bg-graphite-deep px-3.5 text-xs font-medium tracking-[0.01em] text-ink-light-muted hover:text-ink-light sm:px-4 sm:text-[13px]"
             >
               {item.label}
