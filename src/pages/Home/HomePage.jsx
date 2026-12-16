@@ -11,7 +11,7 @@ export default function HomePage() {
   usePageMeta({
     title: 'Vitren Coatworks | Ceramic Coating & Paint Correction in Scottsdale',
     description:
-      'Boutique 9H SiO2 ceramic coating, multi-stage paint correction, and studio detailing in Scottsdale, AZ. Carfax-reported warranty and 30-second online quotes.',
+      'Vitren Coatworks is a flagship auto detailing, 9H ceramic coating, and paint correction website concept designed and engineered by Kelvin Ojeamiren (kelvinweb.dev).',
     path: '/',
   })
 

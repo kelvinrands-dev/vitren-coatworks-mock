@@ -1,0 +1,23 @@
+# Vitren Coatworks — Flagship Concept Showcase
+
+> **Important Notice:** Vitren Coatworks is an illustrative flagship portfolio concept designed and engineered by **Kelvin Ojeamiren** (`https://kelvinweb.dev`). It is **not** an operating auto detailing business in Scottsdale, Arizona. The studio address, phone number, customer reviews, and package prices displayed on the site are for demonstration purposes only.
+
+## What This Showcase Demonstrates
+
+Vitren Coatworks was built to show real automotive detailing, paint correction, and ceramic coating studio owners how a conversion-focused website establishes immediate trust for $900–$2,500+ protection packages:
+
+- **Homepage Hub (`/`)** — Establishes trust in under 3 seconds with a Scottsdale ceramic coating & paint correction hero, interactive 50/50 before/after paint correction proof, core service pillars, 4-step studio process, real vehicle builds, and technical FAQs.
+- **Packages & Pricing (`/services`)** — Interactive vehicle-size pricing toggle (`Coupe / Sedan`, `Mid-Size SUV / Crossover`, `Large SUV / Truck`), 2-, 5-, and 7-year 9H ceramic coating tiers, a clear-coat vs. wax vs. ceramic comparison matrix, and direct package-to-quote handoff.
+- **Proof of Craft Gallery (`/work`)** — Category-filtered vehicle build showcase with interactive 50/50 paint correction and interior restoration sliders plus expandable build dossiers.
+- **30-Second Quote Estimator (`/quote`)** — Live ballpark pricing calculator that scales by vehicle size and selected services, pre-populated from `/services`, with a demo lead-capture confirmation modal.
+
+## Built By & Contact Links
+
+If you own or run an auto detailing studio and want a custom website like Vitren Coatworks built around your packages, pricing, and builds:
+
+- **Designer & Engineer:** Kelvin Ojeamiren
+- **Portfolio / Website:** https://kelvinweb.dev
+- **Email:** mailto:kelvin@kelvinweb.dev
+
+<!-- TODO(deploy): replace https://vitrencoatworks.example with your live domain -->
+- **Concept URL:** https://vitrencoatworks.example/
