@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { useActiveSection } from '../../hooks/useActiveSection'
 
@@ -9,6 +9,12 @@ const NAV_LINKS = [
   { label: 'FAQ', to: '/#faq' },
 ]
 
+const TOP_ENTER_Y = 12
+const TOP_LEAVE_Y = 36
+const TIP_INITIAL_DELAY_MS = 380
+const TIP_REENTER_DELAY_MS = 150
+const TIP_VISIBLE_MS = 5000
+
 export default function Navbar() {
   const { pathname, hash } = useLocation()
   const routeKey = `${pathname}${hash}`
@@ -16,6 +22,8 @@ export default function Navbar() {
   const [tipRoute, setTipRoute] = useState(null)
   const menuOpen = openForRoute === routeKey
   const drawerRef = useRef(null)
+  const tipTimersRef = useRef({ show: null, hide: null })
+  const wasAtTopRef = useRef(true)
   const isQuoteRoute = pathname === '/quote'
 
   const activeSection = useActiveSection(['process', 'faq'], {
@@ -24,31 +32,61 @@ export default function Navbar() {
 
   const showHomeTip = pathname !== '/' && tipRoute === pathname && !menuOpen
 
+  const clearTipTimers = useCallback(() => {
+    if (tipTimersRef.current.show !== null) {
+      window.clearTimeout(tipTimersRef.current.show)
+      tipTimersRef.current.show = null
+    }
+    if (tipTimersRef.current.hide !== null) {
+      window.clearTimeout(tipTimersRef.current.hide)
+      tipTimersRef.current.hide = null
+    }
+  }, [])
+
+  const dismissHomeTip = useCallback(() => {
+    clearTipTimers()
+    setTipRoute(null)
+  }, [clearTipTimers])
+
   useEffect(() => {
     if (pathname === '/') return undefined
 
-    const showTimer = window.setTimeout(() => {
-      setTipRoute(pathname)
-    }, 420)
+    const scheduleTip = (delayMs) => {
+      clearTipTimers()
+      tipTimersRef.current.show = window.setTimeout(() => {
+        tipTimersRef.current.show = null
+        setTipRoute(pathname)
+        tipTimersRef.current.hide = window.setTimeout(() => {
+          tipTimersRef.current.hide = null
+          setTipRoute((prev) => (prev === pathname ? null : prev))
+        }, TIP_VISIBLE_MS)
+      }, delayMs)
+    }
 
-    const hideTimer = window.setTimeout(() => {
-      setTipRoute((prev) => (prev === pathname ? null : prev))
-    }, 4420)
+    const atTop = window.scrollY <= TOP_ENTER_Y
+    wasAtTopRef.current = atTop
+    if (atTop) {
+      scheduleTip(TIP_INITIAL_DELAY_MS)
+    }
 
     const handleScroll = () => {
-      if (window.scrollY > 40) {
+      if (window.scrollY > TOP_LEAVE_Y) {
+        wasAtTopRef.current = false
+        clearTipTimers()
         setTipRoute(null)
+      } else if (window.scrollY <= TOP_ENTER_Y && !wasAtTopRef.current) {
+        wasAtTopRef.current = true
+        scheduleTip(TIP_REENTER_DELAY_MS)
       }
     }
 
     window.addEventListener('scroll', handleScroll, { passive: true })
 
     return () => {
-      window.clearTimeout(showTimer)
-      window.clearTimeout(hideTimer)
+      clearTipTimers()
       window.removeEventListener('scroll', handleScroll)
     }
-  }, [pathname])
+  }, [pathname, clearTipTimers])
 
   useEffect(() => {
     if (!menuOpen) return undefined
@@ -113,7 +151,7 @@ export default function Navbar() {
                 to="/"
                 onClick={() => {
                   setOpenForRoute(null)
-                  setTipRoute(null)
+                  dismissHomeTip()
                 }}
                 className="inline-flex min-h-[44px] flex-col justify-center pr-2 leading-none"
                 aria-label="Vitren Coatworks home"
@@ -133,7 +171,7 @@ export default function Navbar() {
                 tabIndex={showHomeTip ? 0 : -1}
                 onClick={() => {
                   setOpenForRoute(null)
-                  setTipRoute(null)
+                  dismissHomeTip()
                 }}
                 className="nav-home-tip absolute top-full left-0 z-50 mt-2.5 inline-flex items-center gap-2 rounded-lg border border-white/15 bg-graphite-deep px-2.5 py-1.5 whitespace-nowrap shadow-[0_12px_28px_rgba(8,9,12,0.5)]"
               >
@@ -166,19 +204,13 @@ export default function Navbar() {
                     aria-current={
                       !item.to.startsWith('/#') && active ? 'page' : undefined
                     }
-                    className={`btn-transition inline-flex min-h-[44px] items-center gap-2 text-sm font-medium ${
+                    className={`btn-transition inline-flex min-h-[44px] items-center text-sm font-medium ${
                       active
                         ? 'text-ink-light'
                         : 'text-ink-light-muted hover:text-ink-light'
                     }`}
                   >
-                    {active && (
-                      <span
-                        aria-hidden="true"
-                        className="h-1.5 w-1.5 shrink-0 rounded-full bg-racing-signal"
-                      />
-                    )}
-                    <span>{item.label}</span>
+                    {item.label}
                   </Link>
                 )
               })}
@@ -222,7 +254,7 @@ export default function Navbar() {
               <button
                 type="button"
                 onClick={() => {
-                  setTipRoute(null)
+                  dismissHomeTip()
                   setOpenForRoute((prev) =>
                     prev === routeKey ? null : routeKey,
                   )
@@ -280,15 +312,7 @@ export default function Navbar() {
                     active ? 'text-ink-light' : 'text-ink-light-muted'
                   }`}
                 >
-                  <span className="inline-flex items-center gap-2.5">
-                    {active && (
-                      <span
-                        aria-hidden="true"
-                        className="h-1.5 w-1.5 shrink-0 rounded-full bg-racing-signal"
-                      />
-                    )}
-                    <span>{item.label}</span>
-                  </span>
+                  <span>{item.label}</span>
                   <span className="font-mono text-xs text-titanium">→</span>
                 </Link>
               )
