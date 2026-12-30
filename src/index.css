@@ -163,50 +163,64 @@
   animation: bay-wordmark-in 640ms var(--ease-out) 60ms both;
 }
 
-.hero-car-drive {
-  animation: car-drive-in-mobile 1250ms var(--ease-bay-brake) 80ms both;
+.hero-car-drive[data-ready="false"] {
+  opacity: 0;
+  animation: none;
 }
 
-.hero-wheel-spin {
-  animation: wheel-spin-mobile 1250ms var(--ease-bay-brake) 80ms both;
+.hero-car-drive[data-ready="false"] .hero-wheel-spin,
+.hero-car-drive[data-ready="false"] .hero-headlight,
+.hero-car-drive[data-ready="false"] .hero-light-beam,
+.hero-car-drive[data-ready="false"] .hero-taillight,
+.hero-car-drive[data-ready="false"] .hero-ceramic-sheen {
+  opacity: 0;
+  animation: none;
+}
+
+.hero-car-drive[data-ready="true"] {
+  animation: car-drive-in-mobile 1250ms var(--ease-bay-brake) 40ms both;
+}
+
+.hero-car-drive[data-ready="true"] .hero-wheel-spin {
+  animation: wheel-spin-mobile 1250ms var(--ease-bay-brake) 40ms both;
 }
 
 @media (min-width: 768px) {
-  .hero-car-drive {
-    animation: car-drive-in-desktop 1350ms var(--ease-bay-brake) 80ms both;
+  .hero-car-drive[data-ready="true"] {
+    animation: car-drive-in-desktop 1350ms var(--ease-bay-brake) 40ms both;
   }
 
-  .hero-wheel-spin {
-    animation: wheel-spin-desktop 1350ms var(--ease-bay-brake) 80ms both;
+  .hero-car-drive[data-ready="true"] .hero-wheel-spin {
+    animation: wheel-spin-desktop 1350ms var(--ease-bay-brake) 40ms both;
   }
 }
 
-.hero-headlight {
-  animation: headlight-ignite 520ms var(--ease-out) 1180ms both;
+.hero-car-drive[data-ready="true"] .hero-headlight {
+  animation: headlight-ignite 520ms var(--ease-out) 1140ms both;
 }
 
-.hero-light-beam {
+.hero-car-drive[data-ready="true"] .hero-light-beam {
   transform-origin: left center;
-  animation: light-beam-ignite 560ms var(--ease-out) 1220ms both;
+  animation: light-beam-ignite 560ms var(--ease-out) 1180ms both;
 }
 
-.hero-taillight {
-  animation: taillight-ignite 480ms var(--ease-out) 1160ms both;
+.hero-car-drive[data-ready="true"] .hero-taillight {
+  animation: taillight-ignite 480ms var(--ease-out) 1120ms both;
 }
 
 .hero-ceramic-mask {
-  -webkit-mask-image: url("/images/hero-gt3rs.png");
+  -webkit-mask-image: url("/images/hero-gt3rs.webp");
   -webkit-mask-size: contain;
   -webkit-mask-repeat: no-repeat;
   -webkit-mask-position: center;
-  mask-image: url("/images/hero-gt3rs.png");
+  mask-image: url("/images/hero-gt3rs.webp");
   mask-size: contain;
   mask-repeat: no-repeat;
   mask-position: center;
 }
 
-.hero-ceramic-sheen {
-  animation: ceramic-gloss-sweep 950ms var(--ease-out) 1450ms both;
+.hero-car-drive[data-ready="true"] .hero-ceramic-sheen {
+  animation: ceramic-gloss-sweep 950ms var(--ease-out) 1410ms both;
 }
 
 .hero-rise-1 {

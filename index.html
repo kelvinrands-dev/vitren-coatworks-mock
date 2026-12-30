@@ -6,19 +6,39 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#27282C" />
     <meta name="robots" content="index, follow" />
-    <!-- TODO(deploy): replace https://vitrencoatworks.example with your live domain -->
-    <link rel="canonical" href="https://vitrencoatworks.example/" />
+    <link rel="canonical" href="https://vitren.kelvinweb.dev/" />
     <title>Vitren Coatworks | Ceramic Coating &amp; Paint Correction in Scottsdale</title>
     <meta
       name="description"
       content="Vitren Coatworks is a flagship auto detailing, 9H ceramic coating, and paint correction website concept designed and engineered by Kelvin Ojeamiren (kelvinweb.dev)."
     />
 
+    <!-- Preload critical hero layers so car body and wheels arrive together -->
+    <link
+      rel="preload"
+      as="image"
+      href="/images/hero-gt3rs.webp"
+      type="image/webp"
+      fetchpriority="high"
+    />
+    <link
+      rel="preload"
+      as="image"
+      href="/images/hero-wheel-rear.webp"
+      type="image/webp"
+    />
+    <link
+      rel="preload"
+      as="image"
+      href="/images/hero-wheel-front.webp"
+      type="image/webp"
+    />
+
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Vitren Coatworks" />
     <meta property="og:locale" content="en_US" />
-    <meta property="og:url" content="https://vitrencoatworks.example/" />
+    <meta property="og:url" content="https://vitren.kelvinweb.dev/" />
     <meta
       property="og:title"
       content="Vitren Coatworks | Ceramic Coating &amp; Paint Correction in Scottsdale"
@@ -29,8 +49,11 @@
     />
     <meta
       property="og:image"
-      content="https://vitrencoatworks.example/images/service-ceramic-coating.webp"
+      content="https://vitren.kelvinweb.dev/images/og-cover.jpg"
     />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta
       property="og:image:alt"
       content="9H ceramic-coated sports car inside the Vitren Coatworks Scottsdale studio bay"
@@ -48,7 +71,7 @@
     />
     <meta
       name="twitter:image"
-      content="https://vitrencoatworks.example/images/service-ceramic-coating.webp"
+      content="https://vitren.kelvinweb.dev/images/og-cover.jpg"
     />
 
     <!-- Fonts -->
@@ -70,32 +93,38 @@
             "name": "Kelvin Ojeamiren",
             "url": "https://kelvinweb.dev",
             "email": "mailto:kelvin@kelvinweb.dev",
-            "jobTitle": "Web Designer & Frontend Engineer",
+            "jobTitle": "Web Developer & Frontend Engineer",
+            "description": "Web developer and frontend engineer building fast, conversion-focused websites for local service businesses.",
+            "sameAs": [
+              "https://github.com/kelvinrands-dev",
+              "https://www.linkedin.com/in/kelvin-ojeamiren-b692aa406"
+            ],
             "knowsAbout": [
-              "Auto Detailing Web Design",
               "Conversion-Focused Websites",
+              "Frontend Engineering",
               "React",
-              "UI Engineering"
+              "Web Performance",
+              "Technical SEO"
             ]
           },
           {
             "@type": "WebSite",
-            "@id": "https://vitrencoatworks.example/#website",
+            "@id": "https://vitren.kelvinweb.dev/#website",
             "name": "Vitren Coatworks — Flagship Detailing Studio Concept",
-            "url": "https://vitrencoatworks.example/",
+            "url": "https://vitren.kelvinweb.dev/",
             "creator": {
               "@id": "https://kelvinweb.dev/#person"
             }
           },
           {
             "@type": "CreativeWork",
-            "@id": "https://vitrencoatworks.example/#concept",
+            "@id": "https://vitren.kelvinweb.dev/#concept",
             "name": "Vitren Coatworks",
             "alternateName": "Vitren Coatworks Concept Showcase",
-            "url": "https://vitrencoatworks.example/",
-            "image": "https://vitrencoatworks.example/images/service-ceramic-coating.webp",
+            "url": "https://vitren.kelvinweb.dev/",
+            "image": "https://vitren.kelvinweb.dev/images/og-cover.jpg",
             "genre": "Portfolio Concept Showcase",
-            "description": "Vitren Coatworks is an illustrative flagship website concept designed and engineered by Kelvin Ojeamiren (kelvinweb.dev) for high-ticket ceramic coating, paint correction, and auto detailing studios. The Scottsdale studio address, phone number, pricing, and reviews shown on the site are for demonstration purposes.",
+            "description": "Vitren Coatworks is an illustrative flagship website concept designed and engineered by Kelvin Ojeamiren (kelvinweb.dev) for ceramic coating, paint correction, and auto detailing studios. The Scottsdale studio address, phone number, pricing, and reviews shown on the site are for demonstration purposes.",
             "author": {
               "@id": "https://kelvinweb.dev/#person"
             },
@@ -103,11 +132,11 @@
               "@id": "https://kelvinweb.dev/#person"
             },
             "mainEntityOfPage": {
-              "@id": "https://vitrencoatworks.example/#website"
+              "@id": "https://vitren.kelvinweb.dev/#website"
             },
             "offers": {
               "@type": "Offer",
-              "description": "Custom conversion-focused website builds for auto detailing and ceramic coating studios.",
+              "description": "Custom conversion-focused website builds for local service businesses.",
               "url": "https://kelvinweb.dev",
               "offeredBy": {
                 "@id": "https://kelvinweb.dev/#person"

@@ -1,5 +1,4 @@
-# TODO(deploy): replace https://vitrencoatworks.example with your live domain
 User-agent: *
 Allow: /
 
-Sitemap: https://vitrencoatworks.example/sitemap.xml
+Sitemap: https://vitren.kelvinweb.dev/sitemap.xml

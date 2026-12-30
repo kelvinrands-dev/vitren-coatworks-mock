@@ -1,6 +1,7 @@
 import { useCallback } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { WORK_CATEGORIES } from '../../data/builds'
+import { ROUTE_META } from '../../data/seo'
 import { usePageMeta } from '../../hooks/usePageMeta'
 import WorkHero from './WorkHero'
 import TransformationsSection from './TransformationsSection'
@@ -29,12 +30,7 @@ export default function WorkPage() {
     [searchParams, setSearchParams],
   )
 
-  usePageMeta({
-    title: 'Studio Work & Gallery | Vitren Coatworks — Scottsdale, AZ',
-    description:
-      'Inspect 50/50 paint correction and interior restoration sliders plus completed Scottsdale Porsche, BMW, Ferrari, and luxury SUV studio builds.',
-    path: '/work',
-  })
+  usePageMeta(ROUTE_META['/work'])
 
   return (
     <main id="main-content">

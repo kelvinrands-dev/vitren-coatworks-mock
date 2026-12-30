@@ -1,7 +1,50 @@
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import HeroBadges from './HeroBadges'
 
+function waitForImage(img) {
+  if (!img) return Promise.resolve()
+
+  const loadPromise =
+    img.complete && img.naturalWidth > 0
+      ? Promise.resolve()
+      : new Promise((resolve) => {
+          img.addEventListener('load', resolve, { once: true })
+          img.addEventListener('error', resolve, { once: true })
+        })
+
+  return loadPromise.then(() =>
+    typeof img.decode === 'function' ? img.decode().catch(() => {}) : undefined
+  )
+}
+
 export default function HeroSection() {
+  const [heroReady, setHeroReady] = useState(false)
+  const bodyImgRef = useRef(null)
+  const rearWheelRef = useRef(null)
+  const frontWheelRef = useRef(null)
+
+  useEffect(() => {
+    let active = true
+    const fallbackTimer = window.setTimeout(() => {
+      if (active) setHeroReady(true)
+    }, 1200)
+
+    Promise.all([
+      waitForImage(bodyImgRef.current),
+      waitForImage(rearWheelRef.current),
+      waitForImage(frontWheelRef.current),
+    ]).then(() => {
+      window.clearTimeout(fallbackTimer)
+      if (active) setHeroReady(true)
+    })
+
+    return () => {
+      active = false
+      window.clearTimeout(fallbackTimer)
+    }
+  }, [])
+
   const handleSeeResults = (event) => {
     event.preventDefault()
     const target = document.getElementById('before-after')
@@ -73,24 +116,32 @@ export default function HeroSection() {
           </p>
 
           {/* Moving vehicle assembly: car + spinning wheels + gloss sweep + parked lights + dual-layer contact shadow */}
-          <div className="hero-car-drive relative z-10 mx-auto w-full max-w-[820px] md:max-w-[680px] lg:max-w-[min(860px,calc((100svh-345px)*2.35))]">
-            {/* Main transparent car PNG + synced wheel overlays + ceramic gloss sweep + lights */}
+          <div
+            data-ready={heroReady ? 'true' : 'false'}
+            className="hero-car-drive relative z-10 mx-auto w-full max-w-[820px] md:max-w-[680px] lg:max-w-[min(860px,calc((100svh-345px)*2.35))]"
+          >
+            {/* Main transparent car WebP + synced wheel overlays + ceramic gloss sweep + lights */}
             <div className="relative z-20 aspect-[1161/356] w-full">
               <img
-                src="/images/hero-gt3rs.png"
+                ref={bodyImgRef}
+                src="/images/hero-gt3rs.webp"
                 alt="2024 Porsche 911 GT3 RS in Ice Grey Metallic finished with 9H SiO2 ceramic coating inside the Vitren Coatworks Scottsdale bay"
                 width="1161"
                 height="356"
                 fetchPriority="high"
-                decoding="async"
+                decoding="sync"
                 className="block h-full w-full object-contain select-none"
               />
 
               {/* Rear wheel spinning in sync with drive-in */}
               <img
-                src="/images/hero-wheel-rear.png"
+                ref={rearWheelRef}
+                src="/images/hero-wheel-rear.webp"
                 alt=""
                 aria-hidden="true"
+                width="148"
+                height="148"
+                decoding="sync"
                 style={{
                   left: '17.05%',
                   top: '51.69%',
@@ -101,9 +152,13 @@ export default function HeroSection() {
 
               {/* Front wheel spinning in sync with drive-in */}
               <img
-                src="/images/hero-wheel-front.png"
+                ref={frontWheelRef}
+                src="/images/hero-wheel-front.webp"
                 alt=""
                 aria-hidden="true"
+                width="142"
+                height="142"
+                decoding="sync"
                 style={{
                   left: '73.39%',
                   top: '53.37%',

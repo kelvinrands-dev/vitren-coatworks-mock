@@ -1,6 +1,6 @@
 # Vitren Coatworks — Flagship Concept Showcase
 
-> **Important Notice:** Vitren Coatworks is an illustrative flagship portfolio concept designed and engineered by **Kelvin Ojeamiren** (`https://kelvinweb.dev`). It is **not** an operating auto detailing business in Scottsdale, Arizona. The studio address, phone number, customer reviews, and package prices displayed on the site are for demonstration purposes only.
+> **Important Notice:** Vitren Coatworks is an illustrative flagship portfolio concept built by **Kelvin Ojeamiren** (`https://kelvinweb.dev`). It is **not** an operating auto detailing business in Scottsdale, Arizona. The studio address, phone number, customer reviews, and package prices displayed on the site are for demonstration purposes only.
 
 ## What This Showcase Demonstrates
 
@@ -13,11 +13,11 @@ Vitren Coatworks was built to show real automotive detailing, paint correction, 
 
 ## Built By & Contact Links
 
-If you own or run an auto detailing studio and want a custom website like Vitren Coatworks built around your packages, pricing, and builds:
+If you run a local service business and want a fast, conversion-focused website built around your packages, pricing, and work:
 
-- **Designer & Engineer:** Kelvin Ojeamiren
+- **Developer & Frontend Engineer:** Kelvin Ojeamiren
 - **Portfolio / Website:** https://kelvinweb.dev
+- **GitHub:** https://github.com/kelvinrands-dev
+- **LinkedIn:** https://www.linkedin.com/in/kelvin-ojeamiren-b692aa406
 - **Email:** mailto:kelvin@kelvinweb.dev
-
-<!-- TODO(deploy): replace https://vitrencoatworks.example with your live domain -->
-- **Concept URL:** https://vitrencoatworks.example/
+- **Concept URL:** https://vitren.kelvinweb.dev/

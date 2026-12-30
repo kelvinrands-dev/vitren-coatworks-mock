@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
+import { SITE_URL } from '../data/seo'
 
-// TODO(deploy): replace https://vitrencoatworks.example with your live domain
-export const SITE_URL = 'https://vitrencoatworks.example'
+export { SITE_URL }
 
 function setMetaContent(selector, content) {
   if (!content) return

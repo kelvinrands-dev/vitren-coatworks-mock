@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import QuoteDemoModal from '../../components/ui/QuoteDemoModal'
+import { ROUTE_META } from '../../data/seo'
 import { usePageMeta } from '../../hooks/usePageMeta'
 import {
   CORE_SERVICES,
@@ -100,12 +101,7 @@ export default function QuotePage() {
   const [showDesktopBar, setShowDesktopBar] = useState(false)
   const estimatePanelRef = useRef(null)
 
-  usePageMeta({
-    title: 'Get a Free Quote | Vitren Coatworks — Scottsdale, AZ',
-    description:
-      'Build a 30-second ballpark estimate for ceramic coating, paint correction, or full studio detailing scaled to your exact vehicle size in Scottsdale.',
-    path: '/quote',
-  })
+  usePageMeta(ROUTE_META['/quote'])
 
   useEffect(() => {
     const target = estimatePanelRef.current
