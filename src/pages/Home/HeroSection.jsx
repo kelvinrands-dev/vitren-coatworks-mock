@@ -75,7 +75,7 @@ export default function HeroSection() {
 
       <div className="relative z-10 mx-auto flex w-full max-w-[1280px] flex-1 flex-col justify-evenly px-4 pt-4 pb-4 sm:px-6 sm:pt-6 sm:pb-5 md:justify-between md:pt-10 md:pb-8 lg:px-8 lg:pt-4 lg:pb-4 xl:pt-6 xl:pb-6">
         {/* Copy & CTAs: below car on mobile (<md), above car on tablet/desktop (md+) */}
-        <div className="order-2 mx-auto mt-4 max-w-[760px] text-center sm:mt-5 md:order-1 md:mt-0">
+        <div className="order-2 mx-auto mt-0 max-w-[760px] text-center sm:mt-1 md:order-1 md:mt-0">
           <h1
             id="hero-heading"
             className="hero-rise-1 mx-auto max-w-[20ch] text-balance font-display text-[clamp(1.7rem,4.2vw,3.15rem)] leading-[1.05] font-bold tracking-[-0.03em] text-ink-light lg:max-w-[21ch] lg:text-[clamp(2.35rem,min(3.6vw,6.6svh),3.35rem)]"
@@ -106,7 +106,7 @@ export default function HeroSection() {
         </div>
 
         {/* Studio vehicle showcase stage: above headline on mobile (<md), centered below CTAs on tablet/desktop (md+) */}
-        <div className="relative order-1 flex flex-col justify-center py-2 sm:py-3 md:order-2 md:mt-6 md:flex-1 md:py-0 lg:mt-5 xl:mt-7">
+        <div className="relative order-1 flex flex-col justify-center pt-2 pb-0 sm:pt-3 sm:pb-0 md:order-2 md:mt-6 md:flex-1 md:py-0 lg:mt-5 xl:mt-7">
           {/* Monumental embossed brand wordmark behind the car */}
           <p
             aria-hidden="true"
