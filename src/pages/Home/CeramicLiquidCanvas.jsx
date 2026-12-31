@@ -2,6 +2,9 @@ import { useEffect, useRef } from 'react'
 
 const MAX_TRAIL = 6
 const MAX_RIPPLES = 6
+const TRAIL_LIFETIME = 2.1
+const RIPPLE_LIFETIME = 3.2
+const TIME_WRAP = 628.3185307 // 200 * PI — keeps float precision sharp forever
 
 const VERTEX_SHADER_SOURCE = `
 attribute vec2 a_position;
@@ -14,7 +17,11 @@ void main() {
 `
 
 const FRAGMENT_SHADER_SOURCE = `
+#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
 precision mediump float;
+#endif
 
 varying vec2 v_uv;
 
@@ -22,59 +29,77 @@ uniform vec2 u_resolution;
 uniform float u_time;
 uniform vec2 u_pointer;
 uniform float u_hover;
+// u_trail[i] = (uv.x, uv.y, ageSeconds, strength)
 uniform vec4 u_trail[${MAX_TRAIL}];
+// u_ripples[i] = (uv.x, uv.y, ageSeconds, strength)
 uniform vec4 u_ripples[${MAX_RIPPLES}];
 
 vec2 toAspect(vec2 uv, float aspect) {
   return vec2((uv.x - 0.5) * aspect, uv.y - 0.5);
 }
 
-// 3-octave domain-warped watery height field + pointer wake + damped ripples
+// Smooth domain-warped ceramic liquid height field + organic hydrodynamic waves
 float waterHeight(vec2 p, float t, float aspect) {
-  // Gentle continuous ambient currents
+  // Continuous slow viscous studio currents
   vec2 q = vec2(
-    sin(p.x * 2.1 + t * 0.34 + cos(p.y * 1.7 - t * 0.23)),
-    cos(p.y * 2.3 - t * 0.29 + sin(p.x * 1.9 + t * 0.21))
+    sin(p.x * 2.0 + t * 0.30 + cos(p.y * 1.6 - t * 0.21)),
+    cos(p.y * 2.2 - t * 0.26 + sin(p.x * 1.8 + t * 0.19))
   );
   vec2 r = p + 0.22 * q;
 
   float h = 0.0;
-  h += 0.36 * sin(r.x * 3.1 + r.y * 1.7 + t * 0.42);
-  h += 0.24 * cos(r.x * 4.9 - r.y * 3.4 - t * 0.53);
-  h += 0.14 * sin((r.x + r.y) * 7.2 + t * 0.68);
+  h += 0.36 * sin(r.x * 3.0 + r.y * 1.6 + t * 0.38);
+  h += 0.24 * cos(r.x * 4.7 - r.y * 3.2 - t * 0.48);
+  h += 0.13 * sin((r.x + r.y) * 6.8 + t * 0.62);
 
-  // Exact pointer indentation + local liquid swell
-  vec2 ptr = toAspect(u_pointer, aspect);
-  float dPtr = length(p - ptr);
-  float ptrField = exp(-dPtr * dPtr * 18.0) * u_hover;
-  h += ptrField * 0.52 * sin(dPtr * 18.0 - t * 2.8);
-  h -= ptrField * 0.28;
+  // Subtle viscous meniscus dimple + raised rim under active pointer
+  if (u_hover > 0.002) {
+    vec2 ptr = toAspect(u_pointer, aspect);
+    vec2 ptrDelta = (p - ptr) + 0.065 * q;
+    float dPtr = length(ptrDelta);
+    float dimple = exp(-dPtr * dPtr * 13.5);
+    float rim = exp(-pow(dPtr - 0.115, 2.0) * 58.0);
+    h += (rim * 0.22 - dimple * 0.34) * u_hover;
+  }
 
-  // Velocity-weighted fluid wake along recent pointer path
+  // Soft velocity-weighted fluid wake along recent pointer drag
   for (int i = 0; i < ${MAX_TRAIL}; i++) {
     vec4 tr = u_trail[i];
     if (tr.w > 0.001) {
-      float age = max(0.0, t - tr.z);
-      float fade = exp(-age * 2.35) * tr.w;
+      float age = tr.z;
+      float fade = exp(-age * 2.15) * tr.w;
       if (fade > 0.002) {
         vec2 tp = toAspect(tr.xy, aspect);
-        float dTr = length(p - tp);
-        h += exp(-dTr * dTr * 26.0) * fade * 0.34 * cos(dTr * 14.0 - age * 4.5);
+        vec2 trDelta = (p - tp) + 0.075 * q;
+        float dTr = length(trDelta);
+        float spread = 0.085 + age * 0.055;
+        float env = exp(-(dTr * dTr) / (2.0 * spread * spread)) * fade;
+        h += env * 0.30 * cos(dTr * 12.0 - age * 3.8);
       }
     }
   }
 
-  // Click / tap expanding damped concentric ripples
+  // Organic domain-warped hydrodynamic tap waves (single glossy crest + soft dispersion)
   for (int i = 0; i < ${MAX_RIPPLES}; i++) {
     vec4 rp = u_ripples[i];
     if (rp.w > 0.001) {
-      float age = t - rp.z;
-      if (age >= 0.0 && age < 3.4) {
+      float age = rp.z;
+      if (age >= 0.0 && age < 3.2) {
         vec2 rpPos = toAspect(rp.xy, aspect);
-        float dRp = length(p - rpPos);
-        float radius = age * 0.58;
-        float envelope = exp(-age * 1.45) * exp(-abs(dRp - radius) * 9.5) * rp.w;
-        h += sin((dRp - radius) * 34.0) * envelope * 0.62;
+        // Warp distance with live fluid current so wave bends organically, never a rigid compass circle
+        vec2 rpDelta = (p - rpPos) + 0.09 * q;
+        float dRp = length(rpDelta);
+        float radius = age * 0.42;
+        float bandWidth = 0.075 + age * 0.068;
+        float distFromCrest = dRp - radius;
+        float waveFreq = mix(20.0, 11.0, clamp(age * 0.42, 0.0, 1.0));
+        float rampIn = smoothstep(0.0, 0.09, age);
+        float envelope =
+          exp(-age * 1.32) *
+          exp(-(distFromCrest * distFromCrest) / (2.0 * bandWidth * bandWidth)) *
+          rampIn *
+          rp.w;
+        h += cos(distFromCrest * waveFreq) * envelope * 0.64;
       }
     }
   }
@@ -93,7 +118,7 @@ vec3 ceramicIridescence(float phase) {
   float x = fract(phase);
   vec3 c1 = mix(titanium, iceCyan, smoothstep(0.0, 0.28, x));
   vec3 c2 = mix(c1, pearlViolet, smoothstep(0.24, 0.58, x));
-  vec3 c3 = mix(c2, crimsonGlint, smoothstep(0.54, 0.82, x) * 0.75);
+  vec3 c3 = mix(c2, crimsonGlint, smoothstep(0.54, 0.82, x) * 0.72);
   return mix(c3, titanium, smoothstep(0.78, 1.0, x));
 }
 
@@ -104,63 +129,52 @@ void main() {
   // Matte Graphite Deep base (#202126) — never pure #000000
   vec3 baseGraphite = vec3(0.125, 0.129, 0.149);
 
-  // Finite-difference surface normal for physical liquid refraction/reflection
-  float eps = 0.008;
+  // 3-tap surface normal (fast on mobile GPUs, smooth under highp + bounded u_time)
+  float eps = 0.009;
   float hC = waterHeight(p, u_time, aspect);
   float hX = waterHeight(p + vec2(eps, 0.0), u_time, aspect);
   float hY = waterHeight(p + vec2(0.0, eps), u_time, aspect);
 
   vec2 grad = vec2(hX - hC, hY - hC) / eps;
-  vec3 normal = normalize(vec3(-grad.x * 0.22, -grad.y * 0.22, 1.0));
-  float slope = clamp(length(grad) * 0.18, 0.0, 1.0);
+  vec3 normal = normalize(vec3(-grad.x * 0.24, -grad.y * 0.24, 1.0));
+  float slope = clamp(length(grad) * 0.21, 0.0, 1.0);
 
-  // Grazing Fresnel term + overhead studio softbox directional reflection
+  // Grazing Fresnel + dual studio softbox reflections
   float fresnel = pow(1.0 - max(normal.z, 0.0), 1.45);
-  vec3 lightDir = normalize(vec3(-0.18, 0.42, 0.89));
-  vec3 halfVec = normalize(lightDir + vec3(0.0, 0.0, 1.0));
-  float specular = pow(max(dot(normal, halfVec), 0.0), 22.0);
+  vec3 lightDir1 = normalize(vec3(-0.22, 0.44, 0.87));
+  vec3 halfVec1 = normalize(lightDir1 + vec3(0.0, 0.0, 1.0));
+  float specPrimary = pow(max(dot(normal, halfVec1), 0.0), 26.0);
 
-  // Local pointer & ripple energy boosts thin-film color shift at point of contact
+  vec3 lightDir2 = normalize(vec3(0.38, -0.24, 0.89));
+  vec3 halfVec2 = normalize(lightDir2 + vec3(0.0, 0.0, 1.0));
+  float specRim = pow(max(dot(normal, halfVec2), 0.0), 14.0);
+
+  // Soft local pointer highlight (never a hard geometric ring)
   vec2 ptr = toAspect(u_pointer, aspect);
   float dPtr = length(p - ptr);
-  float ptrEnergy = exp(-dPtr * dPtr * 11.5) * u_hover;
+  float ptrEnergy = exp(-dPtr * dPtr * 9.5) * u_hover;
 
-  float rippleEnergy = 0.0;
-  for (int i = 0; i < ${MAX_RIPPLES}; i++) {
-    vec4 rp = u_ripples[i];
-    if (rp.w > 0.001) {
-      float age = u_time - rp.z;
-      if (age >= 0.0 && age < 3.4) {
-        vec2 rpPos = toAspect(rp.xy, aspect);
-        float dRp = length(p - rpPos);
-        float radius = age * 0.58;
-        rippleEnergy += exp(-age * 1.5) * exp(-abs(dRp - radius) * 11.0) * rp.w;
-      }
-    }
-  }
-  rippleEnergy = clamp(rippleEnergy, 0.0, 1.0);
-
-  // Thin-film phase shifts organically with wave height, normal slope, and cursor position
+  // Thin-film interference driven purely by real liquid geometry & grazing light
   float filmPhase =
-    0.18 +
-    hC * 0.34 +
-    fresnel * 0.52 +
-    ptrEnergy * 0.58 +
-    rippleEnergy * 0.48 +
-    u_time * 0.04;
+    0.16 +
+    hC * 0.32 +
+    fresnel * 0.58 +
+    slope * 0.24 +
+    ptrEnergy * 0.22 +
+    u_time * 0.035;
 
   vec3 filmColor = ceramicIridescence(filmPhase);
 
   // Controlled luminance blend so foreground #F5F6F8 copy stays razor-legible
-  float ambientStrength = 0.11 + 0.16 * slope + 0.22 * fresnel;
-  float interactiveStrength = 0.36 * ptrEnergy + 0.38 * rippleEnergy;
-  float blendAmount = clamp(ambientStrength + interactiveStrength, 0.0, 0.68);
+  float surfaceEnergy = 0.11 + 0.24 * slope + 0.34 * fresnel + 0.16 * ptrEnergy;
+  float blendAmount = clamp(surfaceEnergy, 0.0, 0.62);
 
-  vec3 color = mix(baseGraphite, filmColor * 0.72 + baseGraphite * 0.35, blendAmount);
+  vec3 color = mix(baseGraphite, filmColor * 0.72 + baseGraphite * 0.36, blendAmount);
 
-  // Crisp studio softbox specular sheen across liquid crests
-  vec3 specTint = mix(vec3(0.84, 0.88, 0.94), filmColor, 0.45);
-  color += specTint * specular * (0.14 + 0.22 * ptrEnergy + 0.24 * rippleEnergy);
+  // Wet ceramic specular sheen catching the overhead studio softbox across liquid crests
+  vec3 specTint = mix(vec3(0.86, 0.90, 0.96), filmColor, 0.42);
+  color += specTint * specPrimary * (0.20 + 0.28 * slope + 0.14 * ptrEnergy);
+  color += filmColor * specRim * (0.07 + 0.14 * slope);
 
   // Subtle overhead studio bay vignette
   float overheadGlow = exp(-dot(p - vec2(0.0, 0.22), p - vec2(0.0, 0.22)) * 1.15);
@@ -204,59 +218,93 @@ export default function CeramicLiquidCanvas({ containerRef }) {
       return undefined
     }
 
-    const vertexShader = compileShader(gl, gl.VERTEX_SHADER, VERTEX_SHADER_SOURCE)
-    const fragmentShader = compileShader(
-      gl,
-      gl.FRAGMENT_SHADER,
-      FRAGMENT_SHADER_SOURCE,
-    )
+    let resources = null
 
-    if (!vertexShader || !fragmentShader) {
-      if (vertexShader) gl.deleteShader(vertexShader)
-      if (fragmentShader) gl.deleteShader(fragmentShader)
-      canvas.style.opacity = '0'
-      return undefined
+    const releaseResources = () => {
+      if (!resources) return
+      gl.deleteBuffer(resources.quadBuffer)
+      gl.deleteProgram(resources.program)
+      gl.deleteShader(resources.vertexShader)
+      gl.deleteShader(resources.fragmentShader)
+      resources = null
     }
 
-    const program = gl.createProgram()
-    if (!program) {
-      gl.deleteShader(vertexShader)
-      gl.deleteShader(fragmentShader)
-      canvas.style.opacity = '0'
-      return undefined
+    const initResources = () => {
+      releaseResources()
+
+      const vertexShader = compileShader(gl, gl.VERTEX_SHADER, VERTEX_SHADER_SOURCE)
+      const fragmentShader = compileShader(
+        gl,
+        gl.FRAGMENT_SHADER,
+        FRAGMENT_SHADER_SOURCE,
+      )
+
+      if (!vertexShader || !fragmentShader) {
+        if (vertexShader) gl.deleteShader(vertexShader)
+        if (fragmentShader) gl.deleteShader(fragmentShader)
+        canvas.style.opacity = '0'
+        return false
+      }
+
+      const program = gl.createProgram()
+      if (!program) {
+        gl.deleteShader(vertexShader)
+        gl.deleteShader(fragmentShader)
+        canvas.style.opacity = '0'
+        return false
+      }
+
+      gl.attachShader(program, vertexShader)
+      gl.attachShader(program, fragmentShader)
+      gl.linkProgram(program)
+
+      if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+        gl.deleteProgram(program)
+        gl.deleteShader(vertexShader)
+        gl.deleteShader(fragmentShader)
+        canvas.style.opacity = '0'
+        return false
+      }
+
+      const quadBuffer = gl.createBuffer()
+      gl.bindBuffer(gl.ARRAY_BUFFER, quadBuffer)
+      gl.bufferData(
+        gl.ARRAY_BUFFER,
+        new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]),
+        gl.STATIC_DRAW,
+      )
+
+      const positionLoc = gl.getAttribLocation(program, 'a_position')
+      const resolutionLoc = gl.getUniformLocation(program, 'u_resolution')
+      const timeLoc = gl.getUniformLocation(program, 'u_time')
+      const pointerLoc = gl.getUniformLocation(program, 'u_pointer')
+      const hoverLoc = gl.getUniformLocation(program, 'u_hover')
+      const trailLoc = gl.getUniformLocation(program, 'u_trail[0]')
+      const ripplesLoc = gl.getUniformLocation(program, 'u_ripples[0]')
+
+      gl.useProgram(program)
+      gl.enableVertexAttribArray(positionLoc)
+      gl.vertexAttribPointer(positionLoc, 2, gl.FLOAT, false, 0, 0)
+
+      resources = {
+        vertexShader,
+        fragmentShader,
+        program,
+        quadBuffer,
+        resolutionLoc,
+        timeLoc,
+        pointerLoc,
+        hoverLoc,
+        trailLoc,
+        ripplesLoc,
+      }
+      canvas.style.opacity = '1'
+      return true
     }
 
-    gl.attachShader(program, vertexShader)
-    gl.attachShader(program, fragmentShader)
-    gl.linkProgram(program)
-
-    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
-      gl.deleteProgram(program)
-      gl.deleteShader(vertexShader)
-      gl.deleteShader(fragmentShader)
-      canvas.style.opacity = '0'
+    if (!initResources()) {
       return undefined
     }
-
-    const quadBuffer = gl.createBuffer()
-    gl.bindBuffer(gl.ARRAY_BUFFER, quadBuffer)
-    gl.bufferData(
-      gl.ARRAY_BUFFER,
-      new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]),
-      gl.STATIC_DRAW,
-    )
-
-    const positionLoc = gl.getAttribLocation(program, 'a_position')
-    const resolutionLoc = gl.getUniformLocation(program, 'u_resolution')
-    const timeLoc = gl.getUniformLocation(program, 'u_time')
-    const pointerLoc = gl.getUniformLocation(program, 'u_pointer')
-    const hoverLoc = gl.getUniformLocation(program, 'u_hover')
-    const trailLoc = gl.getUniformLocation(program, 'u_trail[0]')
-    const ripplesLoc = gl.getUniformLocation(program, 'u_ripples[0]')
-
-    gl.useProgram(program)
-    gl.enableVertexAttribArray(positionLoc)
-    gl.vertexAttribPointer(positionLoc, 2, gl.FLOAT, false, 0, 0)
 
     const coarseMedia = window.matchMedia('(pointer: coarse)')
     const motionMedia = window.matchMedia('(prefers-reduced-motion: reduce)')
@@ -270,7 +318,7 @@ export default function CeramicLiquidCanvas({ containerRef }) {
       isTabVisible: !document.hidden,
       contextLost: false,
       reducedMotion: motionMedia.matches,
-      startTime: performance.now(),
+      lastNow: performance.now(),
       elapsed: 0,
       targetX: 0.5,
       targetY: 0.5,
@@ -300,26 +348,59 @@ export default function CeramicLiquidCanvas({ containerRef }) {
       }
       state.width = nextWidth
       state.height = nextHeight
-      gl.viewport(0, 0, nextWidth, nextHeight)
+      if (!state.contextLost) {
+        gl.viewport(0, 0, nextWidth, nextHeight)
+      }
+    }
+
+    const advanceAges = (dt) => {
+      if (dt <= 0) return
+      for (let i = 0; i < MAX_TRAIL; i += 1) {
+        const offset = i * 4
+        if (trailData[offset + 3] > 0) {
+          const nextAge = trailData[offset + 2] + dt
+          if (nextAge >= TRAIL_LIFETIME) {
+            trailData[offset + 3] = 0
+          } else {
+            trailData[offset + 2] = nextAge
+          }
+        }
+      }
+      for (let i = 0; i < MAX_RIPPLES; i += 1) {
+        const offset = i * 4
+        if (rippleData[offset + 3] > 0) {
+          const nextAge = rippleData[offset + 2] + dt
+          if (nextAge >= RIPPLE_LIFETIME) {
+            rippleData[offset + 3] = 0
+          } else {
+            rippleData[offset + 2] = nextAge
+          }
+        }
+      }
     }
 
     const drawFrame = (now) => {
-      if (state.contextLost) return
+      if (state.contextLost || !resources) return
 
-      state.elapsed = (now - state.startTime) * 0.001
+      const dt = Math.min(Math.max((now - state.lastNow) * 0.001, 0), 0.05)
+      state.lastNow = now
+      state.elapsed = (state.elapsed + dt) % TIME_WRAP
+      advanceAges(dt)
 
-      // Smooth pointer interpolation + hover decay
-      state.smoothX += (state.targetX - state.smoothX) * 0.16
-      state.smoothY += (state.targetY - state.smoothY) * 0.16
-      state.hoverCurrent += (state.hoverTarget - state.hoverCurrent) * 0.1
+      // Smooth pointer interpolation + gentle hover decay
+      const followRate = 1 - Math.exp(-dt * 11)
+      const hoverRate = 1 - Math.exp(-dt * 6.5)
+      state.smoothX += (state.targetX - state.smoothX) * followRate
+      state.smoothY += (state.targetY - state.smoothY) * followRate
+      state.hoverCurrent += (state.hoverTarget - state.hoverCurrent) * hoverRate
 
-      gl.useProgram(program)
-      gl.uniform2f(resolutionLoc, state.width, state.height)
-      gl.uniform1f(timeLoc, state.elapsed)
-      gl.uniform2f(pointerLoc, state.smoothX, state.smoothY)
-      gl.uniform1f(hoverLoc, state.hoverCurrent)
-      gl.uniform4fv(trailLoc, trailData)
-      gl.uniform4fv(ripplesLoc, rippleData)
+      gl.useProgram(resources.program)
+      gl.uniform2f(resources.resolutionLoc, state.width, state.height)
+      gl.uniform1f(resources.timeLoc, state.elapsed)
+      gl.uniform2f(resources.pointerLoc, state.smoothX, state.smoothY)
+      gl.uniform1f(resources.hoverLoc, state.hoverCurrent)
+      gl.uniform4fv(resources.trailLoc, trailData)
+      gl.uniform4fv(resources.ripplesLoc, rippleData)
       gl.drawArrays(gl.TRIANGLES, 0, 6)
     }
 
@@ -333,6 +414,7 @@ export default function CeramicLiquidCanvas({ containerRef }) {
       ) {
         return
       }
+      state.lastNow = performance.now()
       state.rafId = window.requestAnimationFrame(tick)
     }
 
@@ -369,7 +451,7 @@ export default function CeramicLiquidCanvas({ containerRef }) {
       const offset = state.trailIndex * 4
       trailData[offset] = x
       trailData[offset + 1] = y
-      trailData[offset + 2] = (performance.now() - state.startTime) * 0.001
+      trailData[offset + 2] = 0
       trailData[offset + 3] = strength
       state.trailIndex = (state.trailIndex + 1) % MAX_TRAIL
     }
@@ -378,7 +460,7 @@ export default function CeramicLiquidCanvas({ containerRef }) {
       const offset = state.rippleIndex * 4
       rippleData[offset] = x
       rippleData[offset + 1] = y
-      rippleData[offset + 2] = (performance.now() - state.startTime) * 0.001
+      rippleData[offset + 2] = 0
       rippleData[offset + 3] = strength
       state.rippleIndex = (state.rippleIndex + 1) % MAX_RIPPLES
     }
@@ -388,13 +470,15 @@ export default function CeramicLiquidCanvas({ containerRef }) {
       const { x, y } = toUv(event.clientX, event.clientY)
       state.targetX = x
       state.targetY = y
-      state.hoverTarget = 1
+      if (event.pointerType !== 'touch') {
+        state.hoverTarget = 1
+      }
 
       const dx = x - state.lastTrailX
       const dy = y - state.lastTrailY
       const dist = Math.hypot(dx, dy)
       if (dist > 0.022) {
-        pushTrail(x, y, Math.min(1, dist * 9))
+        pushTrail(x, y, Math.min(1, dist * 8.5))
         state.lastTrailX = x
         state.lastTrailY = y
       }
@@ -407,9 +491,17 @@ export default function CeramicLiquidCanvas({ containerRef }) {
       state.targetY = y
       state.smoothX = x
       state.smoothY = y
-      state.hoverTarget = 1
+      state.lastTrailX = x
+      state.lastTrailY = y
+      state.hoverTarget = event.pointerType === 'touch' ? 0.85 : 1
       pushRipple(x, y, 1)
-      pushTrail(x, y, 0.9)
+      pushTrail(x, y, 0.75)
+    }
+
+    const handlePointerUp = (event) => {
+      if (event.pointerType === 'touch') {
+        state.hoverTarget = 0
+      }
     }
 
     const handlePointerLeave = () => {
@@ -419,6 +511,8 @@ export default function CeramicLiquidCanvas({ containerRef }) {
     const handleVisibilityChange = () => {
       state.isTabVisible = !document.hidden
       if (state.isTabVisible) {
+        state.lastNow = performance.now()
+        syncSize()
         scheduleNext()
       } else {
         stopLoop()
@@ -442,6 +536,15 @@ export default function CeramicLiquidCanvas({ containerRef }) {
       state.contextLost = true
       stopLoop()
       canvas.style.opacity = '0'
+    }
+
+    const handleContextRestored = () => {
+      state.contextLost = false
+      if (!initResources()) return
+      state.lastNow = performance.now()
+      syncSize()
+      drawFrame(performance.now())
+      scheduleNext()
     }
 
     const resizeObserver = new ResizeObserver(() => {
@@ -469,11 +572,13 @@ export default function CeramicLiquidCanvas({ containerRef }) {
 
     container.addEventListener('pointermove', handlePointerMove, { passive: true })
     container.addEventListener('pointerdown', handlePointerDown, { passive: true })
+    container.addEventListener('pointerup', handlePointerUp, { passive: true })
     container.addEventListener('pointerleave', handlePointerLeave, { passive: true })
     container.addEventListener('pointercancel', handlePointerLeave, { passive: true })
     document.addEventListener('visibilitychange', handleVisibilityChange)
     motionMedia.addEventListener('change', handleMotionChange)
     canvas.addEventListener('webglcontextlost', handleContextLost)
+    canvas.addEventListener('webglcontextrestored', handleContextRestored)
 
     syncSize()
     drawFrame(performance.now())
@@ -485,15 +590,14 @@ export default function CeramicLiquidCanvas({ containerRef }) {
       intersectionObserver.disconnect()
       container.removeEventListener('pointermove', handlePointerMove)
       container.removeEventListener('pointerdown', handlePointerDown)
+      container.removeEventListener('pointerup', handlePointerUp)
       container.removeEventListener('pointerleave', handlePointerLeave)
       container.removeEventListener('pointercancel', handlePointerLeave)
       document.removeEventListener('visibilitychange', handleVisibilityChange)
       motionMedia.removeEventListener('change', handleMotionChange)
       canvas.removeEventListener('webglcontextlost', handleContextLost)
-      gl.deleteBuffer(quadBuffer)
-      gl.deleteProgram(program)
-      gl.deleteShader(vertexShader)
-      gl.deleteShader(fragmentShader)
+      canvas.removeEventListener('webglcontextrestored', handleContextRestored)
+      releaseResources()
     }
   }, [containerRef])
 

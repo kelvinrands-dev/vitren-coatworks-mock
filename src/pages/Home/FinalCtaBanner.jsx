@@ -46,7 +46,7 @@ export default function FinalCtaBanner() {
 
           <div className="relative z-10 px-6 py-11 sm:px-10 sm:py-14 lg:px-14 lg:py-16">
             <div className="grid gap-7 lg:grid-cols-12 lg:items-end lg:gap-8">
-              <div className="lg:col-span-7">
+              <div className="select-none lg:col-span-7">
                 <h2
                   id="final-cta-heading"
                   className="text-balance font-display text-[clamp(1.75rem,3.6vw,2.75rem)] leading-[1.06] font-bold tracking-[-0.03em] text-ink-light lg:text-[clamp(1.85rem,min(3.2vw,5.4svh),2.75rem)]"
@@ -77,7 +77,7 @@ export default function FinalCtaBanner() {
               </div>
             </div>
 
-            <div className="mt-8 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-white/10 pt-4 font-mono text-[11px] tracking-[0.06em] text-ink-light-muted uppercase sm:mt-10">
+            <div className="mt-8 flex select-none flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-white/10 pt-4 font-mono text-[11px] tracking-[0.06em] text-ink-light-muted uppercase sm:mt-10">
               <span>Scottsdale, AZ · Climate-Controlled Bay</span>
               <span>9H SiO2 · Carfax-Reported Warranty</span>
             </div>
