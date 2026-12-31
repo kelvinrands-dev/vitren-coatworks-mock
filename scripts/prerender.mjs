@@ -77,7 +77,8 @@ async function prerender() {
 
   for (const route of PRERENDER_ROUTES) {
     const meta = ROUTE_META[route]
-    const appHtml = render(route)
+    const rawHtml = render(route)
+    const appHtml = rawHtml.replace(/^(?:<link rel="preload"[^>]*\/>)+/, '')
     const withMeta = applyRouteMeta(template, meta)
     const finalHtml = withMeta.replace(
       '<div id="root"></div>',

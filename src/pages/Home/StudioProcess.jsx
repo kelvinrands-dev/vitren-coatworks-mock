@@ -123,17 +123,6 @@ const STEP_ICONS = {
   'ceramic-lock': CeramicLockIcon,
 }
 
-function getInitialConnectedCount() {
-  if (typeof window === 'undefined') return 1
-  if (
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
-    window.innerHeight < 580
-  ) {
-    return 4
-  }
-  return 1
-}
-
 export default function StudioProcess() {
   const runwayRef = useRef(null)
   const mobileLineRef = useRef(null)
@@ -141,7 +130,7 @@ export default function StudioProcess() {
   const desktopLineRef = useRef(null)
   const desktopGlowRef = useRef(null)
 
-  const [connectedCount, setConnectedCount] = useState(getInitialConnectedCount)
+  const [connectedCount, setConnectedCount] = useState(1)
   const connectedCountRef = useRef(connectedCount)
 
   useEffect(() => {

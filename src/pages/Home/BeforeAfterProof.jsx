@@ -10,16 +10,19 @@ const PROOF_STATS = [
 
 export default function BeforeAfterProof() {
   const stageObserverRef = useRef(null)
-  const [revealed, setRevealed] = useState(() =>
-    typeof window !== 'undefined'
-      ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
-      : false
-  )
+  const [revealed, setRevealed] = useState(false)
 
   useEffect(() => {
     if (revealed) return undefined
     const target = stageObserverRef.current
-    if (!target || typeof IntersectionObserver === 'undefined') {
+    const prefersReducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches
+    if (
+      prefersReducedMotion ||
+      !target ||
+      typeof IntersectionObserver === 'undefined'
+    ) {
       const frame = requestAnimationFrame(() => setRevealed(true))
       return () => cancelAnimationFrame(frame)
     }

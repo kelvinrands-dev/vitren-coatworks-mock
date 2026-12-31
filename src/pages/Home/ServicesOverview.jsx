@@ -50,26 +50,21 @@ function ServiceSpecStrip({ specs, className = '' }) {
 export default function ServicesOverview() {
   const [activeId, setActiveId] = useState(CORE_SERVICES[0].id)
   const [switchCount, setSwitchCount] = useState(0)
-  const [litCardIds, setLitCardIds] = useState(() => {
-    if (
-      typeof window !== 'undefined' &&
-      (typeof window.IntersectionObserver === 'undefined' ||
-        window.matchMedia('(prefers-reduced-motion: reduce)').matches)
-    ) {
-      return CORE_SERVICES.map((service) => service.id)
-    }
-    return []
-  })
+  const [litCardIds, setLitCardIds] = useState([])
   const tabRefs = useRef([])
   const mobileCardRefs = useRef([])
 
   useEffect(() => {
+    if (typeof window === 'undefined') return undefined
+
     if (
-      typeof window === 'undefined' ||
       typeof window.IntersectionObserver === 'undefined' ||
       window.matchMedia('(prefers-reduced-motion: reduce)').matches
     ) {
-      return undefined
+      const frame = window.requestAnimationFrame(() => {
+        setLitCardIds(CORE_SERVICES.map((service) => service.id))
+      })
+      return () => window.cancelAnimationFrame(frame)
     }
 
     const observer = new window.IntersectionObserver(

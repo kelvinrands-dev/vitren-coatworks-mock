@@ -349,10 +349,7 @@ function BuildDossierModal({ build, onClose }) {
 }
 
 export default function SelectedWork() {
-  const [reducedMotion, setReducedMotion] = useState(() => {
-    if (typeof window === 'undefined') return false
-    return window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  })
+  const [reducedMotion, setReducedMotion] = useState(false)
   const [isUserPaused, setIsUserPaused] = useState(false)
   const [selectedBuild, setSelectedBuild] = useState(null)
 
@@ -513,9 +510,15 @@ export default function SelectedWork() {
   useEffect(() => {
     if (typeof window === 'undefined') return undefined
     const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const frame = window.requestAnimationFrame(() => {
+      if (mediaQuery.matches) setReducedMotion(true)
+    })
     const handleChange = () => setReducedMotion(mediaQuery.matches)
     mediaQuery.addEventListener('change', handleChange)
-    return () => mediaQuery.removeEventListener('change', handleChange)
+    return () => {
+      window.cancelAnimationFrame(frame)
+      mediaQuery.removeEventListener('change', handleChange)
+    }
   }, [])
 
   // Initialize continuous physics loop, ResizeObserver, IntersectionObserver, and scroll boost

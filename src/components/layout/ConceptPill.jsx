@@ -119,10 +119,16 @@ function CheckIcon() {
 export default function ConceptPill() {
   const { pathname } = useLocation()
   const [visible, setVisible] = useState(false)
-  const [docked, setDocked] = useState(readInitialDocked)
+  const [docked, setDocked] = useState(false)
   const [modalOpen, setModalOpen] = useState(false)
   const [copied, setCopied] = useState(false)
   const copyTimerRef = useRef(null)
+
+  useEffect(() => {
+    if (!readInitialDocked()) return undefined
+    const frame = window.requestAnimationFrame(() => setDocked(true))
+    return () => window.cancelAnimationFrame(frame)
+  }, [])
 
   useEffect(() => {
     let rafId = 0
