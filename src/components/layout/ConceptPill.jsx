@@ -222,6 +222,10 @@ export default function ConceptPill() {
 
   const expandedActive = visible && !docked
   const dockedActive = visible && docked
+  const isDesktopPointer =
+    modalOpen &&
+    typeof window !== 'undefined' &&
+    window.matchMedia('(hover: hover) and (pointer: fine)').matches
 
   return (
     <>
@@ -332,15 +336,25 @@ export default function ConceptPill() {
             </p>
 
             <div className="mt-5 flex flex-col gap-2.5">
-              <a
-                href={GMAIL_COMPOSE_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-transition btn-racing-hover btn-press btn-arrow-trigger inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-lg bg-racing px-4 text-sm font-semibold text-ink-light"
-              >
-                <span>Compose in Gmail</span>
-                <ArrowRightIcon className="btn-arrow" />
-              </a>
+              {isDesktopPointer ? (
+                <a
+                  href={GMAIL_COMPOSE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-transition btn-racing-hover btn-press btn-arrow-trigger inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-lg bg-racing px-4 text-sm font-semibold text-ink-light"
+                >
+                  <span>Compose in Gmail</span>
+                  <ArrowRightIcon className="btn-arrow" />
+                </a>
+              ) : (
+                <a
+                  href={MAILTO_URL}
+                  className="btn-transition btn-racing-hover btn-press btn-arrow-trigger inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-lg bg-racing px-4 text-sm font-semibold text-ink-light"
+                >
+                  <span>Send an Email</span>
+                  <ArrowRightIcon className="btn-arrow" />
+                </a>
+              )}
 
               <button
                 type="button"
@@ -360,12 +374,14 @@ export default function ConceptPill() {
                 </span>
               </button>
 
-              <a
-                href={MAILTO_URL}
-                className="btn-transition inline-flex min-h-[44px] w-full items-center justify-center rounded-lg border border-white/10 bg-white/[0.03] px-4 text-xs font-medium text-ink-light-muted hover:border-white/20 hover:text-ink-light"
-              >
-                Open in Default Mail App
-              </a>
+              {isDesktopPointer && (
+                <a
+                  href={MAILTO_URL}
+                  className="btn-transition inline-flex min-h-[44px] w-full items-center justify-center rounded-lg border border-white/10 bg-white/[0.03] px-4 text-xs font-medium text-ink-light-muted hover:border-white/20 hover:text-ink-light"
+                >
+                  Open in Default Mail App
+                </a>
+              )}
             </div>
           </div>
         </div>
