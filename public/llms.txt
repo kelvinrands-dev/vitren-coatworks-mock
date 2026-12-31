@@ -17,6 +17,7 @@ If you run a local service business and want a fast, conversion-focused website 
 
 - **Developer & Frontend Engineer:** Kelvin Ojeamiren
 - **Portfolio / Website:** https://kelvinweb.dev
+- **Auto Detailing Websites:** https://kelvinweb.dev/autodetailing
 - **GitHub:** https://github.com/kelvinrands-dev
 - **LinkedIn:** https://www.linkedin.com/in/kelvin-ojeamiren-b692aa406
 - **Email:** mailto:kelvin@kelvinweb.dev

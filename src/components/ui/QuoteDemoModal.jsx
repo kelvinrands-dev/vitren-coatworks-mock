@@ -53,7 +53,7 @@ function ModalActions({ onClose, className = '' }) {
   return (
     <div className={className}>
       <a
-        href="https://kelvinweb.dev"
+        href="https://kelvinweb.dev/autodetailing"
         target="_blank"
         rel="noopener noreferrer"
         className="btn-transition btn-racing-hover btn-press btn-arrow-trigger inline-flex min-h-11.5 w-full items-center justify-center gap-2 rounded-lg bg-racing px-5 text-sm font-semibold text-ink-light"

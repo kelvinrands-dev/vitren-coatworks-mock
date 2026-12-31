@@ -68,7 +68,7 @@ export default function Footer() {
             Vitren Coatworks is an illustrative flagship concept designed and
             engineered by Kelvin Ojeamiren (
             <a
-              href="https://kelvinweb.dev"
+              href="https://kelvinweb.dev/autodetailing"
               target="_blank"
               rel="noopener noreferrer"
               className="btn-transition footer-disclosure-link text-ink-light underline decoration-white/30 underline-offset-4"
