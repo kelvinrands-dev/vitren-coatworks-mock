@@ -127,11 +127,8 @@ export default function Navbar() {
       const target = document.getElementById(targetId)
       if (target) {
         event.preventDefault()
-        const prefersReducedMotion = window.matchMedia(
-          '(prefers-reduced-motion: reduce)',
-        ).matches
         target.scrollIntoView({
-          behavior: prefersReducedMotion ? 'auto' : 'smooth',
+          behavior: 'smooth',
           block: 'start',
         })
         if (hash !== to.slice(1)) {

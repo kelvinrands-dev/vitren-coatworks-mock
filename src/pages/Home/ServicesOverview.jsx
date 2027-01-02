@@ -57,10 +57,7 @@ export default function ServicesOverview() {
   useEffect(() => {
     if (typeof window === 'undefined') return undefined
 
-    if (
-      typeof window.IntersectionObserver === 'undefined' ||
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    ) {
+    if (typeof window.IntersectionObserver === 'undefined') {
       const frame = window.requestAnimationFrame(() => {
         setLitCardIds(CORE_SERVICES.map((service) => service.id))
       })

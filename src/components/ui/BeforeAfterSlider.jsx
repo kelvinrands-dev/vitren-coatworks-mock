@@ -70,9 +70,6 @@ export default function BeforeAfterSlider({
 
   useEffect(() => {
     if (!autoHint || !revealed || hasInteractedRef.current) return undefined
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      return undefined
-    }
 
     const basePct = clampPercentage(initialPosition)
     const dipPct = Math.max(12, basePct - 8)

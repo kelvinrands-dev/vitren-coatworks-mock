@@ -49,11 +49,8 @@ export default function HeroSection() {
     event.preventDefault()
     const target = document.getElementById('before-after')
     if (!target) return
-    const prefersReducedMotion = window.matchMedia(
-      '(prefers-reduced-motion: reduce)'
-    ).matches
     target.scrollIntoView({
-      behavior: prefersReducedMotion ? 'auto' : 'smooth',
+      behavior: 'smooth',
       block: 'start',
     })
   }

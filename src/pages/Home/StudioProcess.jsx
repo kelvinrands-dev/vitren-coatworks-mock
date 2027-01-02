@@ -143,9 +143,6 @@ export default function StudioProcess() {
     const runway = runwayRef.current
     if (!runway) return undefined
 
-    const reducedMotionQuery = window.matchMedia(
-      '(prefers-reduced-motion: reduce)',
-    )
     const minHeightQuery = window.matchMedia('(min-height: 580px)')
 
     const setTransforms = (progress) => {
@@ -171,7 +168,7 @@ export default function StudioProcess() {
     const updateProgress = () => {
       frameId = null
 
-      if (reducedMotionQuery.matches || !minHeightQuery.matches) {
+      if (!minHeightQuery.matches) {
         setTransforms(1)
         if (connectedCountRef.current !== 4) {
           connectedCountRef.current = 4
@@ -213,7 +210,6 @@ export default function StudioProcess() {
 
     window.addEventListener('scroll', scheduleUpdate, { passive: true })
     window.addEventListener('resize', scheduleUpdate)
-    reducedMotionQuery.addEventListener('change', scheduleUpdate)
     minHeightQuery.addEventListener('change', scheduleUpdate)
 
     return () => {
@@ -222,7 +218,6 @@ export default function StudioProcess() {
       }
       window.removeEventListener('scroll', scheduleUpdate)
       window.removeEventListener('resize', scheduleUpdate)
-      reducedMotionQuery.removeEventListener('change', scheduleUpdate)
       minHeightQuery.removeEventListener('change', scheduleUpdate)
     }
   }, [])

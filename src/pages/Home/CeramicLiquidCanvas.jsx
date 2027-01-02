@@ -307,7 +307,6 @@ export default function CeramicLiquidCanvas({ containerRef }) {
     }
 
     const coarseMedia = window.matchMedia('(pointer: coarse)')
-    const motionMedia = window.matchMedia('(prefers-reduced-motion: reduce)')
 
     const trailData = new Float32Array(MAX_TRAIL * 4)
     const rippleData = new Float32Array(MAX_RIPPLES * 4)
@@ -317,7 +316,6 @@ export default function CeramicLiquidCanvas({ containerRef }) {
       isVisible: true,
       isTabVisible: !document.hidden,
       contextLost: false,
-      reducedMotion: motionMedia.matches,
       lastNow: performance.now(),
       elapsed: 0,
       targetX: 0.5,
@@ -407,7 +405,6 @@ export default function CeramicLiquidCanvas({ containerRef }) {
     const scheduleNext = () => {
       if (
         state.rafId !== 0 ||
-        state.reducedMotion ||
         state.contextLost ||
         !state.isVisible ||
         !state.isTabVisible
@@ -427,12 +424,7 @@ export default function CeramicLiquidCanvas({ containerRef }) {
 
     const tick = (now) => {
       state.rafId = 0
-      if (
-        state.reducedMotion ||
-        state.contextLost ||
-        !state.isVisible ||
-        !state.isTabVisible
-      ) {
+      if (state.contextLost || !state.isVisible || !state.isTabVisible) {
         return
       }
       drawFrame(now)
@@ -466,7 +458,7 @@ export default function CeramicLiquidCanvas({ containerRef }) {
     }
 
     const handlePointerMove = (event) => {
-      if (state.reducedMotion || state.contextLost) return
+      if (state.contextLost) return
       const { x, y } = toUv(event.clientX, event.clientY)
       state.targetX = x
       state.targetY = y
@@ -485,7 +477,7 @@ export default function CeramicLiquidCanvas({ containerRef }) {
     }
 
     const handlePointerDown = (event) => {
-      if (state.reducedMotion || state.contextLost) return
+      if (state.contextLost) return
       const { x, y } = toUv(event.clientX, event.clientY)
       state.targetX = x
       state.targetY = y
@@ -519,18 +511,6 @@ export default function CeramicLiquidCanvas({ containerRef }) {
       }
     }
 
-    const handleMotionChange = (event) => {
-      state.reducedMotion = event.matches
-      if (state.reducedMotion) {
-        stopLoop()
-        state.hoverTarget = 0
-        state.hoverCurrent = 0
-        drawFrame(performance.now())
-      } else {
-        scheduleNext()
-      }
-    }
-
     const handleContextLost = (event) => {
       event.preventDefault()
       state.contextLost = true
@@ -549,9 +529,6 @@ export default function CeramicLiquidCanvas({ containerRef }) {
 
     const resizeObserver = new ResizeObserver(() => {
       syncSize()
-      if (state.reducedMotion) {
-        drawFrame(performance.now())
-      }
     })
     resizeObserver.observe(container)
 
@@ -576,7 +553,6 @@ export default function CeramicLiquidCanvas({ containerRef }) {
     container.addEventListener('pointerleave', handlePointerLeave, { passive: true })
     container.addEventListener('pointercancel', handlePointerLeave, { passive: true })
     document.addEventListener('visibilitychange', handleVisibilityChange)
-    motionMedia.addEventListener('change', handleMotionChange)
     canvas.addEventListener('webglcontextlost', handleContextLost)
     canvas.addEventListener('webglcontextrestored', handleContextRestored)
 
@@ -594,7 +570,6 @@ export default function CeramicLiquidCanvas({ containerRef }) {
       container.removeEventListener('pointerleave', handlePointerLeave)
       container.removeEventListener('pointercancel', handlePointerLeave)
       document.removeEventListener('visibilitychange', handleVisibilityChange)
-      motionMedia.removeEventListener('change', handleMotionChange)
       canvas.removeEventListener('webglcontextlost', handleContextLost)
       canvas.removeEventListener('webglcontextrestored', handleContextRestored)
       releaseResources()

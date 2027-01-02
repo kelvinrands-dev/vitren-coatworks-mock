@@ -15,14 +15,7 @@ export default function BeforeAfterProof() {
   useEffect(() => {
     if (revealed) return undefined
     const target = stageObserverRef.current
-    const prefersReducedMotion = window.matchMedia(
-      '(prefers-reduced-motion: reduce)'
-    ).matches
-    if (
-      prefersReducedMotion ||
-      !target ||
-      typeof IntersectionObserver === 'undefined'
-    ) {
+    if (!target || typeof IntersectionObserver === 'undefined') {
       const frame = requestAnimationFrame(() => setRevealed(true))
       return () => cancelAnimationFrame(frame)
     }

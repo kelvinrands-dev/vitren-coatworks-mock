@@ -11,10 +11,6 @@ export default function ScrollManager() {
   }, [])
 
   useEffect(() => {
-    const prefersReducedMotion = window.matchMedia(
-      '(prefers-reduced-motion: reduce)'
-    ).matches
-
     const navEntry = window.performance?.getEntriesByType?.('navigation')?.[0]
     const isReload = navEntry?.type === 'reload'
 
@@ -34,7 +30,7 @@ export default function ScrollManager() {
         const el = document.getElementById(targetId)
         if (el) {
           el.scrollIntoView({
-            behavior: prefersReducedMotion ? 'auto' : 'smooth',
+            behavior: 'smooth',
             block: 'start',
           })
           return
