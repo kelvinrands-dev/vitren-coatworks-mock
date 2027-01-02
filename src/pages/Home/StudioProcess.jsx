@@ -125,6 +125,7 @@ const STEP_ICONS = {
 
 export default function StudioProcess() {
   const runwayRef = useRef(null)
+  const stageRef = useRef(null)
   const mobileLineRef = useRef(null)
   const mobileGlowRef = useRef(null)
   const desktopLineRef = useRef(null)
@@ -180,10 +181,9 @@ export default function StudioProcess() {
       }
 
       const stickyTop = 65
-      const scrollable = Math.max(
-        1,
-        runway.offsetHeight - (window.innerHeight - stickyTop),
-      )
+      const stageHeight =
+        stageRef.current?.offsetHeight || window.innerHeight - stickyTop
+      const scrollable = Math.max(1, runway.offsetHeight - stageHeight)
       const raw = (stickyTop - runway.getBoundingClientRect().top) / scrollable
       const progress = Math.min(1, Math.max(0, raw / 0.92))
 
@@ -234,8 +234,11 @@ export default function StudioProcess() {
       className="relative scroll-mt-[65px] border-t border-studio-border bg-studio text-ink-dark"
     >
       <div ref={runwayRef} className="process-runway relative">
-        <div className="process-sticky-stage flex flex-col justify-between overflow-x-clip">
-          <div className="mx-auto flex h-full w-full max-w-[1280px] flex-col justify-between px-4 pt-8 pb-6 sm:px-6 sm:pt-10 sm:pb-8 lg:px-8 lg:py-8 xl:py-10">
+        <div
+          ref={stageRef}
+          className="process-sticky-stage flex flex-col justify-between overflow-x-clip"
+        >
+          <div className="mx-auto flex h-full w-full max-w-[1280px] flex-col justify-between px-4 pt-6 pb-4 sm:px-6 sm:pt-10 sm:pb-8 lg:px-8 lg:py-8 xl:py-10">
             {/* Editorial section header + live calibrated stage telemetry */}
             <header>
               <div className="flex items-start justify-between gap-3 sm:items-end sm:gap-6">
@@ -264,7 +267,7 @@ export default function StudioProcess() {
             {/* Mobile & Tablet Vertical Circuit (<lg) */}
             <ol
               aria-label="Four-stage studio detailing process"
-              className="relative my-3 grid flex-1 grid-rows-4 gap-2 sm:my-4 sm:gap-3 lg:hidden"
+              className="relative my-2.5 grid flex-1 grid-rows-4 gap-2 sm:my-4 sm:gap-3 lg:hidden"
             >
               {/* Continuous vertical rail aligned dead-center with the 40px left nodes */}
               <div
@@ -319,7 +322,7 @@ export default function StudioProcess() {
                     {/* Right compact architectural step card */}
                     <div
                       data-connected={isConnected ? 'true' : 'false'}
-                      className="relative flex min-w-0 flex-1 flex-col justify-center rounded-xl border border-studio-border bg-studio-surface px-3.5 py-2 sm:px-4 sm:py-3"
+                      className="relative flex min-w-0 flex-1 flex-col justify-center rounded-xl border border-studio-border bg-studio-surface px-3.5 py-1.5 sm:px-4 sm:py-3"
                     >
                       {/* Pre-mounted Racing Red outline + soft outer halo (opacity-only transition) */}
                       <span
@@ -333,35 +336,34 @@ export default function StudioProcess() {
                         className="process-card-outline pointer-events-none absolute -inset-[1px] rounded-xl border-[1.5px] border-racing"
                       />
 
-                      <div className="relative z-10 flex items-baseline justify-between gap-2">
-                        <div className="flex min-w-0 items-baseline gap-2">
-                          <span
-                            className={`font-mono text-[11px] font-semibold tracking-[0.08em] tabular-nums transition-colors duration-200 ${
-                              isConnected
-                                ? 'text-racing'
-                                : 'text-ink-dark-muted'
-                            }`}
-                          >
-                            {step.number}
-                          </span>
-                          <h3
-                            className={`truncate font-display text-[15px] leading-tight font-bold tracking-[-0.02em] transition-colors duration-200 sm:text-base ${
-                              isConnected
-                                ? 'text-ink-dark'
-                                : 'text-ink-dark-muted'
-                            }`}
-                          >
-                            {step.title}
-                          </h3>
-                        </div>
+                      <div className="relative z-10 grid grid-cols-[auto_1fr] items-baseline gap-x-2 gap-y-0.5 sm:flex sm:flex-row sm:items-baseline sm:justify-between sm:gap-2">
+                        <span
+                          className={`order-1 font-mono text-[10px] font-semibold tracking-[0.08em] tabular-nums transition-colors duration-200 sm:text-[11px] ${
+                            isConnected
+                              ? 'text-racing'
+                              : 'text-ink-dark-muted'
+                          }`}
+                        >
+                          {step.number}
+                        </span>
 
-                        <span className="hidden shrink-0 font-mono text-[10px] tracking-[0.06em] text-ink-dark-muted uppercase min-[375px]:inline">
+                        <h3
+                          className={`order-3 col-span-2 font-display text-[14.5px] leading-[1.2] font-bold tracking-[-0.02em] transition-colors duration-200 sm:order-2 sm:col-span-1 sm:mr-auto sm:min-w-0 sm:truncate sm:text-base sm:leading-tight ${
+                            isConnected
+                              ? 'text-ink-dark'
+                              : 'text-ink-dark-muted'
+                          }`}
+                        >
+                          {step.title}
+                        </h3>
+
+                        <span className="order-2 justify-self-end whitespace-nowrap font-mono text-[9.5px] leading-tight tracking-[0.05em] text-ink-dark-muted uppercase sm:order-3 sm:shrink-0 sm:text-[10px] sm:tracking-[0.06em]">
                           {step.telemetry}
                         </span>
                       </div>
 
                       <p
-                        className={`relative z-10 mt-1 line-clamp-2 text-xs leading-snug transition-colors duration-200 sm:text-sm ${
+                        className={`relative z-10 mt-0.5 line-clamp-2 text-[11.5px] leading-[1.3] transition-colors duration-200 sm:mt-1 sm:text-sm sm:leading-snug ${
                           isConnected
                             ? 'text-ink-dark-muted'
                             : 'text-ink-dark-muted/85'
@@ -483,7 +485,7 @@ export default function StudioProcess() {
             </ol>
 
             {/* Bottom calibrated studio note & route CTA */}
-            <div className="flex flex-col gap-2.5 border-t border-studio-border pt-3 sm:flex-row sm:items-center sm:justify-between sm:pt-4">
+            <div className="flex flex-col gap-1.5 border-t border-studio-border pt-2.5 sm:flex-row sm:items-center sm:justify-between sm:gap-2.5 sm:pt-4">
               <p className="font-mono text-[11px] leading-snug text-ink-dark-muted sm:text-xs">
                 1–3 days in our climate-controlled Scottsdale bay · Never
                 rushed.

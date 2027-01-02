@@ -143,7 +143,7 @@ export default function Navbar() {
 
   return (
     <>
-      <header className="sticky top-0 z-40">
+      <header className="fixed inset-x-0 top-0 z-40">
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:rounded-lg focus:bg-racing focus:px-4 focus:py-2.5 focus:text-xs focus:font-semibold focus:text-ink-light focus:shadow-lg"
@@ -338,6 +338,8 @@ export default function Navbar() {
           </div>
         </div>
       </header>
+
+      <div aria-hidden="true" className="h-[65px] shrink-0" />
 
       {/* Dimmed outside-click scrim covering webpage area below navbar only */}
       <div
