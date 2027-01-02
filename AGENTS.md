@@ -43,7 +43,7 @@
 * **Mobile-First:** ~65% of detailing traffic is mobile. Ensure sticky navigation, pricing toggles, filter tabs, 50/50 sliders, and the `/quote` form have generous touch targets (`>= 44px`) and zero horizontal overflow at `375px` width.
 * **Media Discipline:** Prevent Cumulative Layout Shift (CLS) with explicit aspect ratios/dimensions on every media element. Set `fetchpriority="high"` on the hero visual and `loading="lazy"` on below-the-fold images.
 * **Compressed Media:** Serve all vehicle photography as compressed WebP/AVIF (target `< 200KB` hero, `< 100KB` gallery/cards). Place raw images in `src/assets/raw/` and run `npm run optimize:images` to generate optimized WebP outputs in `public/images/`; never commit raw multi-MB PNG/JPGs to production bundles.
-* **Compositor-Only Motion:** Animate only `transform`, `opacity`, and `clip-path`. Never animate layout properties (`width`, `height`, `top`, `margin`) or stack heavy full-screen `backdrop-filter` blurs on mobile. Always honor `prefers-reduced-motion`.
+* **Compositor-Only Motion:** Animate only `transform`, `opacity`, and `clip-path`. Never animate layout properties (`width`, `height`, `top`, `margin`) or stack heavy full-screen `backdrop-filter` blurs on mobile. Full motion runs intentionally without `prefers-reduced-motion` overrides (do not re-add them unless explicitly requested).
 * **Lean Bundles & Fonts:** Lazy-load spoke routes (`/services`, `/work`, `/quote`) with `React.lazy` + `Suspense`, and load only required font weights with `font-display: swap`.
 * **Semantic HTML & A11y:** One `<h1>` per route, proper landmarks (`<header>`, `<nav>`, `<main>`, `<section>`, `<footer>`), accessible button/accordion states (`aria-expanded`), and functional `tel:` / `mailto:` links.
 
